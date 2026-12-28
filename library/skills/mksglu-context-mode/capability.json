@@ -16,7 +16,7 @@
     "adapter_present": true,
     "registry_registered": true,
     "branch": "feat/global-capability-registry-production",
-    "pull_request": null
+    "pull_request": "https://github.com/salimipuria-blip/IMSPSK/pull/199"
   },
   "production": {
     "ready": false,
