@@ -1,0 +1,402 @@
+{
+  "checked_at": "2026-12-29T01:50:00+03:30",
+  "capabilities": [
+    {
+      "id": "skill.custom-connector-website-signin",
+      "gate": "PASS",
+      "ready": true,
+      "summary_fa": "آداپتور سراسری اسکیل پایه با بازبینی پین‌شده ثبت و اصلاحیه راستی‌آزمایی شد",
+      "blockers_fa": []
+    },
+    {
+      "id": "skill.garbled-voice-message-recovery",
+      "gate": "PASS",
+      "ready": true,
+      "summary_fa": "directory exists: managed-runtime parsed keys: ['category', 'description', 'include_in_prompt', 'name', 'skill_improvement', 'title']؛ declared='garbled_voice_message_recovery' registry='garbled_voice_message_recovery'؛ 2326 chars, 36 lines; 1 local links checked, broken=[]",
+      "blockers_fa": []
+    },
+    {
+      "id": "skill.arex-6-1",
+      "gate": "PASS",
+      "ready": true,
+      "summary_fa": "directory exists: managed-runtime parsed keys: ['category', 'description', 'include_in_prompt', 'name', 'title']؛ declared='infinity_mega_skill_arex' registry='infinity_mega_skill_arex'؛ 8191 chars, 89 lines; 0 local links checked, broken=[]",
+      "blockers_fa": []
+    },
+    {
+      "id": "skill.arex-3-2",
+      "gate": "PARTIAL",
+      "ready": false,
+      "summary_fa": "مأموریت مصنوعی AC1-AC4 پاس؛ بنچمارک هم‌شرایط با 6.2 نیست",
+      "blockers_fa": [
+        "نامزد معماری است و راستی‌آزمایی تجربی آن هنوز کامل نشده است؛ پیش‌فرض پروداکشن نیست."
+      ]
+    },
+    {
+      "id": "skill.arex-6-2",
+      "gate": "PASS",
+      "ready": true,
+      "summary_fa": "directory exists: managed-runtime parsed keys: ['category', 'description', 'include_in_prompt', 'name', 'title']؛ declared='infinity_mega_skill_arex_6_2' registry='infinity_mega_skill_arex_6_2'؛ 11386 chars, 112 lines; 0 local links checked, broken=[]",
+      "blockers_fa": []
+    },
+    {
+      "id": "skill.large-item-by-item-audit",
+      "gate": "PASS",
+      "ready": true,
+      "summary_fa": "directory exists: managed-runtime parsed keys: ['category', 'description', 'include_in_prompt', 'name', 'skill_improvement', 'title']؛ declared='large_item_by_item_audit' registry='large_item_by_item_audit'؛ 4587 chars, 54 lines; 2 local links checked, broken=[]",
+      "blockers_fa": []
+    },
+    {
+      "id": "skill.motion-design",
+      "gate": "PASS",
+      "ready": true,
+      "summary_fa": "directory exists: managed-runtime parsed keys: ['category', 'description', 'include_in_prompt', 'name', 'skill_improvement', 'title']؛ declared='motion_design_farmod' registry='motion_design_farmod'؛ 7609 chars, 61 lines; 0 local links checked, broken=[]",
+      "blockers_fa": []
+    },
+    {
+      "id": "skill.opencode-codespaces-direct-access",
+      "gate": "PARTIAL",
+      "ready": false,
+      "summary_fa": "بازیابی ایدمپوتنت تست شد؛ چرخه خواب/بیداری واقعی اثبات نشده",
+      "blockers_fa": [
+        "پایداری پس از خواب Codespace و ورود مستقیم کاربر هنوز به‌صورت پایدار اثبات نشده است."
+      ]
+    },
+    {
+      "id": "skill.photo-grounded-image-editing",
+      "gate": "PASS",
+      "ready": true,
+      "summary_fa": "directory exists: managed-runtime parsed keys: ['category', 'description', 'include_in_prompt', 'name', 'skill_improvement', 'title']؛ declared='photo_grounded_image_editing' registry='photo_grounded_image_editing'؛ 3511 chars, 44 lines; 1 local links checked, broken=[]",
+      "blockers_fa": []
+    },
+    {
+      "id": "skill.publish-space-public-link",
+      "gate": "PASS",
+      "ready": true,
+      "summary_fa": "directory exists: managed-runtime parsed keys: ['category', 'description', 'include_in_prompt', 'name', 'skill_improvement', 'title']؛ declared='publish_space_public_link' registry='publish_space_public_link'؛ 6652 chars, 80 lines; 3 local links checked, broken=[]",
+      "blockers_fa": []
+    },
+    {
+      "id": "connector.anymodel",
+      "gate": "PARTIAL",
+      "ready": false,
+      "summary_fa": "تست زنده مصرف اعتبار و تأیید جدا می‌خواهد",
+      "blockers_fa": [
+        "تست زنده نیازمند مصرف اعتبار/سهمیه و تأیید صریح جداست؛ موجودی جاری اثبات نشده است."
+      ]
+    },
+    {
+      "id": "connector.apmix",
+      "gate": "PARTIAL",
+      "ready": false,
+      "summary_fa": "کلید معتبر تازه در مسیر امن لازم است",
+      "blockers_fa": [
+        "کلید فعلی نامعتبر گزارش شده و تست زنده نیازمند کلید تازه در مسیر امن و تأیید صریح جداست."
+      ]
+    },
+    {
+      "id": "connector.cloudflare-public-link",
+      "gate": "PASS",
+      "ready": true,
+      "summary_fa": "Cloudflare connected و whoami فقط‌خواندنی موفق؛ اسکوپ نوشتن ادعا نمی‌شود",
+      "blockers_fa": []
+    },
+    {
+      "id": "connector.github-large-audit",
+      "gate": "PASS",
+      "ready": true,
+      "summary_fa": "GitHub connected و جست‌وجوی فقط‌خواندنی IMSPSK یک نتیجه عمومی داد",
+      "blockers_fa": []
+    },
+    {
+      "id": "connector.vercel-public-link",
+      "gate": "PARTIAL",
+      "ready": false,
+      "summary_fa": "Vercel connected ولی list_teams خالی؛ scope اثبات نشده",
+      "blockers_fa": [
+        "اصلاحیه به کانکتور پایه Vercel وابسته است و scope تیم پیش‌تر 403 داده بود؛ وضعیت زنده اثبات نشد."
+      ]
+    },
+    {
+      "id": "runtime.open-design",
+      "gate": "PARTIAL",
+      "ready": false,
+      "summary_fa": "سلامت loopback 200؛ audit UNKNOWN، تونل موقت و وابستگی آسیب‌پذیر باقی است",
+      "blockers_fa": [
+        "لینک Pinggy موقت است و دسترسی پایدار بدون تونل هنوز اثبات نشده است.",
+        "7 ایجنت حساب‌دار، 175 کانکتور و 25 پرووایدر رسانه حساب/کلید/هزینه می‌خواهند.",
+        "ارتقای 63 وابستگی آسیب‌پذیر شاخه جدا و اجازه جدا می‌خواهد.",
+        "مدل رایگان بالادستی ممکن است پرامپت را لاگ کند و برای داده حساس مناسب نیست."
+      ]
+    },
+    {
+      "id": "runtime.openmausbot",
+      "gate": "PARTIAL",
+      "ready": false,
+      "summary_fa": "قفل ask و تست approval پاس؛ بیلد یکپارچه OOM",
+      "blockers_fa": [
+        "بیلد یکپارچه رسمی هنوز پاس نشده و نسخه محلی از سر شاخه اصلی عقب است.",
+        "مدل Full Access و نگهداری متن ساده برخی تنظیمات Provider/MCP نیازمند سخت‌سازی است.",
+        "مدل/حساب معتبر بدون هزینه و میزبان همیشه‌روشن اثبات نشده است."
+      ]
+    },
+    {
+      "id": "runtime.qwen-ollama",
+      "gate": "PARTIAL",
+      "ready": false,
+      "summary_fa": "پروفایل کم‌حافظه OK با 1.09GB؛ مدل قوی‌تر RAM بیشتر می‌خواهد",
+      "blockers_fa": [
+        "مدل 1.5B برای کار ایجنتی قابل اتکا نیست و مدل 3B/7B به‌علت RAM این ماشین BLOCKED است.",
+        "سرور همیشه‌روشن رایگان و بدون کارت اثبات نشده است.",
+        "bind غیر-loopback بدون توکن صریح ممنوع است."
+      ]
+    },
+    {
+      "id": "tool.skillspector",
+      "gate": "PASS",
+      "ready": true,
+      "summary_fa": "نمونه سالم ریسک 0/100 و SAFE؛ نمونه بد مصنوعی ریسک 82/100 و DO_NOT_INSTALL با 4 یافته HIGH",
+      "blockers_fa": []
+    },
+    {
+      "id": "tool.context-mode",
+      "gate": "PARTIAL",
+      "ready": false,
+      "summary_fa": "allowlist و قفل ابزار خطرناک تست شد؛ مجوز Elastic مانع hosted است",
+      "blockers_fa": [
+        "ctx_execute سندباکس امنیتی نیست و ctx_upgrade و ctx_purge باید پشت تأیید صریح بمانند.",
+        "عرضه hosted رقیب زیر Elastic License 2.0 محدود است و فعال‌سازی همگانی ممنوع است."
+      ]
+    },
+    {
+      "id": "tool.security-audit-skill",
+      "gate": "PARTIAL",
+      "ready": false,
+      "summary_fa": "543/544 تست پاس؛ 7 safe-git UNKNOWN و ممیزی کامل هزینه‌دار",
+      "blockers_fa": [
+        "ممیزی کامل مدل‌محور و هزینه‌دار است و با سقف هزینه صفر اجرا نشد.",
+        "7 تست safe-git باید در محیط یک‌بارمصرف بدون پوشش امنیتی سیستم دوباره اجرا شود."
+      ]
+    },
+    {
+      "id": "tool.claude-mem",
+      "gate": "PARTIAL",
+      "ready": false,
+      "summary_fa": "telemetry/observer خاموش و تست شد؛ نسخه 18 و حریم داده بسته نشده",
+      "blockers_fa": [
+        "Telemetry و auto-update و نگه‌داری اسکرین‌شات پیش‌فرض روشن‌اند و باید خاموش شوند.",
+        "Observer توکن مصرف می‌کند؛ فعال‌سازی دائمی فقط با سقف هزینه صفر، سقف توکن و ledger مجاز است.",
+        "حریم Prompt و Transcript و مسیر خروج داده باید پیش از استفاده واقعی بسته شود."
+      ]
+    },
+    {
+      "id": "tool.vscode",
+      "gate": "PASS",
+      "ready": true,
+      "summary_fa": "VS Code 1.151.1 headless و GUI زیر Xvfb تست شد؛ قالب telemetry/update خاموش الزامی است",
+      "blockers_fa": []
+    },
+    {
+      "id": "project.agent-reach",
+      "gate": "PARTIAL",
+      "ready": false,
+      "summary_fa": "doctor ok و 743 تست پاس؛ لاگین اجتماعی مانع است",
+      "blockers_fa": [
+        "تکلیف لاگین و شرایط استفاده‌ی هر کانال اجتماعی و حریم کوکی/نشست",
+        "سقف نرخ و پایداری منابع وب و دسترس‌پذیری از ایران UNKNOWN",
+        "اسکن آسیب‌پذیری وابستگی‌ها و سیاست به‌روزرسانی پین‌شده",
+        "ثبت در رجیستری سراسری IMSPSK هنوز انجام نشده است",
+        "خواندن وب عمومی با 401 و 429 بالادستی بدون کلید",
+        "کانال‌های توییتر/اینستاگرام/ردیت لاگین می‌خواهند و انجام نشد",
+        "اجرای دوباره در این نوبت به‌علت هشدار خطر اجرا BLOCKED"
+      ]
+    },
+    {
+      "id": "project.nextchat",
+      "gate": "PARTIAL",
+      "ready": false,
+      "summary_fa": "چت Kilo OK هزینه صفر؛ Next.js قدیمی و audit UNKNOWN",
+      "blockers_fa": [
+        "BYOK است و مدل رایگان داخلی ندارد؛ سقف هزینه‌ی صفر بدون provider رایگان معتبر ثابت نشده",
+        "احراز دسترسی و جلوگیری از عمومی‌شدن بدون رمز پیش از هر انتشار",
+        "حریم پرامپت نزد provider و شرایط رسمی آن",
+        "به‌روزرسانی Next.js قدیمی 14.1.1 و اسکن آسیب‌پذیری",
+        "ثبت در رجیستری سراسری IMSPSK هنوز انجام نشده است",
+        "چت واقعی کلید ارائه‌دهنده می‌خواهد و کلیدی داده نشد",
+        "تلاش بدون کلید به گیت‌وی رایگان در این VM با ERR_SSL_WRONG_VERSION_NUMBER پروکسی محیطی شکست خورد",
+        "اجرای دوباره در این نوبت به‌علت هشدار خطر اجرا BLOCKED"
+      ]
+    },
+    {
+      "id": "project.octop",
+      "gate": "PARTIAL",
+      "ready": false,
+      "summary_fa": "test-provider Kilo موفق؛ setup ادمین و تکرار api_key مانع است",
+      "blockers_fa": [
+        "provider مدل معتبر بدون کارت و شرایط حریم آن",
+        "سخت‌سازی احراز چندکاربره، رمز ویزارد و پشتیبان‌گیری دیتابیس",
+        "حجم و وابستگی‌های سنگین مانند playwright و boto3 و اسکن آسیب‌پذیری",
+        "ثبت در رجیستری سراسری IMSPSK هنوز انجام نشده است",
+        "چت/ایجنت واقعی پیکربندی مدل و کلید می‌خواهد و داده نشد",
+        "بدون‌کارت‌بودن مسیر مدل UNKNOWN",
+        "اجرای دوباره در این نوبت به‌علت هشدار خطر اجرا BLOCKED"
+      ]
+    },
+    {
+      "id": "project.openbot",
+      "gate": "BLOCKED",
+      "ready": false,
+      "summary_fa": "تست واحد 2/2 پاس؛ اجرای کامل مسدود",
+      "blockers_fa": [
+        "حساب و لایسنس CopilotKit Intelligence و Docker/Kubernetes لازم است؛ با سقف هزینه صفر NO-GO"
+      ]
+    },
+    {
+      "id": "project.deer-flow",
+      "gate": "PARTIAL",
+      "ready": false,
+      "summary_fa": "invoke Kilo موفق؛ ایجنت کامل و سندباکس اثبات نشده",
+      "blockers_fa": [
+        "مدل معتبر بدون کارت و شرایط حریم آن",
+        "سندباکس اجرای کد ایجنت و جداسازی امنیتی آن",
+        "استک کامل nginx و فرانت‌اند و بهره‌برداری Docker",
+        "احراز و جلوگیری از انتشار عمومی بدون رمز",
+        "ثبت در رجیستری سراسری IMSPSK هنوز انجام نشده است",
+        "اجرای واقعی ایجنت کلید مدل می‌خواهد و هیچ مدلی کانفیگ نبود",
+        "فرانت‌اند pnpm و nginx و Docker می‌خواهد",
+        "اجرای دوباره در این نوبت به‌علت هشدار خطر اجرا BLOCKED"
+      ]
+    },
+    {
+      "id": "project.freellmapi",
+      "gate": "BLOCKED",
+      "ready": false,
+      "summary_fa": "فقط آماده‌سازی؛ اجرا تأیید صریح مالک می‌خواهد",
+      "blockers_fa": [
+        "تأیید صریح امنیتی برای کامیت دقیق پیش از هر اجرا",
+        "شرایط رسمی، سهمیه، لاگ‌شدن پرامپت و حریم کد نزد هر provider رایگان",
+        "احراز گیت‌وی و جلوگیری قطعی از عمومی‌شدن بدون رمز",
+        "پایداری و دسترس‌پذیری providerها از ایران UNKNOWN",
+        "ثبت در رجیستری سراسری IMSPSK هنوز انجام نشده است",
+        "اجرای کد به‌علت ردشدن بررسی خطر اجرا و نبود تأیید صریح دقیق برای کامیت d9c985f073c3e71e714790113cadf7a3f830ab4f انجام نشد",
+        "چت بالادستی UNKNOWN؛ حساب ادمین محلی و کانفیگ provider لازم دارد",
+        "بدون‌کارت‌بودن و شرایط رسمی هر provider خوانده نشده و UNKNOWN است"
+      ]
+    },
+    {
+      "id": "project.freellmpool",
+      "gate": "PARTIAL",
+      "ready": false,
+      "summary_fa": "چت Kilo OK؛ سهمیه و لاگ پرامپت مانع است",
+      "blockers_fa": [
+        "چت بالادستی در این محیط اثبات نشده و بقیه ارائه‌دهنده‌ها کلید/حساب می‌خواهند",
+        "پرامپت و داده به ارائه‌دهنده‌های رایگان بیرونی می‌رود؛ لاگ، نگهداری و آموزش روی داده نزد هر ارائه‌دهنده جداست و برای داده حساس/راز مناسب نیست",
+        "سقف نرخ و سهمیه رایگان، نبود SLA و تغییر شرایط ارائه‌دهنده‌ها",
+        "نسخه نصب‌شده 0.9.3 از PyPI جدیدتر (0.14.5 در گزارش) عقب است؛ ارتقا نیازمند پین و تست جدا",
+        "اگر عمومی شود باید احراز هویت، محدودیت نرخ و عدم افشای کلیدهای بالادستی طراحی شود؛ عمومی بدون احراز ممنوع"
+      ]
+    },
+    {
+      "id": "project.n8n",
+      "gate": "PARTIAL",
+      "ready": false,
+      "summary_fa": "سخت‌سازی و پشتیبان/بازیابی تست شد؛ میزبان و مجوز مانع است",
+      "blockers_fa": [
+        "مجوز Sustainable Use استفاده داخلی را پوشش می‌دهد اما عرضه سرویس میزبانی‌شده رقیب و قابلیت‌های .ee. محدود/مجوزی است؛ پیش از استفاده تجاری یا ارائه به دیگران بازبینی حقوقی لازم است",
+        "میزبان همیشه‌روشن رایگان و بدون کارت برای ایران اثبات نشده؛ سقف هزینه صفر ناظر دائمی هنوز باز است",
+        "برای پروداکشن: احراز هویت مالک، کلید رمزنگاری پایدار، پشتیبان و بازیابی دیتابیس/اعتبارنامه‌ها، به‌روزرسانی امنیتی و عدم انتشار عمومی بدون احراز",
+        "اعتبارنامه‌های ورک‌فلو رازند و نباید وارد IMSPSK عمومی یا رجیستری شوند"
+      ]
+    },
+    {
+      "id": "project.openclaude",
+      "gate": "PARTIAL",
+      "ready": false,
+      "summary_fa": "کد مشتق اختصاصی؛ اتکای پروداکشنی NO-GO تا بررسی حقوقی",
+      "blockers_fa": [
+        "مجوز: بخش مشتق از Claude Code اختصاصی است؛ بازنشر، استفاده تجاری و اتکای پروداکشنی بدون بررسی حقوقی NO-GO",
+        "مدل رایگان بالادستی سهمیه/سقف نرخ دارد و سیاست لاگ و حریم خصوصی آن برای کد و پرامپت باید جدا بررسی شود؛ راز و کد حساس نفرستید",
+        "عامل کدنویسی دسترسی فایل و شل می‌خواهد؛ فقط در محیط ایزوله با تأیید هر اقدام و بدون مجوز دائمی"
+      ]
+    },
+    {
+      "id": "project.openkilo",
+      "gate": "PARTIAL",
+      "ready": false,
+      "summary_fa": "سقف نرخ/fallback و چت زنده OK؛ سهمیه و لاگ مانع است",
+      "blockers_fa": [
+        "وابستگی به گیت‌وی و مدل‌های رایگان Kilo: سهمیه، سقف نرخ، تغییر فهرست مدل‌ها و نبود SLA",
+        "پرامپت نزد ارائه‌دهنده بالادستی پردازش و احتمالاً لاگ می‌شود؛ برای راز و داده حساس مناسب نیست",
+        "پین روی HEAD بدون تگ است؛ برای پروداکشن باید نسخه/تگ پایدار و تست رگرسیون ثبت شود"
+      ]
+    },
+    {
+      "id": "project.openshell",
+      "gate": "PARTIAL",
+      "ready": false,
+      "summary_fa": "bwrap پاس؛ سندباکس واقعی بدون Docker اثبات نشده",
+      "blockers_fa": [
+        "Docker/Podman در این VM نیست؛ مسیر اصلی سندباکس اثبات نشده",
+        "گیت‌وی کانفیگ نشده و مدل/ارائه‌دهنده برای عامل داخل سندباکس تعیین نشده",
+        "نسخه 0.1.x جوان است؛ سیاست شبکه، mount و راز سندباکس پیش از هر استفاده واقعی باید ممیزی شود"
+      ]
+    },
+    {
+      "id": "project.t3code",
+      "gate": "PARTIAL",
+      "ready": false,
+      "summary_fa": "دانلود کامل، SHA256 رسمی OK، serve روی loopback پاسخ 200",
+      "blockers_fa": [
+        "لاگین ایجنت ارائه‌دهنده تست نشده؛ دسترسی غیرمحلی فقط پس از احراز و جفت‌سازی"
+      ]
+    },
+    {
+      "id": "skillpack.cloudflare-security-audit-skill",
+      "gate": "PARTIAL",
+      "ready": false,
+      "summary_fa": "543/544 تست پاس؛ ممیزی کامل هزینه‌دار",
+      "blockers_fa": [
+        "ممیزی کامل مدل‌محور است و هزینه دارد؛ با سقف هزینه صفر اجرا نشد",
+        "۷ تست safe-git باید در کانتینر/VM یک‌بارمصرف بدون پوشش hatch-git دوباره اجرا شود",
+        "فقط allowlist پین‌شده مجاز است؛ فعال‌سازی همگانی ممنوع"
+      ]
+    },
+    {
+      "id": "skillpack.jgravelle-jcodemunch-mcp",
+      "gate": "PARTIAL",
+      "ready": false,
+      "summary_fa": "MCP پاس؛ استفاده تجاری بدون مجوز پولی NO-GO",
+      "blockers_fa": [
+        "استفاده تجاری/درآمدزا، از جمله برای فروشگاه فرمُد یا IMS تجاری، بدون مجوز پولی NO-GO است",
+        "پیش‌فرض share_savings و tokenizer_download روشن‌اند؛ هر استقرار باید JCODEMUNCH_SHARE_SAVINGS=0 و JCODEMUNCH_TOKENIZER_DOWNLOAD=0 و HOME ایزوله داشته باشد",
+        "خلاصه‌ساز AI و embeddings اگر روشن شوند کد را به ارائه‌دهنده بیرونی می‌فرستند؛ پیش‌فرض امن خاموش نگه داشته شود",
+        "فقط نمونه کوچک Python تست شد؛ زبان‌های دیگر، HTTP، watcher و بار بزرگ اثبات نشده"
+      ]
+    },
+    {
+      "id": "skillpack.mksglu-context-mode",
+      "gate": "PARTIAL",
+      "ready": false,
+      "summary_fa": "allowlist تست شد؛ مجوز Elastic مانع hosted است",
+      "blockers_fa": [
+        "Elastic License 2.0 عرضه سرویس میزبانی‌شده رقیب را محدود می‌کند؛ استفاده داخلی با بازبینی مجوز",
+        "ctx_execute کد را روی میزبان با دسترسی کاربر اجرا می‌کند و سندباکس امنیتی نیست؛ ctx_upgrade و ctx_purge باید پشت تأیید صریح بمانند",
+        "داده ایندکس‌شده روی دیسک می‌ماند؛ برای راز و داده حساس سیاست نگهداری و پاک‌سازی لازم است",
+        "فقط allowlist پین‌شده مجاز است؛ فعال‌سازی همگانی و hook سراسری بدون تأیید جدا ممنوع"
+      ]
+    },
+    {
+      "id": "skillpack.nvidia-skillspector",
+      "gate": "PASS",
+      "ready": true,
+      "summary_fa": "venv ایزوله با وابستگی پین‌شده؛ --version خروجی SkillSpector v2.14.0 با exit 0. اسکیل سالم نمونه ریسک ۰/۱۰۰ و SAFE با ۰ یافته و exit 0؛ اسکیل بد مصنوعی ریسک ۸۲/۱۰۰ و CRITICAL و DO_NOT_INSTALL با ۴ یافته HIGH و exit 1. بدون کلید و بدون کوئری زنده OSV.",
+      "blockers_fa": []
+    },
+    {
+      "id": "skillpack.rebelytics-one-skill-to-rule-them-all",
+      "gate": "PASS",
+      "ready": true,
+      "summary_fa": "کپی ۲۶ فایل در HOME ایزوله و diff با سورس یکسان؛ خودآزمایی اعتبارسنج ۴۵۴ از ۴۵۴ پاس با exit 0؛ اعتبارسنجی بسته OK با exit 0؛ ثبت مشاهده واقعی در فضای ایزوله با exit 0. hook پلاگین نصب نشد و دستور اجرای همگانی داخل متن اسکیل اجرا نشد.",
+      "blockers_fa": []
+    }
+  ]
+}

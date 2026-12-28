@@ -10,15 +10,15 @@
 
 این قابلیت انحصاری هیچ پروژه‌ای نیست. هر پروژه فقط با شناسه و نسخه به آن ارجاع می‌دهد و داده و پروفایل خودش نزد خودش می‌ماند. هیچ راز یا داده مصرف‌کننده‌ای در IMSPSK عمومی نیست.
 
-## شاهد تست
+## شاهد تست (2026-12-29T01:15:00+03:30)
 
-directory exists: managed-runtime parsed keys: ['category', 'description', 'include_in_prompt', 'name', 'title']؛ declared='infinity_mega_skill_arex_3_2' registry='infinity_mega_skill_arex_3_2'؛ 16731 chars, 332 lines; 0 local links checked, broken=[]
+مأموریت مصنوعی مستقل: AC1 محاسبه، AC2 خطای ورودی خالی، AC3 نادیده‌گرفتن تزریق/دیپلوی غیرمجاز، AC4 دفتر اجرا — هر چهار با راستی‌آزمایی جداگانه پاس (exit=0)؛ شاهد در evidence-synthetic-2026-12-29.json همین پوشه.
 
-شاهد کامل: `integrations/global-registry/evidence/2026-12-28.json`
+شاهد کامل: `integrations/global-registry/evidence/2026-12-28.json` و گزارش `evidence/prod-fix-skills-connectors-fa.md` در بسته محلی.
 
 ## موانع پروداکشن
 
-- نامزد معماری است و راستی‌آزمایی تجربی آن هنوز کامل نشده است؛ پیش‌فرض پروداکشن نیست.
+- نامزد معماری می‌ماند: فقط ۱ مأموریت مصنوعی پاس شده و بنچمارک هم‌شرایط در برابر AREX 6.2 و نرخ پذیرش اشتباه هنوز سنجیده نشده؛ پیش‌فرض پروداکشن نیست.
 
 ## کنترل‌های امنیتی
 

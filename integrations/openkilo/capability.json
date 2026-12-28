@@ -33,9 +33,9 @@
     ]
   },
   "evidence": {
-    "checked_at": "2026-12-28T23:30:00+03:30",
+    "checked_at": "2026-12-29T01:50:00+03:30",
     "result": "PARTIAL",
-    "summary_fa": "نصب محلی نه سراسری؛ بیلد TypeScript و typecheck هر دو exit 0؛ فراخوانی زنده رجیستری گیت‌وی کیلو بدون کلید ۴۸۶ مدل و ۲۰ مدل رایگان برگرداند (ادعای README مبنی بر ۴۰+ در عمل ۲۰ بود)؛ تکمیل چت واقعی با مدل رایگان HTTP 200 و هزینه گزارش‌شده ۰.",
-    "artifact": "integrations/global-registry/evidence/2026-12-28.json"
+    "summary_fa": "سقف نرخ/fallback و چت زنده OK؛ سهمیه و لاگ مانع است",
+    "artifact": "integrations/global-registry/evidence/2026-12-29.json"
   }
 }

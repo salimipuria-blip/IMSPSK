@@ -34,9 +34,9 @@
     ]
   },
   "evidence": {
-    "checked_at": "2026-12-28T23:30:00+03:30",
+    "checked_at": "2026-12-29T01:50:00+03:30",
     "result": "PARTIAL",
-    "summary_fa": "نصب محلی پکیج رسمی npm؛ نسخه 2.50.20 برگشت؛ اجرای محلی روی 127.0.0.1:15678 و GET /healthz پاسخ HTTP 200 با {\"status\":\"ok\"} و ریشه هم 200 داد؛ بدون حساب و کلید کار کرد و بعد متوقف شد.",
-    "artifact": "integrations/global-registry/evidence/2026-12-28.json"
+    "summary_fa": "سخت‌سازی و پشتیبان/بازیابی تست شد؛ میزبان و مجوز مانع است",
+    "artifact": "integrations/global-registry/evidence/2026-12-29.json"
   }
 }

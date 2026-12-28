@@ -19,12 +19,9 @@
     "pull_request": "https://github.com/salimipuria-blip/IMSPSK/pull/199"
   },
   "production": {
-    "ready": false,
-    "gate": "PARTIAL",
-    "blockers_fa": [
-      "اجرای GUI و افزونه‌ها در این نوبت تازه اثبات نشد.",
-      "افزونه‌ها فقط از allowlist پین‌شده مجازند و داده/راز نباید وارد IMSPSK عمومی شود."
-    ],
+    "ready": true,
+    "gate": "PASS",
+    "blockers_fa": [],
     "security_controls": [
       "محیط ایزوله و allowlist پین‌شده",
       "بدون فعال‌سازی همگانی",
@@ -32,9 +29,9 @@
     ]
   },
   "evidence": {
-    "checked_at": "2026-12-28T23:30:00+03:30",
-    "result": "PARTIAL",
-    "summary_fa": "بسته محلی VS Code نسخه 1.151.1 در محیط ایزوله موجود و متادیتای آن خوانده شد؛ اجرای GUI در این نوبت تازه تست نشد",
-    "artifact": "integrations/global-registry/evidence/2026-12-28.json"
+    "checked_at": "2026-12-29T01:50:00+03:30",
+    "result": "PASS",
+    "summary_fa": "VS Code 1.151.1 headless و GUI زیر Xvfb تست شد؛ قالب telemetry/update خاموش الزامی است",
+    "artifact": "integrations/global-registry/evidence/2026-12-29.json"
   }
 }

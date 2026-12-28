@@ -37,9 +37,9 @@
     ]
   },
   "evidence": {
-    "checked_at": "2026-12-28T23:30:00+03:30",
+    "checked_at": "2026-12-29T01:50:00+03:30",
     "result": "PARTIAL",
-    "summary_fa": "نتیجه ممیزی و تست امن: PARTIAL",
-    "artifact": "integrations/global-registry/evidence/2026-12-28.json"
+    "summary_fa": "test-provider Kilo موفق؛ setup ادمین و تکرار api_key مانع است",
+    "artifact": "integrations/global-registry/evidence/2026-12-29.json"
   }
 }

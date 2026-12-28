@@ -19,11 +19,9 @@
     "pull_request": "https://github.com/salimipuria-blip/IMSPSK/pull/199"
   },
   "production": {
-    "ready": false,
-    "gate": "PARTIAL",
-    "blockers_fa": [
-      "اصلاحیه به کانکتور پایه Cloudflare وابسته است؛ وضعیت زنده حساب در این نوبت اثبات نشد."
-    ],
+    "ready": true,
+    "gate": "PASS",
+    "blockers_fa": [],
     "security_controls": [
       "اعتبارنامه فقط در خزانه امن",
       "بدون راز در IMSPSK عمومی",
@@ -31,10 +29,11 @@
     ]
   },
   "evidence": {
-    "checked_at": "2026-12-28T23:30:00+03:30",
-    "result": "PARTIAL",
-    "summary_fa": "directory exists: managed-runtime parsed keys: ['amends', 'description', 'id', 'include_in_prompt', 'require_auth', 'skill_improvement', 'title']؛ declared='custom.cloudflare_public_link' registry='custom.cloudflare_public_link'؛ 730 chars, 12 lines; 1 local links checked, broken=[]",
-    "artifact": "integrations/global-registry/evidence/2026-12-28.json"
+    "checked_at": "2026-12-29T01:50:00+03:30",
+    "result": "PASS",
+    "summary_fa": "Cloudflare connected و whoami فقط‌خواندنی موفق؛ اسکوپ نوشتن ادعا نمی‌شود",
+    "artifact": "integrations/global-registry/evidence/2026-12-29.json"
   },
+  "notes_fa": "کانکتور سراسری است؛ اعتبارنامه فقط در خزانه امن می‌ماند و هرگز وارد IMSPSK عمومی نمی‌شود.",
   "doc_sha256": "02722abe4862be4004b7e4029f83206f391d317ee1cf8a654d369fd1416332ee"
 }

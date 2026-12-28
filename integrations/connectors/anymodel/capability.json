@@ -31,10 +31,11 @@
     ]
   },
   "evidence": {
-    "checked_at": "2026-12-28T23:30:00+03:30",
+    "checked_at": "2026-12-29T01:50:00+03:30",
     "result": "PARTIAL",
-    "summary_fa": "directory exists: managed-runtime parsed keys: ['description', 'id', 'include_in_prompt', 'require_auth', 'title']؛ declared='custom.anymodel' registry='custom.anymodel'؛ 1926 chars, 53 lines; 0 local links checked, broken=[]",
-    "artifact": "integrations/global-registry/evidence/2026-12-28.json"
+    "summary_fa": "تست زنده مصرف اعتبار و تأیید جدا می‌خواهد",
+    "artifact": "integrations/global-registry/evidence/2026-12-29.json"
   },
+  "notes_fa": "کانکتور سراسری است؛ اعتبارنامه فقط در خزانه امن می‌ماند و هرگز وارد IMSPSK عمومی نمی‌شود.",
   "doc_sha256": "d17ba70a5c3ea0d25ce3630d7f4f8e65140137164cefaac4671559439dec2ec9"
 }

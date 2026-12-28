@@ -35,9 +35,9 @@
     ]
   },
   "evidence": {
-    "checked_at": "2026-12-28T23:30:00+03:30",
+    "checked_at": "2026-12-29T01:50:00+03:30",
     "result": "PARTIAL",
-    "summary_fa": "GET /api/health با احراز 200 و ok:true نسخه 0.27.2؛ بدون احراز 401؛ 27/27 ایجنت available، 18 ایجنت پاسخ واقعی بدون حساب تازه، 39/39 MCP فعال، 8 کانکتور فقط‌خواندنی تست‌شده از 183؛ Arena claude-opus-5-6 و Kilo رایگان پاسخ واقعی دادند؛ apmix 401 و سهمیه Cloudflare/Pollinations تمام بود",
-    "artifact": "integrations/global-registry/evidence/2026-12-28.json"
+    "summary_fa": "سلامت loopback 200؛ audit UNKNOWN، تونل موقت و وابستگی آسیب‌پذیر باقی است",
+    "artifact": "integrations/global-registry/evidence/2026-12-29.json"
   }
 }

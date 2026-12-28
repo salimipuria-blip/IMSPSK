@@ -34,9 +34,9 @@
     ]
   },
   "evidence": {
-    "checked_at": "2026-12-28T23:30:00+03:30",
+    "checked_at": "2026-12-29T01:50:00+03:30",
     "result": "PARTIAL",
-    "summary_fa": "Ollama فقط روی 127.0.0.1:11434؛ /api/version پاسخ 0.40.26 و مدل qwen2.5:1.5b پاسخ دقیق OK؛ API بومی و مسیر سازگار با OpenAI هر دو tool call دقیق برگرداندند؛ اتصال Qwen پاسخ OK داد، اما کار ایجنتی خواندن فایل با مدل 1.5B FAIL شد؛ روی loopback بدون احراز و توکن غلط 401 و با توکن درست 200",
-    "artifact": "integrations/global-registry/evidence/2026-12-28.json"
+    "summary_fa": "پروفایل کم‌حافظه OK با 1.09GB؛ مدل قوی‌تر RAM بیشتر می‌خواهد",
+    "artifact": "integrations/global-registry/evidence/2026-12-29.json"
   }
 }

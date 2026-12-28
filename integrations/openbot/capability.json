@@ -8,7 +8,7 @@
     "*"
   ],
   "imspsk_target": "integrations/openbot",
-  "status": "connected",
+  "status": "blocked",
   "version": "1.4.3+1ec527b6c148",
   "license": "MIT",
   "connection": {
@@ -20,16 +20,9 @@
   },
   "production": {
     "ready": false,
-    "gate": "PARTIAL",
+    "gate": "BLOCKED",
     "blockers_fa": [
-      "لایسنس Intelligence و هزینه‌ی احتمالی در تعارض با سقف هزینه‌ی صفر",
-      "زیرساخت Docker/Kubernetes و بهره‌برداری آن",
-      "کلید مدل و حریم داده نزد provider",
-      "ثبت در رجیستری سراسری IMSPSK هنوز انجام نشده است",
-      "اجرای کامل Docker/Kubernetes می‌خواهد و در این محیط نیست",
-      "حساب و لایسنس CopilotKit Intelligence و کلید مدل لازم است و داده نشد",
-      "نسخه‌ی دسکتاپ لینوکس ندارد",
-      "اجرای دوباره در این نوبت به‌علت هشدار خطر اجرا BLOCKED"
+      "حساب و لایسنس CopilotKit Intelligence و Docker/Kubernetes لازم است؛ با سقف هزینه صفر NO-GO"
     ],
     "security_controls": [
       "فقط loopback یا پشت احراز",
@@ -38,9 +31,9 @@
     ]
   },
   "evidence": {
-    "checked_at": "2026-12-28T23:30:00+03:30",
-    "result": "PARTIAL",
-    "summary_fa": "نتیجه ممیزی و تست امن: PARTIAL",
-    "artifact": "integrations/global-registry/evidence/2026-12-28.json"
+    "checked_at": "2026-12-29T01:50:00+03:30",
+    "result": "BLOCKED",
+    "summary_fa": "تست واحد 2/2 پاس؛ اجرای کامل مسدود",
+    "artifact": "integrations/global-registry/evidence/2026-12-29.json"
   }
 }

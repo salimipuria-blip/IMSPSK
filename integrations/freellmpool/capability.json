@@ -35,9 +35,9 @@
     ]
   },
   "evidence": {
-    "checked_at": "2026-12-28T23:30:00+03:30",
+    "checked_at": "2026-12-29T01:50:00+03:30",
     "result": "PARTIAL",
-    "summary_fa": "venv ایزوله و نصب از سورس؛ providers شانزده ارائه‌دهنده و ۲۳۵ مدل نشان داد و سه مورد بدون کلید کانفیگ‌شده بود؛ پروکسی روی 127.0.0.1 و هر دو مسیر /v1/models و /dashboard پاسخ 200 دادند؛ حدود ۷۲ تست خودش با ۲ fail. چت واقعی بدون کلید در این VM نرسید: پروکسی محیطی با httpx ناسازگار بود (InvalidURL: Invalid port) و خروجی مستقیم هم تایم‌اوت شد.",
-    "artifact": "integrations/global-registry/evidence/2026-12-28.json"
+    "summary_fa": "چت Kilo OK؛ سهمیه و لاگ پرامپت مانع است",
+    "artifact": "integrations/global-registry/evidence/2026-12-29.json"
   }
 }

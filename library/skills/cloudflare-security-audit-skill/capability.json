@@ -33,9 +33,9 @@
     ]
   },
   "evidence": {
-    "checked_at": "2026-12-28T23:30:00+03:30",
+    "checked_at": "2026-12-29T01:50:00+03:30",
     "result": "PARTIAL",
-    "summary_fa": "کپی ۸۵ فایل در HOME ایزوله و diff با سورس پین‌شده یکسان؛ advise.cjs با exit 0 یک واحد و برآورد حدود ۷ ایجنت و ۰٫۳ ساعت برای نمونه داد و هشدار نبود کانتینر یک‌بارمصرف را نشان داد. تست واحد ۴۴ پاس از ۵۱ بود؛ هر ۷ افتاده در safe-git و ناشی از پوشش امنیتی git همین سیستم (hatch-git) دانسته شد، پس آن بخش UNKNOWN است نه PASS و نه شاهد خرابی.",
-    "artifact": "integrations/global-registry/evidence/2026-12-28.json"
+    "summary_fa": "543/544 تست پاس؛ ممیزی کامل هزینه‌دار",
+    "artifact": "integrations/global-registry/evidence/2026-12-29.json"
   }
 }

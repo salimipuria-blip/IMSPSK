@@ -6,19 +6,19 @@
 - نسخه پین‌شده: `1.0.0`
 - مجوز: Owner-controlled (IMSPSK global capability; no third-party redistribution grant)
 - وضعیت اتصال: `connected`
-- گیت پروداکشن: `PARTIAL`؛ آماده پروداکشن: `نه`
+- گیت پروداکشن: `PASS`؛ آماده پروداکشن: `بله`
 
 این قابلیت انحصاری هیچ پروژه‌ای نیست. هر پروژه فقط با شناسه و نسخه به آن ارجاع می‌دهد و داده و پروفایل خودش نزد خودش می‌ماند. هیچ راز یا داده مصرف‌کننده‌ای در IMSPSK عمومی نیست.
 
-## شاهد تست
+## شاهد تست (2026-12-29T01:15:00+03:30)
 
-directory exists: managed-runtime parsed keys: ['amends', 'category', 'description', 'include_in_prompt', 'name', 'skill_improvement', 'title']؛ declared='custom_connector_website_signin' registry='custom_connector_website_signin'؛ 3365 chars, 30 lines; 1 local links checked, broken=[]
+اسکیل پایه اکنون آداپتور/ثبت سراسری دارد (skill.custom-connector-setup) و reviewed_revision اصلاحیه با هش فعلی پایه یکی است (b0c54815a340…)؛ مانع وابستگی رفع شد.
 
-شاهد کامل: `integrations/global-registry/evidence/2026-12-28.json`
+شاهد کامل: `integrations/global-registry/evidence/2026-12-28.json` و گزارش `evidence/prod-fix-skills-connectors-fa.md` در بسته محلی.
 
 ## موانع پروداکشن
 
-- اصلاحیه به اسکیل پایه custom_connector_setup وابسته است که هنوز در IMSPSK ثبت نشده است.
+- ندارد.
 
 ## کنترل‌های امنیتی
 

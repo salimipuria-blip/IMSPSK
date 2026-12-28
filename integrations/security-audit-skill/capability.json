@@ -32,9 +32,9 @@
     ]
   },
   "evidence": {
-    "checked_at": "2026-12-28T23:30:00+03:30",
+    "checked_at": "2026-12-29T01:50:00+03:30",
     "result": "PARTIAL",
-    "summary_fa": "advise.cjs روی نمونه مصنوعی برآورد حدود 7 ایجنت و 0.3 ساعت داد؛ 44 پاس از 51؛ 7 تست safe-git به‌علت پوشش امنیتی سیستم UNKNOWN ماند",
-    "artifact": "integrations/global-registry/evidence/2026-12-28.json"
+    "summary_fa": "543/544 تست پاس؛ 7 safe-git UNKNOWN و ممیزی کامل هزینه‌دار",
+    "artifact": "integrations/global-registry/evidence/2026-12-29.json"
   }
 }

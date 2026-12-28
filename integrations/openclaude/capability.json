@@ -33,9 +33,9 @@
     ]
   },
   "evidence": {
-    "checked_at": "2026-12-28T23:30:00+03:30",
+    "checked_at": "2026-12-29T01:50:00+03:30",
     "result": "PARTIAL",
-    "summary_fa": "نصب محلی ایزوله؛ --version خروجی 0.40.0 (OpenClaude) داد؛ چت واقعی بدون کلید با مدل رایگان kilo-auto/free پاسخ OK داد (evidence/openclaude-chat.log). از نظر کارکرد PASS است، اما حکم کلی به‌علت مجوز PARTIAL شد.",
-    "artifact": "integrations/global-registry/evidence/2026-12-28.json"
+    "summary_fa": "کد مشتق اختصاصی؛ اتکای پروداکشنی NO-GO تا بررسی حقوقی",
+    "artifact": "integrations/global-registry/evidence/2026-12-29.json"
   }
 }

@@ -6,19 +6,19 @@
 - نسخه پین‌شده: `1.0.0`
 - مجوز: Owner-controlled (IMSPSK global capability; no third-party redistribution grant)
 - وضعیت اتصال: `connected`
-- گیت پروداکشن: `PARTIAL`؛ آماده پروداکشن: `نه`
+- گیت پروداکشن: `PASS`؛ آماده پروداکشن: `بله`
 
 این قابلیت انحصاری هیچ پروژه‌ای نیست. هر پروژه فقط با شناسه و نسخه به آن ارجاع می‌دهد و داده و پروفایل خودش نزد خودش می‌ماند. هیچ راز یا داده مصرف‌کننده‌ای در IMSPSK عمومی نیست.
 
-## شاهد تست
+## شاهد تست (2026-12-29T01:15:00+03:30)
 
-directory exists: managed-runtime parsed keys: ['amends', 'description', 'id', 'include_in_prompt', 'require_auth', 'skill_improvement', 'title']؛ declared='custom.cloudflare_public_link' registry='custom.cloudflare_public_link'؛ 730 chars, 12 lines; 1 local links checked, broken=[]
+کانکتور پایه اکنون آداپتور سراسری دارد و زنده فقط‌خواندنی تست شد: status=connected و whoami پاسخ داد؛ reviewed_revision با سند پایه یکی است. اسکوپ نوشتن انتشار همچنان پیش از هر انتشار جداگانه چک می‌شود و این گیت ادعای دیپلوی نیست.
 
-شاهد کامل: `integrations/global-registry/evidence/2026-12-28.json`
+شاهد کامل: `integrations/global-registry/evidence/2026-12-28.json` و گزارش `evidence/prod-fix-skills-connectors-fa.md` در بسته محلی.
 
 ## موانع پروداکشن
 
-- اصلاحیه به کانکتور پایه Cloudflare وابسته است؛ وضعیت زنده حساب در این نوبت اثبات نشد.
+- ندارد.
 
 ## کنترل‌های امنیتی
 

@@ -38,9 +38,9 @@
     ]
   },
   "evidence": {
-    "checked_at": "2026-12-28T23:30:00+03:30",
+    "checked_at": "2026-12-29T01:50:00+03:30",
     "result": "BLOCKED",
-    "summary_fa": "نتیجه ممیزی و تست امن: BLOCKED",
-    "artifact": "integrations/global-registry/evidence/2026-12-28.json"
+    "summary_fa": "فقط آماده‌سازی؛ اجرا تأیید صریح مالک می‌خواهد",
+    "artifact": "integrations/global-registry/evidence/2026-12-29.json"
   }
 }

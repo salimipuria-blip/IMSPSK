@@ -8,7 +8,7 @@
     "*"
   ],
   "imspsk_target": "integrations/t3code",
-  "status": "blocked",
+  "status": "connected",
   "version": "t3@0.1.18 (npm; upstream HEAD at check cd484708b0f5e48b21d475656f858973c87a924b)",
   "license": "MIT (package t3)",
   "connection": {
@@ -20,11 +20,9 @@
   },
   "production": {
     "ready": false,
-    "gate": "BLOCKED",
+    "gate": "PARTIAL",
     "blockers_fa": [
-      "دانلود ران‌تایم در شبکه این VM مسدود/تایم‌اوت است",
-      "برای کار واقعی یک ایجنت نصب و لاگین‌شده مثل Claude Code یا Codex می‌خواهد؛ لاگین انجام نشد و حساب/هزینه آن جدا است",
-      "تا اجرای واقعی و health روی loopback دیده نشود PASS نیست"
+      "لاگین ایجنت ارائه‌دهنده تست نشده؛ دسترسی غیرمحلی فقط پس از احراز و جفت‌سازی"
     ],
     "security_controls": [
       "فقط loopback یا پشت احراز",
@@ -33,9 +31,9 @@
     ]
   },
   "evidence": {
-    "checked_at": "2026-12-28T23:30:00+03:30",
-    "result": "BLOCKED",
-    "summary_fa": "نصب محلی ایزوله موفق بود (evidence/t3-npm-install.log) اما اجرای اول باید ران‌تایم 0.1.18 را دانلود کند و دانلود در این محیط سه بار پس از ۴۵ ثانیه تایم‌اوت شد و فقط پوشه‌های staging ناتمام ماند (evidence/t3-run.log). کلون کامل سورس هم دو بار با قطع شبکه ناتمام مانده بود.",
-    "artifact": "integrations/global-registry/evidence/2026-12-28.json"
+    "checked_at": "2026-12-29T01:50:00+03:30",
+    "result": "PARTIAL",
+    "summary_fa": "دانلود کامل، SHA256 رسمی OK، serve روی loopback پاسخ 200",
+    "artifact": "integrations/global-registry/evidence/2026-12-29.json"
   }
 }

@@ -10,15 +10,15 @@
 
 این قابلیت انحصاری هیچ پروژه‌ای نیست. هر پروژه فقط با شناسه و نسخه به آن ارجاع می‌دهد و داده و پروفایل خودش نزد خودش می‌ماند. هیچ راز یا داده مصرف‌کننده‌ای در IMSPSK عمومی نیست.
 
-## شاهد تست
+## شاهد تست (2026-12-29T01:15:00+03:30)
 
-directory exists: managed-runtime parsed keys: ['description', 'id', 'include_in_prompt', 'require_auth', 'title']؛ declared='custom.anymodel' registry='custom.anymodel'؛ 1926 chars, 53 lines; 0 local links checked, broken=[]
+بدون مصرف اعتبار: helper کامپایل شد (py_compile معادل)، میزبان anymodel.org و مدل cc/claude-opus-5-6 با سند کانکتور یکی است؛ هیچ درخواست شبکه‌ای ارسال نشد.
 
-شاهد کامل: `integrations/global-registry/evidence/2026-12-28.json`
+شاهد کامل: `integrations/global-registry/evidence/2026-12-28.json` و گزارش `evidence/prod-fix-skills-connectors-fa.md` در بسته محلی.
 
 ## موانع پروداکشن
 
-- تست زنده نیازمند مصرف اعتبار/سهمیه و تأیید صریح جداست؛ موجودی جاری اثبات نشده است.
+- تست زنده مدل نیازمند مصرف اعتبار و تأیید صریح جداست؛ موجودی جاری اثبات نشده (آخرین شاهد 402 در ۲۰۲۶-۱۲-۲۶).
 
 ## کنترل‌های امنیتی
 

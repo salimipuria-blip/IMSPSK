@@ -19,11 +19,9 @@
     "pull_request": "https://github.com/salimipuria-blip/IMSPSK/pull/199"
   },
   "production": {
-    "ready": false,
-    "gate": "PARTIAL",
-    "blockers_fa": [
-      "اصلاحیه به اسکیل پایه custom_connector_setup وابسته است که هنوز در IMSPSK ثبت نشده است."
-    ],
+    "ready": true,
+    "gate": "PASS",
+    "blockers_fa": [],
     "security_controls": [
       "allowlist پین‌شده",
       "بدون راز در رجیستری عمومی",
@@ -31,10 +29,11 @@
     ]
   },
   "evidence": {
-    "checked_at": "2026-12-28T23:30:00+03:30",
-    "result": "PARTIAL",
-    "summary_fa": "directory exists: managed-runtime parsed keys: ['amends', 'category', 'description', 'include_in_prompt', 'name', 'skill_improvement', 'title']؛ declared='custom_connector_website_signin' registry='custom_connector_website_signin'؛ 3365 chars, 30 lines; 1 local links checked, broken=[]",
-    "artifact": "integrations/global-registry/evidence/2026-12-28.json"
+    "checked_at": "2026-12-29T01:50:00+03:30",
+    "result": "PASS",
+    "summary_fa": "آداپتور سراسری اسکیل پایه با بازبینی پین‌شده ثبت و اصلاحیه راستی‌آزمایی شد",
+    "artifact": "integrations/global-registry/evidence/2026-12-29.json"
   },
+  "notes_fa": "در Muse سراسری فعال است؛ هنوز در IMSPSK ثبت نشده.",
   "doc_sha256": "998126fe06811de468e564d4f7cf1325de93f7d8cf7695f587b10fd4e904c3b9"
 }

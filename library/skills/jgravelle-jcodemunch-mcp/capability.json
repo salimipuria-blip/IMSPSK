@@ -34,9 +34,9 @@
     ]
   },
   "evidence": {
-    "checked_at": "2026-12-28T23:30:00+03:30",
+    "checked_at": "2026-12-29T01:50:00+03:30",
     "result": "PARTIAL",
-    "summary_fa": "تست واقعی MCP در ادامه همان روز انجام و در evidence/report-fa.md ثبت شد: initialize موفق با serverInfo نسخه 1.108.572، tools/list کامل ۸۹ ابزار، index_folder روی نمونه مصنوعی موفق (۶ نماد)، search_symbols نماد یکتای مصنوعی را پیدا کرد و سرور با بستن stdin با exit 0 متوقف شد. تله‌متری و دانلود توکنایزر خاموش بودند و telemetry.db ساخته نشد. کارکرد PASS است اما حکم کلی به‌علت مجوز تجاری PARTIAL و برای استفاده تجاری NO-GO است.",
-    "artifact": "integrations/global-registry/evidence/2026-12-28.json"
+    "summary_fa": "MCP پاس؛ استفاده تجاری بدون مجوز پولی NO-GO",
+    "artifact": "integrations/global-registry/evidence/2026-12-29.json"
   }
 }

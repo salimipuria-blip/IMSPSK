@@ -31,10 +31,11 @@
     ]
   },
   "evidence": {
-    "checked_at": "2026-12-28T23:30:00+03:30",
+    "checked_at": "2026-12-29T01:50:00+03:30",
     "result": "PARTIAL",
-    "summary_fa": "directory exists: managed-runtime parsed keys: ['category', 'description', 'include_in_prompt', 'name', 'title']؛ declared='infinity_mega_skill_arex_3_2' registry='infinity_mega_skill_arex_3_2'؛ 16731 chars, 332 lines; 0 local links checked, broken=[]",
-    "artifact": "integrations/global-registry/evidence/2026-12-28.json"
+    "summary_fa": "مأموریت مصنوعی AC1-AC4 پاس؛ بنچمارک هم‌شرایط با 6.2 نیست",
+    "artifact": "integrations/global-registry/evidence/2026-12-29.json"
   },
+  "notes_fa": "روش AREX قابل استفاده سراسری است؛ مأموریت فعلی IMS یک مصرف‌کننده است.",
   "doc_sha256": "34bf41a1e982c60126940b5ed1ec0645f847847acefd3b394e03a1fd6feaa158"
 }

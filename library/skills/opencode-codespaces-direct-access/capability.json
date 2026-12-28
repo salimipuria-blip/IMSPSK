@@ -31,10 +31,11 @@
     ]
   },
   "evidence": {
-    "checked_at": "2026-12-28T23:30:00+03:30",
+    "checked_at": "2026-12-29T01:50:00+03:30",
     "result": "PARTIAL",
-    "summary_fa": "directory exists: managed-runtime parsed keys: ['category', 'description', 'include_in_prompt', 'name', 'skill_improvement', 'title']؛ declared='opencode_codespaces_direct_access' registry='opencode_codespaces_direct_access'؛ 5551 chars, 62 lines; 1 local links checked, broken=[]",
-    "artifact": "integrations/global-registry/evidence/2026-12-28.json"
+    "summary_fa": "بازیابی ایدمپوتنت تست شد؛ چرخه خواب/بیداری واقعی اثبات نشده",
+    "artifact": "integrations/global-registry/evidence/2026-12-29.json"
   },
+  "notes_fa": "در Muse سراسری فعال است؛ هنوز در IMSPSK ثبت نشده.",
   "doc_sha256": "4374e50e0a69ebae75603229c2927dfef699c6e4dfcb742880cc8b042d0b6b1b"
 }

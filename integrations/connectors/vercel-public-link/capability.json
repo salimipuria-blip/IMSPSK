@@ -31,10 +31,11 @@
     ]
   },
   "evidence": {
-    "checked_at": "2026-12-28T23:30:00+03:30",
+    "checked_at": "2026-12-29T01:50:00+03:30",
     "result": "PARTIAL",
-    "summary_fa": "directory exists: managed-runtime parsed keys: ['amends', 'description', 'id', 'include_in_prompt', 'require_auth', 'skill_improvement', 'title']؛ declared='custom.vercel_public_link' registry='custom.vercel_public_link'؛ 526 chars, 10 lines; 1 local links checked, broken=[]",
-    "artifact": "integrations/global-registry/evidence/2026-12-28.json"
+    "summary_fa": "Vercel connected ولی list_teams خالی؛ scope اثبات نشده",
+    "artifact": "integrations/global-registry/evidence/2026-12-29.json"
   },
+  "notes_fa": "کانکتور سراسری است؛ اعتبارنامه فقط در خزانه امن می‌ماند و هرگز وارد IMSPSK عمومی نمی‌شود.",
   "doc_sha256": "e979c08ab1180bc3949ff58d64fdd26651a494742b0d73fdc18dbb1ea1385ccd"
 }

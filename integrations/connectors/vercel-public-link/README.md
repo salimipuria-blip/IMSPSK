@@ -10,15 +10,15 @@
 
 این قابلیت انحصاری هیچ پروژه‌ای نیست. هر پروژه فقط با شناسه و نسخه به آن ارجاع می‌دهد و داده و پروفایل خودش نزد خودش می‌ماند. هیچ راز یا داده مصرف‌کننده‌ای در IMSPSK عمومی نیست.
 
-## شاهد تست
+## شاهد تست (2026-12-29T01:15:00+03:30)
 
-directory exists: managed-runtime parsed keys: ['amends', 'description', 'id', 'include_in_prompt', 'require_auth', 'skill_improvement', 'title']؛ declared='custom.vercel_public_link' registry='custom.vercel_public_link'؛ 526 chars, 10 lines; 1 local links checked, broken=[]
+فقط‌خواندنی: status=connected، list_teams teams=[] count=0؛ reviewed_revision با سند پایه یکی است؛ هیچ دیپلوی/تغییری انجام نشد.
 
-شاهد کامل: `integrations/global-registry/evidence/2026-12-28.json`
+شاهد کامل: `integrations/global-registry/evidence/2026-12-28.json` و گزارش `evidence/prod-fix-skills-connectors-fa.md` در بسته محلی.
 
 ## موانع پروداکشن
 
-- اصلاحیه به کانکتور پایه Vercel وابسته است و scope تیم پیش‌تر 403 داده بود؛ وضعیت زنده اثبات نشد.
+- کانکتور پایه آداپتور سراسری گرفت و status=connected است، اما list_teams خالی است (count=0)؛ اسکوپ تیم/پروژه اثبات نشده و قطع‌ووصل دوباره راه‌حل نیست.
 
 ## کنترل‌های امنیتی
 

@@ -34,9 +34,9 @@
     ]
   },
   "evidence": {
-    "checked_at": "2026-12-28T23:30:00+03:30",
+    "checked_at": "2026-12-29T01:50:00+03:30",
     "result": "PARTIAL",
-    "summary_fa": "شاهد بعدی evidence/mcp-test.json حکم PASS دارد و گزارش اولیه UNKNOWN را تکمیل می‌کند: initialize با serverInfo نسخه 2.2.24، فهرست ۹ ابزار ctx_*، ایندکس متن مصنوعی با نشان یکتا و بازیابی همان نشان با ctx_search موفق بود. نصب npm دقیق 2.2.24 با --ignore-scripts در HOME ایزوله انجام شده بود.",
-    "artifact": "integrations/global-registry/evidence/2026-12-28.json"
+    "summary_fa": "allowlist تست شد؛ مجوز Elastic مانع hosted است",
+    "artifact": "integrations/global-registry/evidence/2026-12-29.json"
   }
 }

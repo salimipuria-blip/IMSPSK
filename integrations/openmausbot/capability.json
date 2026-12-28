@@ -34,9 +34,9 @@
     ]
   },
   "evidence": {
-    "checked_at": "2026-12-28T23:30:00+03:30",
+    "checked_at": "2026-12-29T01:50:00+03:30",
     "result": "PARTIAL",
-    "summary_fa": "نصب ایزوله با frozen-lockfile و ignore-scripts؛ تست نهایی 303 pass و 1 skip؛ سرو محلی 127.0.0.1 پاسخ 200 و بعد متوقف شد؛ دستور یکپارچه رسمی pnpm build به‌علت کمبود حافظه عیناً پاس نشد؛ PASS کامل ادعا نمی‌شود؛ دریافت model-manifest از شبکه در انتظار تأیید ماند و کنار گذاشته شد؛ UNKNOWN",
-    "artifact": "integrations/global-registry/evidence/2026-12-28.json"
+    "summary_fa": "قفل ask و تست approval پاس؛ بیلد یکپارچه OOM",
+    "artifact": "integrations/global-registry/evidence/2026-12-29.json"
   }
 }

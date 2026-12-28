@@ -10,15 +10,15 @@
 
 این قابلیت انحصاری هیچ پروژه‌ای نیست. هر پروژه فقط با شناسه و نسخه به آن ارجاع می‌دهد و داده و پروفایل خودش نزد خودش می‌ماند. هیچ راز یا داده مصرف‌کننده‌ای در IMSPSK عمومی نیست.
 
-## شاهد تست
+## شاهد تست (2026-12-29T01:15:00+03:30)
 
-directory exists: managed-runtime parsed keys: ['description', 'id', 'include_in_prompt', 'require_auth', 'title']؛ declared='custom.apmix' registry='custom.apmix'؛ 1694 chars, 51 lines; 0 local links checked, broken=[]
+بدون مصرف اعتبار: helper کامپایل شد، میزبان api.apmix.ai و مدل hy4-flash-free با سند کانکتور یکی است؛ هیچ درخواست شبکه‌ای ارسال نشد.
 
-شاهد کامل: `integrations/global-registry/evidence/2026-12-28.json`
+شاهد کامل: `integrations/global-registry/evidence/2026-12-28.json` و گزارش `evidence/prod-fix-skills-connectors-fa.md` در بسته محلی.
 
 ## موانع پروداکشن
 
-- کلید فعلی نامعتبر گزارش شده و تست زنده نیازمند کلید تازه در مسیر امن و تأیید صریح جداست.
+- کلید فعلی نامعتبر گزارش شده؛ تست زنده نیازمند کلید تازه در مسیر امن و تأیید صریح جداست.
 
 ## کنترل‌های امنیتی
 

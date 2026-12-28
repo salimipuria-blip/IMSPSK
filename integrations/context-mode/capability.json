@@ -32,9 +32,9 @@
     ]
   },
   "evidence": {
-    "checked_at": "2026-12-28T23:30:00+03:30",
+    "checked_at": "2026-12-29T01:50:00+03:30",
     "result": "PARTIAL",
-    "summary_fa": "initialize نسخه 2.2.24 و tools/list تعداد 9 ابزار ctx_* برگرداند؛ ایندکس متن مصنوعی و بازیابی همان نشان یکتا با ctx_search موفق بود",
-    "artifact": "integrations/global-registry/evidence/2026-12-28.json"
+    "summary_fa": "allowlist و قفل ابزار خطرناک تست شد؛ مجوز Elastic مانع hosted است",
+    "artifact": "integrations/global-registry/evidence/2026-12-29.json"
   }
 }

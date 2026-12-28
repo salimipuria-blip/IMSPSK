@@ -33,9 +33,9 @@
     ]
   },
   "evidence": {
-    "checked_at": "2026-12-28T23:30:00+03:30",
+    "checked_at": "2026-12-29T01:50:00+03:30",
     "result": "PARTIAL",
-    "summary_fa": "باینری رسمی ریلیز با چک‌سام SHA256 راستی‌آزمایی شد (OK)؛ --version خروجی 0.1.14 داد؛ SDK پایتون در venv ایزوله import شد. اما doctor check گفت Docker نیست (failed to execute docker info) و گیت‌وی کانفیگ نشده؛ ساخت سندباکس بدون Docker/Podman ممکن نشد.",
-    "artifact": "integrations/global-registry/evidence/2026-12-28.json"
+    "summary_fa": "bwrap پاس؛ سندباکس واقعی بدون Docker اثبات نشده",
+    "artifact": "integrations/global-registry/evidence/2026-12-29.json"
   }
 }
