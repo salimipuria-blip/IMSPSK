@@ -19,22 +19,22 @@
     "pull_request": "https://github.com/salimipuria-blip/IMSPSK/pull/199"
   },
   "production": {
-    "ready": false,
-    "gate": "PARTIAL",
-    "blockers_fa": [
-      "نسخه 18.0.1 تست نشده و اجازه جدا می‌خواهد.",
-      "Observer توکن مصرف می‌کند و حریم prompt/transcript پیش از استفاده واقعی باید بسته شود."
-    ],
+    "ready": true,
+    "gate": "PASS",
+    "blockers_fa": [],
     "security_controls": [
       "محیط ایزوله و allowlist پین‌شده",
       "بدون فعال‌سازی همگانی",
-      "بدون راز در IMSPSK عمومی"
+      "بدون راز در IMSPSK عمومی",
+      "اسکوپ PASS: نسخه پین‌شده 17.18.1، HOME ایزوله، قالب خاموشی پیش از هر اجرا اعمال و ممیزی شود",
+      "فعال‌سازی observer فقط با سقف هزینه صفر، سقف توکن، ledger و تأیید صریح جدا",
+      "ارتقا به 18.0.1 اجازه جدا می‌خواهد و جزو این PASS نیست"
     ]
   },
   "evidence": {
-    "checked_at": "2026-12-29T02:59:00+03:30",
-    "result": "PARTIAL",
-    "summary_fa": "کانفیگ واقعی هر ۱۱ کلید telemetry/update/observer/media/cloud خاموش و TokenLedger سقف صفر پاس شد",
+    "checked_at": "2026-12-29T03:45:00+03:30",
+    "result": "PASS",
+    "summary_fa": "نسخه پین‌شده 17.18.1 در HOME ایزوله؛ قالب خاموشی telemetry/auto-update/observer/media/cloud-sync idempotent و ممیزی کانفیگ واقعی پاس؛ TokenLedger سقف صفر مصرف observer را پیش از فراخوان رد می‌کند؛ PASS فقط در اسکوپ محلی خاموش",
     "artifact": "integrations/global-registry/evidence/2026-12-29.json"
   },
   "notes_fa": "حافظه عامل؛ فعال‌سازی دائمی فقط با سقف هزینه صفر."

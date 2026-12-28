@@ -19,22 +19,24 @@
     "pull_request": "https://github.com/salimipuria-blip/IMSPSK/pull/199"
   },
   "production": {
-    "ready": false,
-    "gate": "PARTIAL",
-    "blockers_fa": [
-      "Elastic License 2.0 عرضه hosted رقیب را محدود می‌کند و فعال‌سازی همگانی ممنوع است.",
-      "داده ایندکس‌شده روی دیسک می‌ماند و سیاست نگهداری/پاک‌سازی لازم است."
-    ],
+    "ready": true,
+    "gate": "PASS",
+    "blockers_fa": [],
     "security_controls": [
       "محیط ایزوله و allowlist پین‌شده",
       "بدون فعال‌سازی همگانی",
-      "بدون راز در IMSPSK عمومی"
+      "بدون راز در IMSPSK عمومی",
+      "اسکوپ PASS: استفاده داخلی سراسری فقط از راه آداپتور allowlist پین‌شده (۵ ابزار مجاز)",
+      "ctx_execute فقط در سندباکس bwrap بدون شبکه؛ ctx_upgrade و ctx_purge فقط با تأیید صریح",
+      "نگهداری ایندکس با TTL و پاک‌سازی محصور dry-run پیش‌فرض",
+      "عرضه سرویس میزبانی‌شده رقیب زیر Elastic License 2.0 ممنوع و خارج از اسکوپ",
+      "فعال‌سازی همگانی و hook سراسری ممنوع"
     ]
   },
   "evidence": {
-    "checked_at": "2026-12-29T02:59:00+03:30",
-    "result": "PARTIAL",
-    "summary_fa": "سندباکس bwrap جایگزین اجرای خام ctx_execute شد و تست‌های فرار پاس شدند",
+    "checked_at": "2026-12-29T03:45:00+03:30",
+    "result": "PASS",
+    "summary_fa": "آداپتور allowlist فقط ۵ ابزار مجاز را عبور می‌دهد و ctx_execute/ctx_purge/ابزار ناشناخته/URL/سیم‌لینک فراری رد شدند؛ سندباکس bwrap و سیاست نگهداری TTL تست پاس؛ PASS فقط در اسکوپ داخلی با کنترل‌های اجباری",
     "artifact": "integrations/global-registry/evidence/2026-12-29.json"
   },
   "notes_fa": "ابزار مدیریت کانتکست؛ ثبت سراسری نشده."

@@ -22,7 +22,7 @@
     "ready": false,
     "gate": "PARTIAL",
     "blockers_fa": [
-      "چرخه واقعی خواب/بیداری Codespace، اعمال postStartCommand و ورود کاربر با پاسخ مدل اجازه جدا می‌خواهد."
+      "چرخه واقعی خواب/بیداری Codespace، اعمال postStartCommand در ریپو و ورود مستقیم کاربر با پاسخ مدل در رابط خودش هنوز اثبات نشده و اجازه جدا می‌خواهد؛ شبیه‌سازی محلی جای آن را نمی‌گیرد."
     ],
     "security_controls": [
       "allowlist پین‌شده",
@@ -31,9 +31,9 @@
     ]
   },
   "evidence": {
-    "checked_at": "2026-12-29T02:59:00+03:30",
+    "checked_at": "2026-12-29T03:45:00+03:30",
     "result": "PARTIAL",
-    "summary_fa": "ensure-opencode سخت‌سازی شد و شبیه‌سازی خواب/بیداری ۱۹/۱۹ پاس شد",
+    "summary_fa": "اسکریپت بازیابی سخت‌سازی شد: ۲۵ بررسی پاس، ۱۶ گارد خروج ۲، دو بیداری هم‌زمان دقیقاً یک started؛ چرخه واقعی Codespace اثبات نشده",
     "artifact": "integrations/global-registry/evidence/2026-12-29.json"
   },
   "notes_fa": "در Muse سراسری فعال است؛ هنوز در IMSPSK ثبت نشده.",

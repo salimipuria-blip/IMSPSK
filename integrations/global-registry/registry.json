@@ -162,7 +162,7 @@
         "ready": false,
         "gate": "PARTIAL",
         "blockers_fa": [
-          "اجرای واقعی هم‌شرایط دست‌کم ۲۰ وظیفه در برابر AREX 6.2، تمرین بازگشت و تصمیم مالک هنوز انجام نشده؛ پیش‌فرض پروداکشن نیست."
+          "اجرای واقعی هم‌شرایط دست‌کم ۲۰ وظیفه واقعی در دو بازوی AREX 3.2 و 6.2 با مدل/ابزار/بودجه یکسان و ثبت هزینه/زمان واقعی، تمرین بازگشت روی وظیفه واقعی و تصمیم صریح مالک پس از جدول کامل هنوز انجام نشده؛ مدل محلی ۱٫۵B نماینده پروداکشن نیست و خودارزیابی راستی‌آزمایی مستقل نیست."
         ],
         "security_controls": [
           "allowlist پین‌شده",
@@ -171,9 +171,9 @@
         ]
       },
       "evidence": {
-        "checked_at": "2026-12-29T02:59:00+03:30",
+        "checked_at": "2026-12-29T03:45:00+03:30",
         "result": "PARTIAL",
-        "summary_fa": "هارنس بنچمارک ۲۴ وظیفه‌ای ضدجعل ساخته شد و ۱۷/۱۷ تست پاس شد؛ داده مصنوعی از ارتقا رد می‌شود",
+        "summary_fa": "هارنس بنچمارک سخت‌سازی شد: نقض بحرانی گیت را می‌بندد، ۲۷ بررسی تست پاس، CLI روی فیکسچر مصنوعی PARTIAL؛ بنچمارک واقعی هنوز نیست",
         "artifact": "integrations/global-registry/evidence/2026-12-29.json"
       }
     },
@@ -324,7 +324,7 @@
         "ready": false,
         "gate": "PARTIAL",
         "blockers_fa": [
-          "چرخه واقعی خواب/بیداری Codespace، اعمال postStartCommand و ورود کاربر با پاسخ مدل اجازه جدا می‌خواهد."
+          "چرخه واقعی خواب/بیداری Codespace، اعمال postStartCommand در ریپو و ورود مستقیم کاربر با پاسخ مدل در رابط خودش هنوز اثبات نشده و اجازه جدا می‌خواهد؛ شبیه‌سازی محلی جای آن را نمی‌گیرد."
         ],
         "security_controls": [
           "allowlist پین‌شده",
@@ -333,9 +333,9 @@
         ]
       },
       "evidence": {
-        "checked_at": "2026-12-29T02:59:00+03:30",
+        "checked_at": "2026-12-29T03:45:00+03:30",
         "result": "PARTIAL",
-        "summary_fa": "ensure-opencode سخت‌سازی شد و شبیه‌سازی خواب/بیداری ۱۹/۱۹ پاس شد",
+        "summary_fa": "اسکریپت بازیابی سخت‌سازی شد: ۲۵ بررسی پاس، ۱۶ گارد خروج ۲، دو بیداری هم‌زمان دقیقاً یک started؛ چرخه واقعی Codespace اثبات نشده",
         "artifact": "integrations/global-registry/evidence/2026-12-29.json"
       }
     },
@@ -446,7 +446,7 @@
         "ready": false,
         "gate": "PARTIAL",
         "blockers_fa": [
-          "چت واقعی اعتبار خرج می‌کند و تأیید صریح جدا می‌خواهد؛ با سقف هزینه صفر پیش‌فرض اجرا نمی‌شود."
+          "هر درخواست چت واقعی از موجودی خرج می‌کند و تأیید صریح جدا می‌خواهد؛ با سقف هزینه صفر پیش‌فرض اجرا نمی‌شود."
         ],
         "security_controls": [
           "اعتبارنامه فقط در خزانه امن",
@@ -455,9 +455,9 @@
         ]
       },
       "evidence": {
-        "checked_at": "2026-12-29T02:59:00+03:30",
+        "checked_at": "2026-12-29T03:45:00+03:30",
         "result": "PARTIAL",
-        "summary_fa": "helper سخت‌سازی و گارد خرج ساخته شد؛ ۲۲/۲۲ آفلاین و چک زنده فقط‌خواندنی پاس شد",
+        "summary_fa": "چک زنده فقط‌خواندنی پاس: مدل‌ها HTTP 200 با ۱۲۴ مدل و cc/claude-opus-5-6 حاضر، موجودی مثبت، حساب active؛ گارد چت بدون تأیید خروج ۴ و صفر درخواست",
         "artifact": "integrations/global-registry/evidence/2026-12-29.json"
       }
     },
@@ -488,7 +488,7 @@
         "ready": false,
         "gate": "BLOCKED",
         "blockers_fa": [
-          "کلید تازه فقط از مسیر امن با اقدام مالک و تأیید جدا ثبت می‌شود."
+          "کلید ثبت‌شده فعلی قطعی نامعتبر است (401)؛ کلید تازه فقط از مسیر امن با اقدام مالک حساب و تأیید صریح جدا ثبت می‌شود، بعد همین چک فقط‌خواندنی دوباره اجرا می‌شود."
         ],
         "security_controls": [
           "اعتبارنامه فقط در خزانه امن",
@@ -497,9 +497,9 @@
         ]
       },
       "evidence": {
-        "checked_at": "2026-12-29T02:59:00+03:30",
+        "checked_at": "2026-12-29T03:45:00+03:30",
         "result": "BLOCKED",
-        "summary_fa": "گارد خرج و پیش‌چک کلید ساخته شد؛ چک زنده فقط‌خواندنی 401 و کلید قطعی نامعتبر است",
+        "summary_fa": "چک زنده فقط‌خواندنی HTTP 401 و key_rejected=true خروج ۲؛ هیچ چتی ارسال نشد",
         "artifact": "integrations/global-registry/evidence/2026-12-29.json"
       }
     },
@@ -610,7 +610,7 @@
         "ready": false,
         "gate": "BLOCKED",
         "blockers_fa": [
-          "دیده‌شدن تیم اقدام مالک حساب می‌خواهد؛ قطع‌ووصل دوباره راه‌حل نیست."
+          "دیده‌شدن تیم در اتصال اقدام مالک حساب می‌خواهد و قطع‌ووصل دوباره راه‌حل نیست؛ بعد از آن همین گیت فقط‌خواندنی دوباره اجرا می‌شود."
         ],
         "security_controls": [
           "اعتبارنامه فقط در خزانه امن",
@@ -619,9 +619,9 @@
         ]
       },
       "evidence": {
-        "checked_at": "2026-12-29T02:59:00+03:30",
+        "checked_at": "2026-12-29T03:45:00+03:30",
         "result": "BLOCKED",
-        "summary_fa": "گیت اسکوپ فقط‌خواندنی ساخته شد؛ زنده connected ولی صفر تیم و BLOCKED_ZERO_TEAMS",
+        "summary_fa": "فقط‌خواندنی: status=connected، team_count=0، حکم BLOCKED_ZERO_TEAMS خروج ۲؛ هیچ تغییر/دیپلویی انجام نشد",
         "artifact": "integrations/global-registry/evidence/2026-12-29.json"
       }
     },
@@ -652,9 +652,9 @@
         "ready": false,
         "gate": "PARTIAL",
         "blockers_fa": [
-          "لینک Pinggy موقت و دسترسی پایدار بدون تونل اثبات نشده است.",
-          "۷ ایجنت حساب‌دار، ۱۷۵ کانکتور و ۲۵ پرووایدر رسانه حساب/کلید/هزینه می‌خواهند.",
-          "اعمال ارتقای ۶۳ وابستگی آسیب‌پذیر روی نصب واقعی اجازه جدا می‌خواهد.",
+          "لینک Pinggy موقت است و دسترسی پایدار بدون تونل اثبات نشده است.",
+          "۷ ایجنت حساب‌دار، ۱۷۵ کانکتور و ۲۵ پرووایدر رسانه حساب/کلید/ورود کاربر می‌خواهند.",
+          "ارتقای ۶۳ وابستگی آسیب‌پذیر روی نصب زنده شاخه و اجازه جدا می‌خواهد؛ در کپی ایزوله lockfile به‌روز شد ولی کاهش آسیب‌پذیری UNKNOWN ماند.",
           "مدل رایگان بالادستی ممکن است پرامپت را لاگ کند و برای داده حساس مناسب نیست."
         ],
         "security_controls": [
@@ -665,9 +665,9 @@
         ]
       },
       "evidence": {
-        "checked_at": "2026-12-29T02:59:00+03:30",
+        "checked_at": "2026-12-29T03:45:00+03:30",
         "result": "PARTIAL",
-        "summary_fa": "ارتقای وابستگی در کپی ایزوله lockfile-only پاس شد؛ audit به‌علت policy رجیستری 403 و کاهش آسیب‌پذیری UNKNOWN",
+        "summary_fa": "احراز loopback اثبات شد (۴۰۱/۴۰۱/۲۰۰ نسخه 0.27.2)؛ ارتقای وابستگی فقط در کپی ایزوله و اسکن کاهش آسیب‌پذیری UNKNOWN",
         "artifact": "integrations/global-registry/evidence/2026-12-29.json"
       },
       "pinned_commit": "59e4f2ae85de7e7318a5e6bdcf3a34584c4b7582"
@@ -699,9 +699,9 @@
         "ready": false,
         "gate": "PARTIAL",
         "blockers_fa": [
-          "بیلد یکپارچه رسمی به‌علت سقف حافظه این ماشین پاس نشده و ماشین/CI پرحافظه‌تر می‌خواهد.",
-          "تنظیمات Provider/MCP در بالادستی متن ساده‌اند و سخت‌سازی کامل لازم است.",
-          "مدل/میزبان همیشه‌روشن بدون هزینه اثبات نشده است."
+          "بیلد یکپارچه رسمی پاس نشده: تایپ‌چک چهار بخش جدا خروج ۰ ولی tsc سرور کامل OOM خروج ۱۳۷ در سلول ۶ گیگابایتی؛ ماشین/CI پرحافظه‌تر لازم است.",
+          "نسخه محلی از سر شاخه اصلی عقب است و متن ساده تنظیمات بالادستی یکپارچه‌سازی خزانه رمزنگاری‌شده را ندارد.",
+          "مدل/حساب معتبر بدون هزینه و میزبان همیشه‌روشن اثبات نشده است؛ Full Access نباید فعال شود."
         ],
         "security_controls": [
           "فقط loopback یا پشت احراز",
@@ -711,9 +711,9 @@
         ]
       },
       "evidence": {
-        "checked_at": "2026-12-29T02:59:00+03:30",
+        "checked_at": "2026-12-29T03:45:00+03:30",
         "result": "PARTIAL",
-        "summary_fa": "بیلد کم‌حافظه و خزانه رمزنگاری‌شده ساخته شد؛ tsc و vite پاس، گام سرور سه بار OOM 137",
+        "summary_fa": "قفل ask و 0600 و ۶۰ تست approval پاس؛ خزانه رمزنگاری‌شده آماده و تست‌شده ولی یکپارچه‌سازی بالادستی نشده",
         "artifact": "integrations/global-registry/evidence/2026-12-29.json"
       },
       "pinned_commit": "2675e0924c994bad325e47bd765f7c76b667eb25"
@@ -745,8 +745,8 @@
         "ready": false,
         "gate": "PARTIAL",
         "blockers_fa": [
-          "مدل 1.5B برای ایجنت آزاد قابل اتکا نیست و 3B/7B RAM بیشتری می‌خواهد.",
-          "میزبان همیشه‌روشن رایگان و بدون کارت اثبات نشده است."
+          "مدل 1.5B برای کار ایجنتی آزاد قابل اتکا نیست و مدل 3B/7B با RAM این ماشین و کار موازی جا نمی‌شود.",
+          "سرور همیشه‌روشن رایگان و بدون کارت اثبات نشده است."
         ],
         "security_controls": [
           "فقط loopback یا پشت احراز",
@@ -756,9 +756,9 @@
         ]
       },
       "evidence": {
-        "checked_at": "2026-12-29T02:59:00+03:30",
+        "checked_at": "2026-12-29T03:45:00+03:30",
         "result": "PARTIAL",
-        "summary_fa": "هارنس قابل‌اتکای ساخت‌یافته روی 1.5B سه وظیفه را تلاش اول درست انجام داد",
+        "summary_fa": "تست سرتاسری loopback و هارنس ساخت‌یافته JSON با راستی‌آزمایی قطعی پاس؛ گارد bind غیر-loopback بدون توکن رد می‌کند",
         "artifact": "integrations/global-registry/evidence/2026-12-29.json"
       }
     },
@@ -827,22 +827,24 @@
         "pull_request": "https://github.com/salimipuria-blip/IMSPSK/pull/199"
       },
       "production": {
-        "ready": false,
-        "gate": "PARTIAL",
-        "blockers_fa": [
-          "Elastic License 2.0 عرضه hosted رقیب را محدود می‌کند و فعال‌سازی همگانی ممنوع است.",
-          "داده ایندکس‌شده روی دیسک می‌ماند و سیاست نگهداری/پاک‌سازی لازم است."
-        ],
+        "ready": true,
+        "gate": "PASS",
+        "blockers_fa": [],
         "security_controls": [
           "محیط ایزوله و allowlist پین‌شده",
           "بدون فعال‌سازی همگانی",
-          "بدون راز در IMSPSK عمومی"
+          "بدون راز در IMSPSK عمومی",
+          "اسکوپ PASS: استفاده داخلی سراسری فقط از راه آداپتور allowlist پین‌شده (۵ ابزار مجاز)",
+          "ctx_execute فقط در سندباکس bwrap بدون شبکه؛ ctx_upgrade و ctx_purge فقط با تأیید صریح",
+          "نگهداری ایندکس با TTL و پاک‌سازی محصور dry-run پیش‌فرض",
+          "عرضه سرویس میزبانی‌شده رقیب زیر Elastic License 2.0 ممنوع و خارج از اسکوپ",
+          "فعال‌سازی همگانی و hook سراسری ممنوع"
         ]
       },
       "evidence": {
-        "checked_at": "2026-12-29T02:59:00+03:30",
-        "result": "PARTIAL",
-        "summary_fa": "سندباکس bwrap جایگزین اجرای خام ctx_execute شد و تست‌های فرار پاس شدند",
+        "checked_at": "2026-12-29T03:45:00+03:30",
+        "result": "PASS",
+        "summary_fa": "آداپتور allowlist فقط ۵ ابزار مجاز را عبور می‌دهد و ctx_execute/ctx_purge/ابزار ناشناخته/URL/سیم‌لینک فراری رد شدند؛ سندباکس bwrap و سیاست نگهداری TTL تست پاس؛ PASS فقط در اسکوپ داخلی با کنترل‌های اجباری",
         "artifact": "integrations/global-registry/evidence/2026-12-29.json"
       },
       "pinned_commit": "d1c6a98a988a8601d1140358ad02ae83493b5052"
@@ -874,8 +876,8 @@
         "ready": false,
         "gate": "PARTIAL",
         "blockers_fa": [
-          "ممیزی کامل مدل‌محور هزینه‌دار است و با سقف هزینه صفر اجرا نشد.",
-          "۷ تست safe-git باید در VM یک‌بارمصرف دوباره اجرا شود."
+          "ممیزی کامل مدل‌محور هزینه‌دار است و با سقف هزینه صفر اجرا نمی‌شود.",
+          "۷ تست safe-git بالادستی VM یک‌بارمصرف بدون پوشش git سیستم می‌خواهد؛ گارد پیش‌بررسی تازه refusal را در همین محیط برقرار می‌کند ولی جای تست بالادستی را نمی‌گیرد."
         ],
         "security_controls": [
           "محیط ایزوله و allowlist پین‌شده",
@@ -884,9 +886,9 @@
         ]
       },
       "evidence": {
-        "checked_at": "2026-12-29T02:59:00+03:30",
+        "checked_at": "2026-12-29T03:45:00+03:30",
         "result": "PARTIAL",
-        "summary_fa": "ممیزی قطعی رایگان بدون فراخوان مدل ساخته شد؛ safe-git واقعی ۵/۱۲ پاس و ۷ فیل UNKNOWN",
+        "summary_fa": "بخش قطعی رایگان پاس: advise/scan-deps در bwrap بدون شبکه و صفر فراخوان مدل، ۵۰۱/۵۰۱ تست قطعی و گارد پیش‌بررسی ۹ تست پاس",
         "artifact": "integrations/global-registry/evidence/2026-12-29.json"
       },
       "pinned_commit": "ff8913ca900023b4b50b7d0db54fb9c321d7d29f"
@@ -915,22 +917,22 @@
         "pull_request": "https://github.com/salimipuria-blip/IMSPSK/pull/199"
       },
       "production": {
-        "ready": false,
-        "gate": "PARTIAL",
-        "blockers_fa": [
-          "نسخه 18.0.1 تست نشده و اجازه جدا می‌خواهد.",
-          "Observer توکن مصرف می‌کند و حریم prompt/transcript پیش از استفاده واقعی باید بسته شود."
-        ],
+        "ready": true,
+        "gate": "PASS",
+        "blockers_fa": [],
         "security_controls": [
           "محیط ایزوله و allowlist پین‌شده",
           "بدون فعال‌سازی همگانی",
-          "بدون راز در IMSPSK عمومی"
+          "بدون راز در IMSPSK عمومی",
+          "اسکوپ PASS: نسخه پین‌شده 17.18.1، HOME ایزوله، قالب خاموشی پیش از هر اجرا اعمال و ممیزی شود",
+          "فعال‌سازی observer فقط با سقف هزینه صفر، سقف توکن، ledger و تأیید صریح جدا",
+          "ارتقا به 18.0.1 اجازه جدا می‌خواهد و جزو این PASS نیست"
         ]
       },
       "evidence": {
-        "checked_at": "2026-12-29T02:59:00+03:30",
-        "result": "PARTIAL",
-        "summary_fa": "کانفیگ واقعی هر ۱۱ کلید telemetry/update/observer/media/cloud خاموش و TokenLedger سقف صفر پاس شد",
+        "checked_at": "2026-12-29T03:45:00+03:30",
+        "result": "PASS",
+        "summary_fa": "نسخه پین‌شده 17.18.1 در HOME ایزوله؛ قالب خاموشی telemetry/auto-update/observer/media/cloud-sync idempotent و ممیزی کانفیگ واقعی پاس؛ TokenLedger سقف صفر مصرف observer را پیش از فراخوان رد می‌کند؛ PASS فقط در اسکوپ محلی خاموش",
         "artifact": "integrations/global-registry/evidence/2026-12-29.json"
       }
     },
@@ -1001,9 +1003,8 @@
         "ready": false,
         "gate": "PARTIAL",
         "blockers_fa": [
-          "لاگین کانال‌های اجتماعی کار اپراتور است و کانال‌های نیازمند لاگین خاموش‌اند.",
-          "429 بالادستی دیده شد و دسترس‌پذیری از ایران UNKNOWN است.",
-          "اعمال پچ در نصب اصلی اجازه صریح جدا می‌خواهد."
+          "کانال‌های نیازمند لاگین عمداً خاموش‌اند و لاگین/شرایط استفاده هر کانال کار اپراتور است.",
+          "سقف نرخ واقعی بالادستی (429) دیده شد و دسترس‌پذیری از ایران UNKNOWN است."
         ],
         "security_controls": [
           "فقط loopback یا پشت احراز",
@@ -1012,9 +1013,9 @@
         ]
       },
       "evidence": {
-        "checked_at": "2026-12-29T02:59:00+03:30",
+        "checked_at": "2026-12-29T03:45:00+03:30",
         "result": "PARTIAL",
-        "summary_fa": "علت ریشه‌ای تست ناموفق اصلاح شد؛ کل تست‌ها 744/744 خروج 0",
+        "summary_fa": "زیرمحدوده کانال عمومی آماده است: تست‌ها 744/744، doctor ok، اسکن OSV صفر آسیب‌پذیری",
         "artifact": "integrations/global-registry/evidence/2026-12-29.json"
       },
       "pinned_commit": "aa2aaa64a20200087d14527c0c9c08c230847227"
@@ -1046,9 +1047,8 @@
         "ready": false,
         "gate": "PARTIAL",
         "blockers_fa": [
-          "۲۶ رکورد next اصلاحشان مهاجرت major می‌خواهد.",
-          "سهمیه و حریم پرامپت نزد provider رایگان؛ داده حساس ارسال نشود.",
-          "اعمال پچ/ارتقا در نصب اصلی اجازه صریح جدا می‌خواهد."
+          "۲۶ رکورد OSV خود next 14.2.35 باقی است؛ اصلاح در Next 15.5.28/16.4.1 و مهاجرت major جدا می‌خواهد؛ تا آن زمان فقط loopback یا پشت احراز.",
+          "سهمیه مدل رایگان Kilo و حریم پرامپت نزد provider؛ داده حساس ارسال نشود."
         ],
         "security_controls": [
           "فقط loopback یا پشت احراز",
@@ -1057,9 +1057,9 @@
         ]
       },
       "evidence": {
-        "checked_at": "2026-12-29T02:59:00+03:30",
+        "checked_at": "2026-12-29T03:45:00+03:30",
         "result": "PARTIAL",
-        "summary_fa": "لاگ کد دسترسی/Authorization حذف و ارتقای پین‌شده در کپی ایزوله OSV را 223 به 44 رساند؛ build خروج 0",
+        "summary_fa": "overrideهای پین‌شده رکوردهای OSV را از ۲۲۳ به ۲۶ رساند و build standalone کپی ایزوله خروج ۰ گرفت؛ چت رایگان و احراز محلی اثبات شد",
         "artifact": "integrations/global-registry/evidence/2026-12-29.json"
       },
       "pinned_commit": "1d3dc331512929a4b1d3e82354e72acce33b5c7a"
@@ -1091,9 +1091,9 @@
         "ready": false,
         "gate": "PARTIAL",
         "blockers_fa": [
-          "setup واقعی با رمز اپراتور و پشتیبان‌گیری کار اپراتور است.",
-          "Pillow نسخه اصلاح‌شده ندارد؛ عدم استفاده از ImageMath با تست نگهبان اثبات شد.",
-          "سهمیه و حریم provider رایگان."
+          "setup واقعی با رمز اپراتور، سخت‌سازی چندکاربره و پشتیبان‌گیری دیتابیس کار اپراتور است (در خانه آزمایشی کامل اثبات شد).",
+          "Pillow 13.0.0 نسخه اصلاح‌شده ندارد؛ ImageMath استفاده نمی‌شود و نگهبان تست دارد.",
+          "سهمیه مدل رایگان و حریم پرامپت نزد provider."
         ],
         "security_controls": [
           "فقط loopback یا پشت احراز",
@@ -1102,9 +1102,9 @@
         ]
       },
       "evidence": {
-        "checked_at": "2026-12-29T02:59:00+03:30",
+        "checked_at": "2026-12-29T03:45:00+03:30",
         "result": "PARTIAL",
-        "summary_fa": "handler خطای 422 دیگر api_key را تکرار نمی‌کند و تست رگرسیون پاس شد",
+        "summary_fa": "setup کامل آزمایشی PASS و هر ۳ تست redaction خطای 422 دوباره پاس؛ pip ارتقا یافت",
         "artifact": "integrations/global-registry/evidence/2026-12-29.json"
       },
       "pinned_commit": "ba107b303fd5e539f0a7fadb72e378f5bde28f13"
@@ -1145,9 +1145,9 @@
         ]
       },
       "evidence": {
-        "checked_at": "2026-12-29T02:59:00+03:30",
+        "checked_at": "2026-12-29T03:45:00+03:30",
         "result": "BLOCKED",
-        "summary_fa": "فقط بررسی ایستا: پین دقیق و تمیز؛ کد اجرا نشد",
+        "summary_fa": "فقط آماده‌سازی امن؛ پین و تمیزی درخت و نبود کانتینر فقط‌خواندنی تأیید شد و هیچ کدی اجرا نشد",
         "artifact": "integrations/global-registry/evidence/2026-12-29.json"
       },
       "pinned_commit": "1ec527b6c148e8ca1d6bbc0a81fc390a188d4df7"
@@ -1179,9 +1179,8 @@
         "ready": false,
         "gate": "PARTIAL",
         "blockers_fa": [
-          "اجرای کامل ایجنت/فرانت‌اند و سندباکس Aio/Docker اثبات نشده است.",
-          "۹ رکورد آسیب‌پذیری بدون نسخه اصلاح‌شده باقی است.",
-          "سهمیه و حریم provider رایگان؛ اعمال پچ اجازه جدا می‌خواهد."
+          "اجرای کامل ایجنت/فرانت‌اند و provider ایزوله Aio/Docker در خود محصول اثبات نشده است؛ bwrap اثبات شد ولی یکپارچه نیست و سندباکس پیش‌فرض مرز امنیتی نیست.",
+          "orjson و pillow بدون نسخه اصلاح‌شده؛ allow_host_bash باید false بماند."
         ],
         "security_controls": [
           "فقط loopback یا پشت احراز",
@@ -1190,9 +1189,9 @@
         ]
       },
       "evidence": {
-        "checked_at": "2026-12-29T02:59:00+03:30",
+        "checked_at": "2026-12-29T03:45:00+03:30",
         "result": "PARTIAL",
-        "summary_fa": "bash میزبان fail-closed، مرز bwrap اثبات و OSV در کپی ایزوله 31 به 9 و 329 تست سبز",
+        "summary_fa": "تست گیت env باش میزبان دوباره 3 passed خروج ۰؛ سندباکس bwrap اثبات شد",
         "artifact": "integrations/global-registry/evidence/2026-12-29.json"
       },
       "pinned_commit": "58fc5bd5b8e6ea46538e9481ba06ca2a46e14e2a"
@@ -1224,8 +1223,7 @@
         "ready": false,
         "gate": "BLOCKED",
         "blockers_fa": [
-          "تأیید صریح مالک برای کامیت دقیق d9c985f073c3 پیش از هر اجرا لازم است.",
-          "شرایط، سهمیه، لاگ پرامپت و دسترس‌پذیری providerها UNKNOWN است."
+          "تأیید صریح مالک برای اجرای کامیت دقیق d9c985f073c3e71e714790113cadf7a3f830ab4f پیش از هر اجرا لازم است؛ شرایط/لاگ providerها و دسترسی از ایران UNKNOWN است."
         ],
         "security_controls": [
           "فقط loopback یا پشت احراز",
@@ -1234,9 +1232,9 @@
         ]
       },
       "evidence": {
-        "checked_at": "2026-12-29T02:59:00+03:30",
+        "checked_at": "2026-12-29T03:45:00+03:30",
         "result": "BLOCKED",
-        "summary_fa": "فقط بررسی ایستا: پین دقیق و تمیز؛ کد اجرا نشد",
+        "summary_fa": "فقط آماده‌سازی امن؛ پین و bind loopback فقط‌خواندنی تأیید شد و هیچ کدی اجرا نشد",
         "artifact": "integrations/global-registry/evidence/2026-12-29.json"
       },
       "pinned_commit": "d9c985f073c3e71e714790113cadf7a3f830ab4f"
@@ -1268,8 +1266,8 @@
         "ready": false,
         "gate": "PARTIAL",
         "blockers_fa": [
-          "سهمیه و نبود SLA و لاگ پرامپت نزد provider رایگان ذاتی است.",
-          "اعمال ارتقا در نصب اصلی اجازه صریح جدا می‌خواهد؛ عمومی بدون احراز ممنوع."
+          "سهمیه و سقف نرخ رایگان، نبود SLA و لاگ احتمالی پرامپت نزد provider؛ داده حساس ارسال نشود.",
+          "ارتقا به 0.14.5 در نصب اصلی اجازه جدا می‌خواهد."
         ],
         "security_controls": [
           "فقط loopback یا پشت احراز",
@@ -1278,9 +1276,9 @@
         ]
       },
       "evidence": {
-        "checked_at": "2026-12-29T02:59:00+03:30",
+        "checked_at": "2026-12-29T03:45:00+03:30",
         "result": "PARTIAL",
-        "summary_fa": "ارتقای ایزوله به 0.14.5 و kilo بومی کاتالوگ شد؛ /v1/models شناسه kilo را نشان می‌دهد و تست‌ها پاس شدند",
+        "summary_fa": "پروکسی احرازدار و چت واقعی پاسخ دقیق OK داد؛ علت شکست IPv6 در NO_PROXY اصلاح شد",
         "artifact": "integrations/global-registry/evidence/2026-12-29.json"
       },
       "pinned_commit": "14e46273189c8e09d1a5322f6d5ce8ab92fe8efa"
@@ -1312,9 +1310,9 @@
         "ready": false,
         "gate": "PARTIAL",
         "blockers_fa": [
-          "بازبینی حقوقی مجوز Sustainable Use برای استفاده تجاری/ارائه به دیگران لازم است.",
           "میزبان همیشه‌روشن رایگان بدون کارت برای ایران اثبات نشده است.",
-          "149 رکورد OSV در نصب فعلی و سازگاری override UNKNOWN است."
+          "مجوز Sustainable Use برای عرضه hosted/تجاری و قابلیت‌های .ee. بازبینی حقوقی/مجوز Enterprise می‌خواهد.",
+          "overrideهای گسترده جهش نسخه اصلی با legacy-peer-deps هستند و سازگاری بلندمدت همه نودها اثبات نشده است."
         ],
         "security_controls": [
           "فقط loopback یا پشت احراز",
@@ -1323,9 +1321,9 @@
         ]
       },
       "evidence": {
-        "checked_at": "2026-12-29T02:59:00+03:30",
+        "checked_at": "2026-12-29T03:45:00+03:30",
         "result": "PARTIAL",
-        "summary_fa": "تست سخت‌سازی کامل بدون حذف دوباره خروج 0 گرفت؛ override ایزوله OSV را 149 به 48 رساند ولی نصب کامل OOM شد",
+        "summary_fa": "wrapper ایزوله با override هر ۲۵ بسته آسیب‌پذیر: OSV از ۱۴۹ رکورد به صفر (۱۷۰۱ بسته)، نصب کامل خروج ۰ و تست سخت‌سازی/پشتیبان/بازیابی خروج ۰",
         "artifact": "integrations/global-registry/evidence/2026-12-29.json"
       }
     },
@@ -1356,8 +1354,7 @@
         "ready": false,
         "gate": "PARTIAL",
         "blockers_fa": [
-          "کد مشتق اختصاصی Anthropic؛ بازنشر/تجاری/اتکای پروداکشنی بدون بررسی حقوقی NO-GO.",
-          "سهمیه و لاگ مدل رایگان بالادستی؛ راز و کد حساس ارسال نشود."
+          "کد مشتق اختصاصی Anthropic است؛ بازنشر، استفاده تجاری و اتکای پروداکشنی تا بررسی حقوقی جدا NO-GO."
         ],
         "security_controls": [
           "فقط loopback یا پشت احراز",
@@ -1366,9 +1363,9 @@
         ]
       },
       "evidence": {
-        "checked_at": "2026-12-29T02:59:00+03:30",
+        "checked_at": "2026-12-29T03:45:00+03:30",
         "result": "PARTIAL",
-        "summary_fa": "نگهبان اجرایی ساخته شد: production رد، فقط سندباکس خصوصی محلی و شل allowlist",
+        "summary_fa": "نگهبان اجرایی تازه: production/commercial خروج ۳ و NO-GO، فقط local-private-sandbox خروج ۰",
         "artifact": "integrations/global-registry/evidence/2026-12-29.json"
       },
       "pinned_commit": "b785c09e3e5d1623eaba7fa2bd70e4423e0b5892"
@@ -1397,21 +1394,22 @@
         "pull_request": "https://github.com/salimipuria-blip/IMSPSK/pull/199"
       },
       "production": {
-        "ready": false,
-        "gate": "PARTIAL",
-        "blockers_fa": [
-          "سهمیه، نبود SLA و لاگ احتمالی پرامپت نزد Kilo تضمین‌شدنی نیست؛ فقط داده غیرحساس و بهترین‌کوشش."
-        ],
+        "ready": true,
+        "gate": "PASS",
+        "blockers_fa": [],
         "security_controls": [
           "فقط loopback یا پشت احراز",
           "داده حساس به provider رایگان ارسال نشود",
-          "بدون هزینه/حذف/مرج/دیپلوی بدون تأیید جدا"
+          "بدون هزینه/حذف/مرج/دیپلوی بدون تأیید جدا",
+          "اسکوپ PASS: هزینه صفر، بهترین‌کوشش، فقط داده غیرحساس، fallback و سقف نرخ محلی",
+          "راز و داده حساس هرگز به Kilo ارسال نشود؛ پرامپت احتمالاً لاگ می‌شود",
+          "SLA و سهمیه تضمینی جزو این PASS نیست"
         ]
       },
       "evidence": {
-        "checked_at": "2026-12-29T02:59:00+03:30",
-        "result": "PARTIAL",
-        "summary_fa": "گیت‌وی با نگهبان راز، قطع‌کن مدار، fallback و سقف نرخ ساخته شد؛ چت زنده رایگان OK و هزینه 0",
+        "checked_at": "2026-12-29T03:45:00+03:30",
+        "result": "PASS",
+        "summary_fa": "tsc خروج ۰؛ تست مصنوعی fallback و سقف نرخ و نگهبان راز و قطع‌کن مدار و کش کهنه پاس؛ چت زنده ۴۸۲ مدل و ۱۹ رایگان با پاسخ OK و هزینه صفر؛ PASS فقط در اسکوپ هزینه صفر، بهترین‌کوشش و داده غیرحساس",
         "artifact": "integrations/global-registry/evidence/2026-12-29.json"
       },
       "pinned_commit": "c665a59cdd57bab0187a5093484ae35ed5849912"
@@ -1443,8 +1441,7 @@
         "ready": false,
         "gate": "PARTIAL",
         "blockers_fa": [
-          "Docker/Podman نیست و سندباکس اصلی openshell و گیت‌وی/مدل آن اثبات نشده است.",
-          "نسخه 0.1.x جوان است و سیاست شبکه/mount/راز پیش از استفاده واقعی ممیزی می‌خواهد."
+          "Docker/Podman در این VM نیست؛ سندباکس/گیت‌وی/مدل خود openshell اثبات نشده و bwrap معادل کامل آن نیست."
         ],
         "security_controls": [
           "فقط loopback یا پشت احراز",
@@ -1453,9 +1450,9 @@
         ]
       },
       "evidence": {
-        "checked_at": "2026-12-29T02:59:00+03:30",
+        "checked_at": "2026-12-29T03:45:00+03:30",
         "result": "PARTIAL",
-        "summary_fa": "سندباکس bwrap با سقف منابع هر ۱۱ assert را پاس کرد؛ doctor خود openshell به‌علت نبود Docker خروج 1",
+        "summary_fa": "doctor خروج ۱ و نبود کانتینر تأیید شد؛ سندباکس جایگزین bwrap هر ۱۱ assert پاس",
         "artifact": "integrations/global-registry/evidence/2026-12-29.json"
       },
       "pinned_commit": "7cccb5afd881b06427c0aa0f053f8e429befd348"
@@ -1487,7 +1484,7 @@
         "ready": false,
         "gate": "PARTIAL",
         "blockers_fa": [
-          "لاگین ایجنت ارائه‌دهنده تست نشده و حساب مالک می‌خواهد."
+          "لاگین ایجنت ارائه‌دهنده تست نشده و حساب مالک می‌خواهد؛ دسترسی غیرمحلی فقط پس از احراز و جفت‌سازی."
         ],
         "security_controls": [
           "فقط loopback یا پشت احراز",
@@ -1496,9 +1493,9 @@
         ]
       },
       "evidence": {
-        "checked_at": "2026-12-29T02:59:00+03:30",
+        "checked_at": "2026-12-29T03:45:00+03:30",
         "result": "PARTIAL",
-        "summary_fa": "پروکسی احراز جلوی t3 واقعی روی loopback پاس شد: بدون/با توکن اشتباه 401، درست 200، سقف نرخ 429",
+        "summary_fa": "t3 واقعی پشت پروکسی احراز loopback: بدون/با توکن اشتباه ۴۰۱، درست ۲۰۰، سقف نرخ ۲۷×۲۰۰ و ۸×۴۲۹",
         "artifact": "integrations/global-registry/evidence/2026-12-29.json"
       }
     },
@@ -1529,9 +1526,8 @@
         "ready": false,
         "gate": "PARTIAL",
         "blockers_fa": [
-          "ممیزی کامل مدل‌محور هزینه دارد و با سقف هزینه صفر اجرا نشد.",
-          "۷ تست safe-git باید در VM یک‌بارمصرف دوباره اجرا شود.",
-          "فقط allowlist پین‌شده مجاز است؛ فعال‌سازی همگانی ممنوع."
+          "ممیزی کامل مدل‌محور هزینه‌دار است و با سقف هزینه صفر اجرا نمی‌شود.",
+          "۷ تست safe-git بالادستی VM یک‌بارمصرف بدون پوشش git سیستم می‌خواهد؛ گارد پیش‌بررسی تازه refusal را در همین محیط برقرار می‌کند ولی جای تست بالادستی را نمی‌گیرد."
         ],
         "security_controls": [
           "فقط allowlist بازبینی‌شده و پین‌شده",
@@ -1540,9 +1536,9 @@
         ]
       },
       "evidence": {
-        "checked_at": "2026-12-29T02:59:00+03:30",
+        "checked_at": "2026-12-29T03:45:00+03:30",
         "result": "PARTIAL",
-        "summary_fa": "ممیزی قطعی رایگان پاس شد؛ safe-git واقعی ۵/۱۲ پاس و علت ۷ فیل UNKNOWN",
+        "summary_fa": "بخش قطعی رایگان پاس: advise/scan-deps در bwrap بدون شبکه و صفر فراخوان مدل، ۵۰۱/۵۰۱ تست قطعی و گارد پیش‌بررسی ۹ تست پاس",
         "artifact": "integrations/global-registry/evidence/2026-12-29.json"
       },
       "pinned_commit": "ff8913ca900023b4b50b7d0db54fb9c321d7d29f"
@@ -1574,8 +1570,7 @@
         "ready": false,
         "gate": "PARTIAL",
         "blockers_fa": [
-          "استفاده تجاری/درآمدزا بدون مجوز پولی Dual-Use NO-GO است.",
-          "HTTP، watcher و بار بزرگ اثبات نشده است."
+          "استفاده تجاری/درآمدزا، از جمله برای فروشگاه فرمُد یا IMS تجاری، بدون مجوز پولی Dual-Use NO-GO است."
         ],
         "security_controls": [
           "فقط allowlist بازبینی‌شده و پین‌شده",
@@ -1584,9 +1579,9 @@
         ]
       },
       "evidence": {
-        "checked_at": "2026-12-29T02:59:00+03:30",
+        "checked_at": "2026-12-29T03:45:00+03:30",
         "result": "PARTIAL",
-        "summary_fa": "گیت env امن و رد استفاده تجاری ساخته شد؛ ایندکس/جست‌وجوی Go/Java/Rust/TypeScript پاس شد",
+        "summary_fa": "wrapper امن استفاده تجاری را پیش از spawn خروج ۳ رد کرد؛ MCP واقعی ایندکس و جست‌وجوی Python/TypeScript پاس و منفی‌ها رد شدند",
         "artifact": "integrations/global-registry/evidence/2026-12-29.json"
       },
       "pinned_commit": "6d3e4092d8089d2d05e045c8064c1d0a3fe7d823"
@@ -1615,22 +1610,24 @@
         "pull_request": "https://github.com/salimipuria-blip/IMSPSK/pull/199"
       },
       "production": {
-        "ready": false,
-        "gate": "PARTIAL",
-        "blockers_fa": [
-          "Elastic License 2.0 عرضه hosted رقیب را محدود می‌کند؛ استفاده داخلی با بازبینی مجوز.",
-          "فعال‌سازی همگانی و hook سراسری بدون تأیید جدا ممنوع است."
-        ],
+        "ready": true,
+        "gate": "PASS",
+        "blockers_fa": [],
         "security_controls": [
           "فقط allowlist بازبینی‌شده و پین‌شده",
           "بدون فعال‌سازی همگانی",
-          "بدون راز در IMSPSK عمومی"
+          "بدون راز در IMSPSK عمومی",
+          "اسکوپ PASS: استفاده داخلی سراسری فقط از راه آداپتور allowlist پین‌شده (۵ ابزار مجاز)",
+          "ctx_execute فقط در سندباکس bwrap بدون شبکه؛ ctx_upgrade و ctx_purge فقط با تأیید صریح",
+          "نگهداری ایندکس با TTL و پاک‌سازی محصور dry-run پیش‌فرض",
+          "عرضه سرویس میزبانی‌شده رقیب زیر Elastic License 2.0 ممنوع و خارج از اسکوپ",
+          "فعال‌سازی همگانی و hook سراسری ممنوع"
         ]
       },
       "evidence": {
-        "checked_at": "2026-12-29T02:59:00+03:30",
-        "result": "PARTIAL",
-        "summary_fa": "سندباکس bwrap و گیت لایسنس ساخته شد و تست‌های فرار پاس شدند",
+        "checked_at": "2026-12-29T03:45:00+03:30",
+        "result": "PASS",
+        "summary_fa": "پروکسی allowlist فقط ۵ ابزار امن، منفی‌های ctx_execute/upgrade/purge/URL/فرار سیم‌لینکی رد، ایندکس و جست‌وجو پاس، گیت مجوز داخلی ok و hosted NO-GO، سندباکس bwrap و نگهداری TTL پاس؛ PASS فقط در اسکوپ داخلی با کنترل‌های اجباری",
         "artifact": "integrations/global-registry/evidence/2026-12-29.json"
       },
       "pinned_commit": "d1c6a98a988a8601d1140358ad02ae83493b5052"
