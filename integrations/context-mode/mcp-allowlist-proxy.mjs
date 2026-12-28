@@ -7,14 +7,19 @@
 import { spawn } from "node:child_process";
 import readline from "node:readline";
 import path from "node:path";
+import fs from "node:fs";
 
 const ALLOW = new Set(["ctx_index", "ctx_search", "ctx_stats", "ctx_resume", "ctx_doctor"]);
 const serverPath = process.env.CONTEXT_MODE_SERVER;
 if (!serverPath) { console.error("CONTEXT_MODE_SERVER is required"); process.exit(2); }
-const allowedRoot = path.resolve(process.env.CTX_ALLOWED_ROOT || process.cwd());
+const allowedRoot = fs.realpathSync(path.resolve(process.env.CTX_ALLOWED_ROOT || process.cwd()));
+// Minimal child env: never inherit credentials/proxy secrets from the parent.
+const childEnv = { CONTEXT_MODE_REQUIRE_SECURITY: "1", CLAUDE_PROJECT_DIR: allowedRoot };
+for (const k of ["PATH", "HOME", "TMPDIR", "LANG", "LC_ALL", "TERM", "CONTEXT_MODE_DATA_DIR"])
+  if (process.env[k]) childEnv[k] = process.env[k];
 const child = spawn(process.execPath, [serverPath, "--agent", "claude-code"], {
   stdio: ["pipe", "pipe", "inherit"],
-  env: { ...process.env, CONTEXT_MODE_REQUIRE_SECURITY: "1", CLAUDE_PROJECT_DIR: process.env.CLAUDE_PROJECT_DIR || allowedRoot },
+  env: childEnv,
 });
 const deny = (id, msg) => process.stdout.write(JSON.stringify({ jsonrpc: "2.0", id, error: { code: -32001, message: msg } }) + "\n");
 
@@ -28,7 +33,10 @@ rlIn.on("line", (line) => {
     if (name === "ctx_index") {
       if (args.url) return deny(msg.id, "ctx_index url fetch is disabled by IMSPSK policy");
       if (args.path) {
-        const p = path.resolve(allowedRoot, args.path);
+        // Resolve symlinks too: a link inside the root must not escape it.
+        let p;
+        try { p = fs.realpathSync(path.resolve(allowedRoot, args.path)); }
+        catch { return deny(msg.id, "ctx_index path does not exist"); }
         if (p !== allowedRoot && !p.startsWith(allowedRoot + path.sep))
           return deny(msg.id, "ctx_index path is outside CTX_ALLOWED_ROOT");
       }

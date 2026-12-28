@@ -32,6 +32,7 @@
     "checked_at": "2026-12-28T23:30:00+03:30",
     "result": "PASS",
     "summary_fa": "کپی ۲۶ فایل در HOME ایزوله و diff با سورس یکسان؛ خودآزمایی اعتبارسنج ۴۵۴ از ۴۵۴ پاس با exit 0؛ اعتبارسنجی بسته OK با exit 0؛ ثبت مشاهده واقعی در فضای ایزوله با exit 0. hook پلاگین نصب نشد و دستور اجرای همگانی داخل متن اسکیل اجرا نشد.",
-    "artifact": "integrations/global-registry/evidence/2026-12-28.json"
-  }
+    "artifact": "integrations/global-registry/evidence/2026-12-29.json"
+  },
+  "notes_fa": "فقط allowlist بازبینی‌شده و پین‌شده مجاز است؛ فعال‌سازی همگانی ممنوع."
 }

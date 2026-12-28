@@ -22,9 +22,8 @@
     "ready": false,
     "gate": "PARTIAL",
     "blockers_fa": [
-      "Telemetry و auto-update و نگه‌داری اسکرین‌شات پیش‌فرض روشن‌اند و باید خاموش شوند.",
-      "Observer توکن مصرف می‌کند؛ فعال‌سازی دائمی فقط با سقف هزینه صفر، سقف توکن و ledger مجاز است.",
-      "حریم Prompt و Transcript و مسیر خروج داده باید پیش از استفاده واقعی بسته شود."
+      "نسخه 18.0.1 تست نشده و اجازه جدا می‌خواهد.",
+      "Observer توکن مصرف می‌کند و حریم prompt/transcript پیش از استفاده واقعی باید بسته شود."
     ],
     "security_controls": [
       "محیط ایزوله و allowlist پین‌شده",
@@ -33,9 +32,10 @@
     ]
   },
   "evidence": {
-    "checked_at": "2026-12-29T01:50:00+03:30",
+    "checked_at": "2026-12-29T02:59:00+03:30",
     "result": "PARTIAL",
-    "summary_fa": "telemetry/observer خاموش و تست شد؛ نسخه 18 و حریم داده بسته نشده",
+    "summary_fa": "کانفیگ واقعی هر ۱۱ کلید telemetry/update/observer/media/cloud خاموش و TokenLedger سقف صفر پاس شد",
     "artifact": "integrations/global-registry/evidence/2026-12-29.json"
-  }
+  },
+  "notes_fa": "حافظه عامل؛ فعال‌سازی دائمی فقط با سقف هزینه صفر."
 }

@@ -10,11 +10,11 @@
 
 این قابلیت انحصاری هیچ پروژه‌ای نیست. هر پروژه فقط با شناسه و نسخه به آن ارجاع می‌دهد و داده و پروفایل خودش نزد خودش می‌ماند. هیچ راز یا داده مصرف‌کننده‌ای در IMSPSK عمومی نیست.
 
-## شاهد تست
+## شاهد تست (2026-12-28T23:30:00+03:30)
 
 directory exists: managed-runtime parsed keys: ['category', 'description', 'include_in_prompt', 'name', 'skill_improvement', 'title']؛ declared='photo_grounded_image_editing' registry='photo_grounded_image_editing'؛ 3511 chars, 44 lines; 1 local links checked, broken=[]
 
-شاهد کامل: `integrations/global-registry/evidence/2026-12-28.json`
+شاهد کامل: `integrations/global-registry/evidence/2026-12-29.json`
 
 ## موانع پروداکشن
 

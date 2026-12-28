@@ -33,5 +33,6 @@
     "result": "PASS",
     "summary_fa": "VS Code 1.151.1 headless و GUI زیر Xvfb تست شد؛ قالب telemetry/update خاموش الزامی است",
     "artifact": "integrations/global-registry/evidence/2026-12-29.json"
-  }
+  },
+  "notes_fa": "محیط توسعه محلی؛ ثبت سراسری نشده."
 }

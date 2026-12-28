@@ -32,7 +32,8 @@
     "checked_at": "2026-12-28T23:30:00+03:30",
     "result": "PASS",
     "summary_fa": "directory exists: managed-runtime parsed keys: ['category', 'description', 'include_in_prompt', 'name', 'skill_improvement', 'title']؛ declared='publish_space_public_link' registry='publish_space_public_link'؛ 6652 chars, 80 lines; 3 local links checked, broken=[]",
-    "artifact": "integrations/global-registry/evidence/2026-12-28.json"
+    "artifact": "integrations/global-registry/evidence/2026-12-29.json"
   },
+  "notes_fa": "در Muse سراسری فعال است؛ هنوز در IMSPSK ثبت نشده.",
   "doc_sha256": "6778fe0fb904b0e677c7409aa42f663064847c63313f659c1a34a59552a56d2e"
 }

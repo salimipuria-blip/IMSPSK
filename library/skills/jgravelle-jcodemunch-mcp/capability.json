@@ -22,10 +22,8 @@
     "ready": false,
     "gate": "PARTIAL",
     "blockers_fa": [
-      "استفاده تجاری/درآمدزا، از جمله برای فروشگاه فرمُد یا IMS تجاری، بدون مجوز پولی NO-GO است",
-      "پیش‌فرض share_savings و tokenizer_download روشن‌اند؛ هر استقرار باید JCODEMUNCH_SHARE_SAVINGS=0 و JCODEMUNCH_TOKENIZER_DOWNLOAD=0 و HOME ایزوله داشته باشد",
-      "خلاصه‌ساز AI و embeddings اگر روشن شوند کد را به ارائه‌دهنده بیرونی می‌فرستند؛ پیش‌فرض امن خاموش نگه داشته شود",
-      "فقط نمونه کوچک Python تست شد؛ زبان‌های دیگر، HTTP، watcher و بار بزرگ اثبات نشده"
+      "استفاده تجاری/درآمدزا بدون مجوز پولی Dual-Use NO-GO است.",
+      "HTTP، watcher و بار بزرگ اثبات نشده است."
     ],
     "security_controls": [
       "فقط allowlist بازبینی‌شده و پین‌شده",
@@ -34,9 +32,10 @@
     ]
   },
   "evidence": {
-    "checked_at": "2026-12-29T01:50:00+03:30",
+    "checked_at": "2026-12-29T02:59:00+03:30",
     "result": "PARTIAL",
-    "summary_fa": "MCP پاس؛ استفاده تجاری بدون مجوز پولی NO-GO",
+    "summary_fa": "گیت env امن و رد استفاده تجاری ساخته شد؛ ایندکس/جست‌وجوی Go/Java/Rust/TypeScript پاس شد",
     "artifact": "integrations/global-registry/evidence/2026-12-29.json"
-  }
+  },
+  "notes_fa": "فقط allowlist بازبینی‌شده و پین‌شده مجاز است؛ فعال‌سازی همگانی ممنوع."
 }

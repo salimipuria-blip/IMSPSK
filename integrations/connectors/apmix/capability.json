@@ -8,7 +8,7 @@
     "*"
   ],
   "imspsk_target": "integrations/connectors/apmix",
-  "status": "connected",
+  "status": "blocked",
   "version": "1.0.0",
   "license": "Owner-controlled (IMSPSK global capability; no third-party redistribution grant)",
   "connection": {
@@ -20,9 +20,9 @@
   },
   "production": {
     "ready": false,
-    "gate": "PARTIAL",
+    "gate": "BLOCKED",
     "blockers_fa": [
-      "کلید فعلی نامعتبر گزارش شده و تست زنده نیازمند کلید تازه در مسیر امن و تأیید صریح جداست."
+      "کلید تازه فقط از مسیر امن با اقدام مالک و تأیید جدا ثبت می‌شود."
     ],
     "security_controls": [
       "اعتبارنامه فقط در خزانه امن",
@@ -31,11 +31,11 @@
     ]
   },
   "evidence": {
-    "checked_at": "2026-12-29T01:50:00+03:30",
-    "result": "PARTIAL",
-    "summary_fa": "کلید معتبر تازه در مسیر امن لازم است",
+    "checked_at": "2026-12-29T02:59:00+03:30",
+    "result": "BLOCKED",
+    "summary_fa": "گارد خرج و پیش‌چک کلید ساخته شد؛ چک زنده فقط‌خواندنی 401 و کلید قطعی نامعتبر است",
     "artifact": "integrations/global-registry/evidence/2026-12-29.json"
   },
   "notes_fa": "کانکتور سراسری است؛ اعتبارنامه فقط در خزانه امن می‌ماند و هرگز وارد IMSPSK عمومی نمی‌شود.",
-  "doc_sha256": "fbe68ba770ecc8e1771fc5e763b907f062dbfb8665114c25cc146cfb6863e0e1"
+  "doc_sha256": "6fdf36933983d38202b56b1f3418ac46aceb3790a19e7a80896f98508c4e0181"
 }

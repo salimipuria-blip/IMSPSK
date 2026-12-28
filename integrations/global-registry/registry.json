@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1.0",
-  "generated_at": "2026-12-29",
+  "generated_at": "2026-12-29T02:59:00+03:30",
   "canonical_repo": "salimipuria-blip/IMSPSK",
   "canonical_repo_visibility": "public",
   "policy": {
@@ -24,7 +24,6 @@
       "consumers": [
         "*"
       ],
-      "source_location": "~/workspace/custom-skills/custom_connector_website_signin",
       "imspsk_target": "library/skills/custom-connector-website-signin",
       "status": "connected",
       "version": "1.0.0",
@@ -65,7 +64,6 @@
       "consumers": [
         "*"
       ],
-      "source_location": "~/workspace/custom-skills/garbled_voice_message_recovery",
       "imspsk_target": "library/skills/garbled-voice-message-recovery",
       "status": "connected",
       "version": "1.0.0",
@@ -94,7 +92,7 @@
         "checked_at": "2026-12-28T23:30:00+03:30",
         "result": "PASS",
         "summary_fa": "directory exists: managed-runtime parsed keys: ['category', 'description', 'include_in_prompt', 'name', 'skill_improvement', 'title']؛ declared='garbled_voice_message_recovery' registry='garbled_voice_message_recovery'؛ 2326 chars, 36 lines; 1 local links checked, broken=[]",
-        "artifact": "integrations/global-registry/evidence/2026-12-28.json"
+        "artifact": "integrations/global-registry/evidence/2026-12-29.json"
       }
     },
     {
@@ -106,7 +104,6 @@
       "consumers": [
         "*"
       ],
-      "source_location": "~/workspace/custom-skills/infinity_mega_skill_arex",
       "imspsk_target": "library/skills/arex-6-1",
       "status": "connected",
       "version": "6.1",
@@ -135,7 +132,7 @@
         "checked_at": "2026-12-28T23:30:00+03:30",
         "result": "PASS",
         "summary_fa": "directory exists: managed-runtime parsed keys: ['category', 'description', 'include_in_prompt', 'name', 'title']؛ declared='infinity_mega_skill_arex' registry='infinity_mega_skill_arex'؛ 8191 chars, 89 lines; 0 local links checked, broken=[]",
-        "artifact": "integrations/global-registry/evidence/2026-12-28.json"
+        "artifact": "integrations/global-registry/evidence/2026-12-29.json"
       }
     },
     {
@@ -147,7 +144,6 @@
       "consumers": [
         "*"
       ],
-      "source_location": "~/workspace/custom-skills/infinity_mega_skill_arex_3_2",
       "imspsk_target": "library/skills/arex-3-2",
       "status": "connected",
       "version": "3.2",
@@ -166,7 +162,7 @@
         "ready": false,
         "gate": "PARTIAL",
         "blockers_fa": [
-          "نامزد معماری است و راستی‌آزمایی تجربی آن هنوز کامل نشده است؛ پیش‌فرض پروداکشن نیست."
+          "اجرای واقعی هم‌شرایط دست‌کم ۲۰ وظیفه در برابر AREX 6.2، تمرین بازگشت و تصمیم مالک هنوز انجام نشده؛ پیش‌فرض پروداکشن نیست."
         ],
         "security_controls": [
           "allowlist پین‌شده",
@@ -175,9 +171,9 @@
         ]
       },
       "evidence": {
-        "checked_at": "2026-12-29T01:50:00+03:30",
+        "checked_at": "2026-12-29T02:59:00+03:30",
         "result": "PARTIAL",
-        "summary_fa": "مأموریت مصنوعی AC1-AC4 پاس؛ بنچمارک هم‌شرایط با 6.2 نیست",
+        "summary_fa": "هارنس بنچمارک ۲۴ وظیفه‌ای ضدجعل ساخته شد و ۱۷/۱۷ تست پاس شد؛ داده مصنوعی از ارتقا رد می‌شود",
         "artifact": "integrations/global-registry/evidence/2026-12-29.json"
       }
     },
@@ -190,7 +186,6 @@
       "consumers": [
         "*"
       ],
-      "source_location": "~/workspace/custom-skills/infinity_mega_skill_arex_6_2",
       "imspsk_target": "library/skills/arex-6-2",
       "status": "connected",
       "version": "6.2",
@@ -219,7 +214,7 @@
         "checked_at": "2026-12-28T23:30:00+03:30",
         "result": "PASS",
         "summary_fa": "directory exists: managed-runtime parsed keys: ['category', 'description', 'include_in_prompt', 'name', 'title']؛ declared='infinity_mega_skill_arex_6_2' registry='infinity_mega_skill_arex_6_2'؛ 11386 chars, 112 lines; 0 local links checked, broken=[]",
-        "artifact": "integrations/global-registry/evidence/2026-12-28.json"
+        "artifact": "integrations/global-registry/evidence/2026-12-29.json"
       }
     },
     {
@@ -231,7 +226,6 @@
       "consumers": [
         "*"
       ],
-      "source_location": "~/workspace/custom-skills/large_item_by_item_audit",
       "imspsk_target": "library/skills/large-item-by-item-audit",
       "status": "connected",
       "version": "1.0.0",
@@ -260,7 +254,7 @@
         "checked_at": "2026-12-28T23:30:00+03:30",
         "result": "PASS",
         "summary_fa": "directory exists: managed-runtime parsed keys: ['category', 'description', 'include_in_prompt', 'name', 'skill_improvement', 'title']؛ declared='large_item_by_item_audit' registry='large_item_by_item_audit'؛ 4587 chars, 54 lines; 2 local links checked, broken=[]",
-        "artifact": "integrations/global-registry/evidence/2026-12-28.json"
+        "artifact": "integrations/global-registry/evidence/2026-12-29.json"
       }
     },
     {
@@ -272,7 +266,6 @@
       "consumers": [
         "*"
       ],
-      "source_location": "~/workspace/custom-skills/motion_design_farmod",
       "imspsk_target": "library/skills/motion-design",
       "status": "connected",
       "version": "1.0.0",
@@ -301,7 +294,7 @@
         "checked_at": "2026-12-28T23:30:00+03:30",
         "result": "PASS",
         "summary_fa": "directory exists: managed-runtime parsed keys: ['category', 'description', 'include_in_prompt', 'name', 'skill_improvement', 'title']؛ declared='motion_design_farmod' registry='motion_design_farmod'؛ 7609 chars, 61 lines; 0 local links checked, broken=[]",
-        "artifact": "integrations/global-registry/evidence/2026-12-28.json"
+        "artifact": "integrations/global-registry/evidence/2026-12-29.json"
       }
     },
     {
@@ -313,7 +306,6 @@
       "consumers": [
         "*"
       ],
-      "source_location": "~/workspace/custom-skills/opencode_codespaces_direct_access",
       "imspsk_target": "library/skills/opencode-codespaces-direct-access",
       "status": "connected",
       "version": "1.0.0",
@@ -332,7 +324,7 @@
         "ready": false,
         "gate": "PARTIAL",
         "blockers_fa": [
-          "پایداری پس از خواب Codespace و ورود مستقیم کاربر هنوز به‌صورت پایدار اثبات نشده است."
+          "چرخه واقعی خواب/بیداری Codespace، اعمال postStartCommand و ورود کاربر با پاسخ مدل اجازه جدا می‌خواهد."
         ],
         "security_controls": [
           "allowlist پین‌شده",
@@ -341,9 +333,9 @@
         ]
       },
       "evidence": {
-        "checked_at": "2026-12-29T01:50:00+03:30",
+        "checked_at": "2026-12-29T02:59:00+03:30",
         "result": "PARTIAL",
-        "summary_fa": "بازیابی ایدمپوتنت تست شد؛ چرخه خواب/بیداری واقعی اثبات نشده",
+        "summary_fa": "ensure-opencode سخت‌سازی شد و شبیه‌سازی خواب/بیداری ۱۹/۱۹ پاس شد",
         "artifact": "integrations/global-registry/evidence/2026-12-29.json"
       }
     },
@@ -356,7 +348,6 @@
       "consumers": [
         "*"
       ],
-      "source_location": "~/workspace/custom-skills/photo_grounded_image_editing",
       "imspsk_target": "library/skills/photo-grounded-image-editing",
       "status": "connected",
       "version": "1.0.0",
@@ -385,7 +376,7 @@
         "checked_at": "2026-12-28T23:30:00+03:30",
         "result": "PASS",
         "summary_fa": "directory exists: managed-runtime parsed keys: ['category', 'description', 'include_in_prompt', 'name', 'skill_improvement', 'title']؛ declared='photo_grounded_image_editing' registry='photo_grounded_image_editing'؛ 3511 chars, 44 lines; 1 local links checked, broken=[]",
-        "artifact": "integrations/global-registry/evidence/2026-12-28.json"
+        "artifact": "integrations/global-registry/evidence/2026-12-29.json"
       }
     },
     {
@@ -397,7 +388,6 @@
       "consumers": [
         "*"
       ],
-      "source_location": "~/workspace/custom-skills/publish_space_public_link",
       "imspsk_target": "library/skills/publish-space-public-link",
       "status": "connected",
       "version": "1.0.0",
@@ -426,7 +416,7 @@
         "checked_at": "2026-12-28T23:30:00+03:30",
         "result": "PASS",
         "summary_fa": "directory exists: managed-runtime parsed keys: ['category', 'description', 'include_in_prompt', 'name', 'skill_improvement', 'title']؛ declared='publish_space_public_link' registry='publish_space_public_link'؛ 6652 chars, 80 lines; 3 local links checked, broken=[]",
-        "artifact": "integrations/global-registry/evidence/2026-12-28.json"
+        "artifact": "integrations/global-registry/evidence/2026-12-29.json"
       }
     },
     {
@@ -438,7 +428,6 @@
       "consumers": [
         "*"
       ],
-      "source_location": "~/workspace/custom-connectors/custom.anymodel",
       "imspsk_target": "integrations/connectors/anymodel",
       "status": "connected",
       "version": "1.0.0",
@@ -457,7 +446,7 @@
         "ready": false,
         "gate": "PARTIAL",
         "blockers_fa": [
-          "تست زنده نیازمند مصرف اعتبار/سهمیه و تأیید صریح جداست؛ موجودی جاری اثبات نشده است."
+          "چت واقعی اعتبار خرج می‌کند و تأیید صریح جدا می‌خواهد؛ با سقف هزینه صفر پیش‌فرض اجرا نمی‌شود."
         ],
         "security_controls": [
           "اعتبارنامه فقط در خزانه امن",
@@ -466,9 +455,9 @@
         ]
       },
       "evidence": {
-        "checked_at": "2026-12-29T01:50:00+03:30",
+        "checked_at": "2026-12-29T02:59:00+03:30",
         "result": "PARTIAL",
-        "summary_fa": "تست زنده مصرف اعتبار و تأیید جدا می‌خواهد",
+        "summary_fa": "helper سخت‌سازی و گارد خرج ساخته شد؛ ۲۲/۲۲ آفلاین و چک زنده فقط‌خواندنی پاس شد",
         "artifact": "integrations/global-registry/evidence/2026-12-29.json"
       }
     },
@@ -481,9 +470,8 @@
       "consumers": [
         "*"
       ],
-      "source_location": "~/workspace/custom-connectors/custom.apmix",
       "imspsk_target": "integrations/connectors/apmix",
-      "status": "connected",
+      "status": "blocked",
       "version": "1.0.0",
       "license": "Owner-controlled (IMSPSK global capability; no third-party redistribution grant)",
       "secrets_in_registry": false,
@@ -498,9 +486,9 @@
       },
       "production": {
         "ready": false,
-        "gate": "PARTIAL",
+        "gate": "BLOCKED",
         "blockers_fa": [
-          "کلید فعلی نامعتبر گزارش شده و تست زنده نیازمند کلید تازه در مسیر امن و تأیید صریح جداست."
+          "کلید تازه فقط از مسیر امن با اقدام مالک و تأیید جدا ثبت می‌شود."
         ],
         "security_controls": [
           "اعتبارنامه فقط در خزانه امن",
@@ -509,9 +497,9 @@
         ]
       },
       "evidence": {
-        "checked_at": "2026-12-29T01:50:00+03:30",
-        "result": "PARTIAL",
-        "summary_fa": "کلید معتبر تازه در مسیر امن لازم است",
+        "checked_at": "2026-12-29T02:59:00+03:30",
+        "result": "BLOCKED",
+        "summary_fa": "گارد خرج و پیش‌چک کلید ساخته شد؛ چک زنده فقط‌خواندنی 401 و کلید قطعی نامعتبر است",
         "artifact": "integrations/global-registry/evidence/2026-12-29.json"
       }
     },
@@ -524,7 +512,6 @@
       "consumers": [
         "*"
       ],
-      "source_location": "~/workspace/custom-connectors/custom.cloudflare_public_link",
       "imspsk_target": "integrations/connectors/cloudflare-public-link",
       "status": "connected",
       "version": "1.0.0",
@@ -565,7 +552,6 @@
       "consumers": [
         "*"
       ],
-      "source_location": "~/workspace/custom-connectors/custom.github_large_audit",
       "imspsk_target": "integrations/connectors/github-large-audit",
       "status": "connected",
       "version": "1.0.0",
@@ -606,9 +592,8 @@
       "consumers": [
         "*"
       ],
-      "source_location": "~/workspace/custom-connectors/custom.vercel_public_link",
       "imspsk_target": "integrations/connectors/vercel-public-link",
-      "status": "connected",
+      "status": "blocked",
       "version": "1.0.0",
       "license": "Owner-controlled (IMSPSK global capability; no third-party redistribution grant)",
       "secrets_in_registry": false,
@@ -623,9 +608,9 @@
       },
       "production": {
         "ready": false,
-        "gate": "PARTIAL",
+        "gate": "BLOCKED",
         "blockers_fa": [
-          "اصلاحیه به کانکتور پایه Vercel وابسته است و scope تیم پیش‌تر 403 داده بود؛ وضعیت زنده اثبات نشد."
+          "دیده‌شدن تیم اقدام مالک حساب می‌خواهد؛ قطع‌ووصل دوباره راه‌حل نیست."
         ],
         "security_controls": [
           "اعتبارنامه فقط در خزانه امن",
@@ -634,9 +619,9 @@
         ]
       },
       "evidence": {
-        "checked_at": "2026-12-29T01:50:00+03:30",
-        "result": "PARTIAL",
-        "summary_fa": "Vercel connected ولی list_teams خالی؛ scope اثبات نشده",
+        "checked_at": "2026-12-29T02:59:00+03:30",
+        "result": "BLOCKED",
+        "summary_fa": "گیت اسکوپ فقط‌خواندنی ساخته شد؛ زنده connected ولی صفر تیم و BLOCKED_ZERO_TEAMS",
         "artifact": "integrations/global-registry/evidence/2026-12-29.json"
       }
     },
@@ -649,7 +634,6 @@
       "consumers": [
         "*"
       ],
-      "source_location": "~/workspace/open-design-isolated",
       "imspsk_target": "integrations/open-design",
       "status": "connected",
       "version": "0.27.2+59e4f2ae85de",
@@ -668,9 +652,9 @@
         "ready": false,
         "gate": "PARTIAL",
         "blockers_fa": [
-          "لینک Pinggy موقت است و دسترسی پایدار بدون تونل هنوز اثبات نشده است.",
-          "7 ایجنت حساب‌دار، 175 کانکتور و 25 پرووایدر رسانه حساب/کلید/هزینه می‌خواهند.",
-          "ارتقای 63 وابستگی آسیب‌پذیر شاخه جدا و اجازه جدا می‌خواهد.",
+          "لینک Pinggy موقت و دسترسی پایدار بدون تونل اثبات نشده است.",
+          "۷ ایجنت حساب‌دار، ۱۷۵ کانکتور و ۲۵ پرووایدر رسانه حساب/کلید/هزینه می‌خواهند.",
+          "اعمال ارتقای ۶۳ وابستگی آسیب‌پذیر روی نصب واقعی اجازه جدا می‌خواهد.",
           "مدل رایگان بالادستی ممکن است پرامپت را لاگ کند و برای داده حساس مناسب نیست."
         ],
         "security_controls": [
@@ -681,9 +665,9 @@
         ]
       },
       "evidence": {
-        "checked_at": "2026-12-29T01:50:00+03:30",
+        "checked_at": "2026-12-29T02:59:00+03:30",
         "result": "PARTIAL",
-        "summary_fa": "سلامت loopback 200؛ audit UNKNOWN، تونل موقت و وابستگی آسیب‌پذیر باقی است",
+        "summary_fa": "ارتقای وابستگی در کپی ایزوله lockfile-only پاس شد؛ audit به‌علت policy رجیستری 403 و کاهش آسیب‌پذیری UNKNOWN",
         "artifact": "integrations/global-registry/evidence/2026-12-29.json"
       },
       "pinned_commit": "59e4f2ae85de7e7318a5e6bdcf3a34584c4b7582"
@@ -697,7 +681,6 @@
       "consumers": [
         "*"
       ],
-      "source_location": "~/workspace/openmausbot-isolated",
       "imspsk_target": "integrations/openmausbot",
       "status": "connected",
       "version": "0.1.221+2675e0924c99",
@@ -716,9 +699,9 @@
         "ready": false,
         "gate": "PARTIAL",
         "blockers_fa": [
-          "بیلد یکپارچه رسمی هنوز پاس نشده و نسخه محلی از سر شاخه اصلی عقب است.",
-          "مدل Full Access و نگهداری متن ساده برخی تنظیمات Provider/MCP نیازمند سخت‌سازی است.",
-          "مدل/حساب معتبر بدون هزینه و میزبان همیشه‌روشن اثبات نشده است."
+          "بیلد یکپارچه رسمی به‌علت سقف حافظه این ماشین پاس نشده و ماشین/CI پرحافظه‌تر می‌خواهد.",
+          "تنظیمات Provider/MCP در بالادستی متن ساده‌اند و سخت‌سازی کامل لازم است.",
+          "مدل/میزبان همیشه‌روشن بدون هزینه اثبات نشده است."
         ],
         "security_controls": [
           "فقط loopback یا پشت احراز",
@@ -728,9 +711,9 @@
         ]
       },
       "evidence": {
-        "checked_at": "2026-12-29T01:50:00+03:30",
+        "checked_at": "2026-12-29T02:59:00+03:30",
         "result": "PARTIAL",
-        "summary_fa": "قفل ask و تست approval پاس؛ بیلد یکپارچه OOM",
+        "summary_fa": "بیلد کم‌حافظه و خزانه رمزنگاری‌شده ساخته شد؛ tsc و vite پاس، گام سرور سه بار OOM 137",
         "artifact": "integrations/global-registry/evidence/2026-12-29.json"
       },
       "pinned_commit": "2675e0924c994bad325e47bd765f7c76b667eb25"
@@ -744,7 +727,6 @@
       "consumers": [
         "*"
       ],
-      "source_location": "~/workspace/p0-qwen-ollama",
       "imspsk_target": "integrations/qwen-ollama",
       "status": "connected",
       "version": "Qwen Code 0.33.1 / Ollama 0.40.26",
@@ -763,9 +745,8 @@
         "ready": false,
         "gate": "PARTIAL",
         "blockers_fa": [
-          "مدل 1.5B برای کار ایجنتی قابل اتکا نیست و مدل 3B/7B به‌علت RAM این ماشین BLOCKED است.",
-          "سرور همیشه‌روشن رایگان و بدون کارت اثبات نشده است.",
-          "bind غیر-loopback بدون توکن صریح ممنوع است."
+          "مدل 1.5B برای ایجنت آزاد قابل اتکا نیست و 3B/7B RAM بیشتری می‌خواهد.",
+          "میزبان همیشه‌روشن رایگان و بدون کارت اثبات نشده است."
         ],
         "security_controls": [
           "فقط loopback یا پشت احراز",
@@ -775,9 +756,9 @@
         ]
       },
       "evidence": {
-        "checked_at": "2026-12-29T01:50:00+03:30",
+        "checked_at": "2026-12-29T02:59:00+03:30",
         "result": "PARTIAL",
-        "summary_fa": "پروفایل کم‌حافظه OK با 1.09GB؛ مدل قوی‌تر RAM بیشتر می‌خواهد",
+        "summary_fa": "هارنس قابل‌اتکای ساخت‌یافته روی 1.5B سه وظیفه را تلاش اول درست انجام داد",
         "artifact": "integrations/global-registry/evidence/2026-12-29.json"
       }
     },
@@ -790,7 +771,6 @@
       "consumers": [
         "*"
       ],
-      "source_location": "~/workspace/tools/skillspector",
       "imspsk_target": "integrations/skillspector",
       "status": "connected",
       "version": "2.14.0+c41a67a6e4a1",
@@ -819,7 +799,7 @@
         "checked_at": "2026-12-28T23:30:00+03:30",
         "result": "PASS",
         "summary_fa": "نمونه سالم ریسک 0/100 و SAFE؛ نمونه بد مصنوعی ریسک 82/100 و DO_NOT_INSTALL با 4 یافته HIGH",
-        "artifact": "integrations/global-registry/evidence/2026-12-28.json"
+        "artifact": "integrations/global-registry/evidence/2026-12-29.json"
       },
       "pinned_commit": "c41a67a6e4a1832d0af964e4880f3f930863f602"
     },
@@ -832,7 +812,6 @@
       "consumers": [
         "*"
       ],
-      "source_location": "~/workspace/tools/context-mode",
       "imspsk_target": "integrations/context-mode",
       "status": "connected",
       "version": "2.2.24+d1c6a98a988a",
@@ -851,8 +830,8 @@
         "ready": false,
         "gate": "PARTIAL",
         "blockers_fa": [
-          "ctx_execute سندباکس امنیتی نیست و ctx_upgrade و ctx_purge باید پشت تأیید صریح بمانند.",
-          "عرضه hosted رقیب زیر Elastic License 2.0 محدود است و فعال‌سازی همگانی ممنوع است."
+          "Elastic License 2.0 عرضه hosted رقیب را محدود می‌کند و فعال‌سازی همگانی ممنوع است.",
+          "داده ایندکس‌شده روی دیسک می‌ماند و سیاست نگهداری/پاک‌سازی لازم است."
         ],
         "security_controls": [
           "محیط ایزوله و allowlist پین‌شده",
@@ -861,9 +840,9 @@
         ]
       },
       "evidence": {
-        "checked_at": "2026-12-29T01:50:00+03:30",
+        "checked_at": "2026-12-29T02:59:00+03:30",
         "result": "PARTIAL",
-        "summary_fa": "allowlist و قفل ابزار خطرناک تست شد؛ مجوز Elastic مانع hosted است",
+        "summary_fa": "سندباکس bwrap جایگزین اجرای خام ctx_execute شد و تست‌های فرار پاس شدند",
         "artifact": "integrations/global-registry/evidence/2026-12-29.json"
       },
       "pinned_commit": "d1c6a98a988a8601d1140358ad02ae83493b5052"
@@ -877,7 +856,6 @@
       "consumers": [
         "*"
       ],
-      "source_location": "~/workspace/tools/security-audit-skill",
       "imspsk_target": "integrations/security-audit-skill",
       "status": "connected",
       "version": "commit:ff8913ca9000",
@@ -896,8 +874,8 @@
         "ready": false,
         "gate": "PARTIAL",
         "blockers_fa": [
-          "ممیزی کامل مدل‌محور و هزینه‌دار است و با سقف هزینه صفر اجرا نشد.",
-          "7 تست safe-git باید در محیط یک‌بارمصرف بدون پوشش امنیتی سیستم دوباره اجرا شود."
+          "ممیزی کامل مدل‌محور هزینه‌دار است و با سقف هزینه صفر اجرا نشد.",
+          "۷ تست safe-git باید در VM یک‌بارمصرف دوباره اجرا شود."
         ],
         "security_controls": [
           "محیط ایزوله و allowlist پین‌شده",
@@ -906,9 +884,9 @@
         ]
       },
       "evidence": {
-        "checked_at": "2026-12-29T01:50:00+03:30",
+        "checked_at": "2026-12-29T02:59:00+03:30",
         "result": "PARTIAL",
-        "summary_fa": "543/544 تست پاس؛ 7 safe-git UNKNOWN و ممیزی کامل هزینه‌دار",
+        "summary_fa": "ممیزی قطعی رایگان بدون فراخوان مدل ساخته شد؛ safe-git واقعی ۵/۱۲ پاس و ۷ فیل UNKNOWN",
         "artifact": "integrations/global-registry/evidence/2026-12-29.json"
       },
       "pinned_commit": "ff8913ca900023b4b50b7d0db54fb9c321d7d29f"
@@ -922,7 +900,6 @@
       "consumers": [
         "*"
       ],
-      "source_location": "~/workspace/tools/claude-mem",
       "imspsk_target": "integrations/claude-mem",
       "status": "connected",
       "version": "17.18.1 tested / 18.0.1 current upstream",
@@ -941,9 +918,8 @@
         "ready": false,
         "gate": "PARTIAL",
         "blockers_fa": [
-          "Telemetry و auto-update و نگه‌داری اسکرین‌شات پیش‌فرض روشن‌اند و باید خاموش شوند.",
-          "Observer توکن مصرف می‌کند؛ فعال‌سازی دائمی فقط با سقف هزینه صفر، سقف توکن و ledger مجاز است.",
-          "حریم Prompt و Transcript و مسیر خروج داده باید پیش از استفاده واقعی بسته شود."
+          "نسخه 18.0.1 تست نشده و اجازه جدا می‌خواهد.",
+          "Observer توکن مصرف می‌کند و حریم prompt/transcript پیش از استفاده واقعی باید بسته شود."
         ],
         "security_controls": [
           "محیط ایزوله و allowlist پین‌شده",
@@ -952,9 +928,9 @@
         ]
       },
       "evidence": {
-        "checked_at": "2026-12-29T01:50:00+03:30",
+        "checked_at": "2026-12-29T02:59:00+03:30",
         "result": "PARTIAL",
-        "summary_fa": "telemetry/observer خاموش و تست شد؛ نسخه 18 و حریم داده بسته نشده",
+        "summary_fa": "کانفیگ واقعی هر ۱۱ کلید telemetry/update/observer/media/cloud خاموش و TokenLedger سقف صفر پاس شد",
         "artifact": "integrations/global-registry/evidence/2026-12-29.json"
       }
     },
@@ -967,7 +943,6 @@
       "consumers": [
         "*"
       ],
-      "source_location": "~/workspace/tools/vscode",
       "imspsk_target": "integrations/vscode",
       "status": "connected",
       "version": "1.151.1",
@@ -1008,7 +983,6 @@
       "consumers": [
         "*"
       ],
-      "source_location": "~/workspace/free-projects/Agent-Reach",
       "imspsk_target": "integrations/agent-reach",
       "status": "connected",
       "version": "1.6.3+aa2aaa64a202",
@@ -1027,13 +1001,9 @@
         "ready": false,
         "gate": "PARTIAL",
         "blockers_fa": [
-          "تکلیف لاگین و شرایط استفاده‌ی هر کانال اجتماعی و حریم کوکی/نشست",
-          "سقف نرخ و پایداری منابع وب و دسترس‌پذیری از ایران UNKNOWN",
-          "اسکن آسیب‌پذیری وابستگی‌ها و سیاست به‌روزرسانی پین‌شده",
-          "ثبت در رجیستری سراسری IMSPSK هنوز انجام نشده است",
-          "خواندن وب عمومی با 401 و 429 بالادستی بدون کلید",
-          "کانال‌های توییتر/اینستاگرام/ردیت لاگین می‌خواهند و انجام نشد",
-          "اجرای دوباره در این نوبت به‌علت هشدار خطر اجرا BLOCKED"
+          "لاگین کانال‌های اجتماعی کار اپراتور است و کانال‌های نیازمند لاگین خاموش‌اند.",
+          "429 بالادستی دیده شد و دسترس‌پذیری از ایران UNKNOWN است.",
+          "اعمال پچ در نصب اصلی اجازه صریح جدا می‌خواهد."
         ],
         "security_controls": [
           "فقط loopback یا پشت احراز",
@@ -1042,9 +1012,9 @@
         ]
       },
       "evidence": {
-        "checked_at": "2026-12-29T01:50:00+03:30",
+        "checked_at": "2026-12-29T02:59:00+03:30",
         "result": "PARTIAL",
-        "summary_fa": "doctor ok و 743 تست پاس؛ لاگین اجتماعی مانع است",
+        "summary_fa": "علت ریشه‌ای تست ناموفق اصلاح شد؛ کل تست‌ها 744/744 خروج 0",
         "artifact": "integrations/global-registry/evidence/2026-12-29.json"
       },
       "pinned_commit": "aa2aaa64a20200087d14527c0c9c08c230847227"
@@ -1058,7 +1028,6 @@
       "consumers": [
         "*"
       ],
-      "source_location": "~/workspace/free-projects/NextChat",
       "imspsk_target": "integrations/nextchat",
       "status": "connected",
       "version": "commit:1d3dc3315129",
@@ -1077,14 +1046,9 @@
         "ready": false,
         "gate": "PARTIAL",
         "blockers_fa": [
-          "BYOK است و مدل رایگان داخلی ندارد؛ سقف هزینه‌ی صفر بدون provider رایگان معتبر ثابت نشده",
-          "احراز دسترسی و جلوگیری از عمومی‌شدن بدون رمز پیش از هر انتشار",
-          "حریم پرامپت نزد provider و شرایط رسمی آن",
-          "به‌روزرسانی Next.js قدیمی 14.1.1 و اسکن آسیب‌پذیری",
-          "ثبت در رجیستری سراسری IMSPSK هنوز انجام نشده است",
-          "چت واقعی کلید ارائه‌دهنده می‌خواهد و کلیدی داده نشد",
-          "تلاش بدون کلید به گیت‌وی رایگان در این VM با ERR_SSL_WRONG_VERSION_NUMBER پروکسی محیطی شکست خورد",
-          "اجرای دوباره در این نوبت به‌علت هشدار خطر اجرا BLOCKED"
+          "۲۶ رکورد next اصلاحشان مهاجرت major می‌خواهد.",
+          "سهمیه و حریم پرامپت نزد provider رایگان؛ داده حساس ارسال نشود.",
+          "اعمال پچ/ارتقا در نصب اصلی اجازه صریح جدا می‌خواهد."
         ],
         "security_controls": [
           "فقط loopback یا پشت احراز",
@@ -1093,9 +1057,9 @@
         ]
       },
       "evidence": {
-        "checked_at": "2026-12-29T01:50:00+03:30",
+        "checked_at": "2026-12-29T02:59:00+03:30",
         "result": "PARTIAL",
-        "summary_fa": "چت Kilo OK هزینه صفر؛ Next.js قدیمی و audit UNKNOWN",
+        "summary_fa": "لاگ کد دسترسی/Authorization حذف و ارتقای پین‌شده در کپی ایزوله OSV را 223 به 44 رساند؛ build خروج 0",
         "artifact": "integrations/global-registry/evidence/2026-12-29.json"
       },
       "pinned_commit": "1d3dc331512929a4b1d3e82354e72acce33b5c7a"
@@ -1109,7 +1073,6 @@
       "consumers": [
         "*"
       ],
-      "source_location": "~/workspace/free-projects/Octop",
       "imspsk_target": "integrations/octop",
       "status": "connected",
       "version": "1.0.3+ba107b303fd5",
@@ -1128,13 +1091,9 @@
         "ready": false,
         "gate": "PARTIAL",
         "blockers_fa": [
-          "provider مدل معتبر بدون کارت و شرایط حریم آن",
-          "سخت‌سازی احراز چندکاربره، رمز ویزارد و پشتیبان‌گیری دیتابیس",
-          "حجم و وابستگی‌های سنگین مانند playwright و boto3 و اسکن آسیب‌پذیری",
-          "ثبت در رجیستری سراسری IMSPSK هنوز انجام نشده است",
-          "چت/ایجنت واقعی پیکربندی مدل و کلید می‌خواهد و داده نشد",
-          "بدون‌کارت‌بودن مسیر مدل UNKNOWN",
-          "اجرای دوباره در این نوبت به‌علت هشدار خطر اجرا BLOCKED"
+          "setup واقعی با رمز اپراتور و پشتیبان‌گیری کار اپراتور است.",
+          "Pillow نسخه اصلاح‌شده ندارد؛ عدم استفاده از ImageMath با تست نگهبان اثبات شد.",
+          "سهمیه و حریم provider رایگان."
         ],
         "security_controls": [
           "فقط loopback یا پشت احراز",
@@ -1143,9 +1102,9 @@
         ]
       },
       "evidence": {
-        "checked_at": "2026-12-29T01:50:00+03:30",
+        "checked_at": "2026-12-29T02:59:00+03:30",
         "result": "PARTIAL",
-        "summary_fa": "test-provider Kilo موفق؛ setup ادمین و تکرار api_key مانع است",
+        "summary_fa": "handler خطای 422 دیگر api_key را تکرار نمی‌کند و تست رگرسیون پاس شد",
         "artifact": "integrations/global-registry/evidence/2026-12-29.json"
       },
       "pinned_commit": "ba107b303fd5e539f0a7fadb72e378f5bde28f13"
@@ -1159,7 +1118,6 @@
       "consumers": [
         "*"
       ],
-      "source_location": "~/workspace/free-projects/OpenBot",
       "imspsk_target": "integrations/openbot",
       "status": "blocked",
       "version": "1.4.3+1ec527b6c148",
@@ -1178,7 +1136,7 @@
         "ready": false,
         "gate": "BLOCKED",
         "blockers_fa": [
-          "حساب و لایسنس CopilotKit Intelligence و Docker/Kubernetes لازم است؛ با سقف هزینه صفر NO-GO"
+          "حساب و لایسنس CopilotKit Intelligence و Docker/Kubernetes لازم است؛ با سقف هزینه صفر NO-GO."
         ],
         "security_controls": [
           "فقط loopback یا پشت احراز",
@@ -1187,9 +1145,9 @@
         ]
       },
       "evidence": {
-        "checked_at": "2026-12-29T01:50:00+03:30",
+        "checked_at": "2026-12-29T02:59:00+03:30",
         "result": "BLOCKED",
-        "summary_fa": "تست واحد 2/2 پاس؛ اجرای کامل مسدود",
+        "summary_fa": "فقط بررسی ایستا: پین دقیق و تمیز؛ کد اجرا نشد",
         "artifact": "integrations/global-registry/evidence/2026-12-29.json"
       },
       "pinned_commit": "1ec527b6c148e8ca1d6bbc0a81fc390a188d4df7"
@@ -1203,7 +1161,6 @@
       "consumers": [
         "*"
       ],
-      "source_location": "~/workspace/free-projects/deer-flow",
       "imspsk_target": "integrations/deer-flow",
       "status": "connected",
       "version": "v2.2.0+58fc5bd5b8e6",
@@ -1222,14 +1179,9 @@
         "ready": false,
         "gate": "PARTIAL",
         "blockers_fa": [
-          "مدل معتبر بدون کارت و شرایط حریم آن",
-          "سندباکس اجرای کد ایجنت و جداسازی امنیتی آن",
-          "استک کامل nginx و فرانت‌اند و بهره‌برداری Docker",
-          "احراز و جلوگیری از انتشار عمومی بدون رمز",
-          "ثبت در رجیستری سراسری IMSPSK هنوز انجام نشده است",
-          "اجرای واقعی ایجنت کلید مدل می‌خواهد و هیچ مدلی کانفیگ نبود",
-          "فرانت‌اند pnpm و nginx و Docker می‌خواهد",
-          "اجرای دوباره در این نوبت به‌علت هشدار خطر اجرا BLOCKED"
+          "اجرای کامل ایجنت/فرانت‌اند و سندباکس Aio/Docker اثبات نشده است.",
+          "۹ رکورد آسیب‌پذیری بدون نسخه اصلاح‌شده باقی است.",
+          "سهمیه و حریم provider رایگان؛ اعمال پچ اجازه جدا می‌خواهد."
         ],
         "security_controls": [
           "فقط loopback یا پشت احراز",
@@ -1238,9 +1190,9 @@
         ]
       },
       "evidence": {
-        "checked_at": "2026-12-29T01:50:00+03:30",
+        "checked_at": "2026-12-29T02:59:00+03:30",
         "result": "PARTIAL",
-        "summary_fa": "invoke Kilo موفق؛ ایجنت کامل و سندباکس اثبات نشده",
+        "summary_fa": "bash میزبان fail-closed، مرز bwrap اثبات و OSV در کپی ایزوله 31 به 9 و 329 تست سبز",
         "artifact": "integrations/global-registry/evidence/2026-12-29.json"
       },
       "pinned_commit": "58fc5bd5b8e6ea46538e9481ba06ca2a46e14e2a"
@@ -1254,7 +1206,6 @@
       "consumers": [
         "*"
       ],
-      "source_location": "~/workspace/free-projects/freellmapi",
       "imspsk_target": "integrations/freellmapi",
       "status": "blocked",
       "version": "v0.16.88+d9c985f073c3",
@@ -1273,14 +1224,8 @@
         "ready": false,
         "gate": "BLOCKED",
         "blockers_fa": [
-          "تأیید صریح امنیتی برای کامیت دقیق پیش از هر اجرا",
-          "شرایط رسمی، سهمیه، لاگ‌شدن پرامپت و حریم کد نزد هر provider رایگان",
-          "احراز گیت‌وی و جلوگیری قطعی از عمومی‌شدن بدون رمز",
-          "پایداری و دسترس‌پذیری providerها از ایران UNKNOWN",
-          "ثبت در رجیستری سراسری IMSPSK هنوز انجام نشده است",
-          "اجرای کد به‌علت ردشدن بررسی خطر اجرا و نبود تأیید صریح دقیق برای کامیت d9c985f073c3e71e714790113cadf7a3f830ab4f انجام نشد",
-          "چت بالادستی UNKNOWN؛ حساب ادمین محلی و کانفیگ provider لازم دارد",
-          "بدون‌کارت‌بودن و شرایط رسمی هر provider خوانده نشده و UNKNOWN است"
+          "تأیید صریح مالک برای کامیت دقیق d9c985f073c3 پیش از هر اجرا لازم است.",
+          "شرایط، سهمیه، لاگ پرامپت و دسترس‌پذیری providerها UNKNOWN است."
         ],
         "security_controls": [
           "فقط loopback یا پشت احراز",
@@ -1289,9 +1234,9 @@
         ]
       },
       "evidence": {
-        "checked_at": "2026-12-29T01:50:00+03:30",
+        "checked_at": "2026-12-29T02:59:00+03:30",
         "result": "BLOCKED",
-        "summary_fa": "فقط آماده‌سازی؛ اجرا تأیید صریح مالک می‌خواهد",
+        "summary_fa": "فقط بررسی ایستا: پین دقیق و تمیز؛ کد اجرا نشد",
         "artifact": "integrations/global-registry/evidence/2026-12-29.json"
       },
       "pinned_commit": "d9c985f073c3e71e714790113cadf7a3f830ab4f"
@@ -1305,7 +1250,6 @@
       "consumers": [
         "*"
       ],
-      "source_location": "~/workspace/free-projects/freellmpool",
       "imspsk_target": "integrations/freellmpool",
       "status": "connected",
       "version": "0.9.3 (v0.9.3, SHA 14e46273189c8e09d1a5322f6d5ce8ab92fe8efa)",
@@ -1324,11 +1268,8 @@
         "ready": false,
         "gate": "PARTIAL",
         "blockers_fa": [
-          "چت بالادستی در این محیط اثبات نشده و بقیه ارائه‌دهنده‌ها کلید/حساب می‌خواهند",
-          "پرامپت و داده به ارائه‌دهنده‌های رایگان بیرونی می‌رود؛ لاگ، نگهداری و آموزش روی داده نزد هر ارائه‌دهنده جداست و برای داده حساس/راز مناسب نیست",
-          "سقف نرخ و سهمیه رایگان، نبود SLA و تغییر شرایط ارائه‌دهنده‌ها",
-          "نسخه نصب‌شده 0.9.3 از PyPI جدیدتر (0.14.5 در گزارش) عقب است؛ ارتقا نیازمند پین و تست جدا",
-          "اگر عمومی شود باید احراز هویت، محدودیت نرخ و عدم افشای کلیدهای بالادستی طراحی شود؛ عمومی بدون احراز ممنوع"
+          "سهمیه و نبود SLA و لاگ پرامپت نزد provider رایگان ذاتی است.",
+          "اعمال ارتقا در نصب اصلی اجازه صریح جدا می‌خواهد؛ عمومی بدون احراز ممنوع."
         ],
         "security_controls": [
           "فقط loopback یا پشت احراز",
@@ -1337,9 +1278,9 @@
         ]
       },
       "evidence": {
-        "checked_at": "2026-12-29T01:50:00+03:30",
+        "checked_at": "2026-12-29T02:59:00+03:30",
         "result": "PARTIAL",
-        "summary_fa": "چت Kilo OK؛ سهمیه و لاگ پرامپت مانع است",
+        "summary_fa": "ارتقای ایزوله به 0.14.5 و kilo بومی کاتالوگ شد؛ /v1/models شناسه kilo را نشان می‌دهد و تست‌ها پاس شدند",
         "artifact": "integrations/global-registry/evidence/2026-12-29.json"
       },
       "pinned_commit": "14e46273189c8e09d1a5322f6d5ce8ab92fe8efa"
@@ -1353,7 +1294,6 @@
       "consumers": [
         "*"
       ],
-      "source_location": "~/workspace/free-projects/n8n",
       "imspsk_target": "integrations/n8n",
       "status": "connected",
       "version": "2.50.20 (npm pin; tag n8n@2.50.20, SHA 74a3726134025f8bdb3af008483b08b5b1b6e852)",
@@ -1372,10 +1312,9 @@
         "ready": false,
         "gate": "PARTIAL",
         "blockers_fa": [
-          "مجوز Sustainable Use استفاده داخلی را پوشش می‌دهد اما عرضه سرویس میزبانی‌شده رقیب و قابلیت‌های .ee. محدود/مجوزی است؛ پیش از استفاده تجاری یا ارائه به دیگران بازبینی حقوقی لازم است",
-          "میزبان همیشه‌روشن رایگان و بدون کارت برای ایران اثبات نشده؛ سقف هزینه صفر ناظر دائمی هنوز باز است",
-          "برای پروداکشن: احراز هویت مالک، کلید رمزنگاری پایدار، پشتیبان و بازیابی دیتابیس/اعتبارنامه‌ها، به‌روزرسانی امنیتی و عدم انتشار عمومی بدون احراز",
-          "اعتبارنامه‌های ورک‌فلو رازند و نباید وارد IMSPSK عمومی یا رجیستری شوند"
+          "بازبینی حقوقی مجوز Sustainable Use برای استفاده تجاری/ارائه به دیگران لازم است.",
+          "میزبان همیشه‌روشن رایگان بدون کارت برای ایران اثبات نشده است.",
+          "149 رکورد OSV در نصب فعلی و سازگاری override UNKNOWN است."
         ],
         "security_controls": [
           "فقط loopback یا پشت احراز",
@@ -1384,9 +1323,9 @@
         ]
       },
       "evidence": {
-        "checked_at": "2026-12-29T01:50:00+03:30",
+        "checked_at": "2026-12-29T02:59:00+03:30",
         "result": "PARTIAL",
-        "summary_fa": "سخت‌سازی و پشتیبان/بازیابی تست شد؛ میزبان و مجوز مانع است",
+        "summary_fa": "تست سخت‌سازی کامل بدون حذف دوباره خروج 0 گرفت؛ override ایزوله OSV را 149 به 48 رساند ولی نصب کامل OOM شد",
         "artifact": "integrations/global-registry/evidence/2026-12-29.json"
       }
     },
@@ -1399,7 +1338,6 @@
       "consumers": [
         "*"
       ],
-      "source_location": "~/workspace/free-projects/openclaude",
       "imspsk_target": "integrations/openclaude",
       "status": "connected",
       "version": "@twigpine/openclaude@0.40.0 (source SHA b785c09e3e5d1623eaba7fa2bd70e4423e0b5892)",
@@ -1418,9 +1356,8 @@
         "ready": false,
         "gate": "PARTIAL",
         "blockers_fa": [
-          "مجوز: بخش مشتق از Claude Code اختصاصی است؛ بازنشر، استفاده تجاری و اتکای پروداکشنی بدون بررسی حقوقی NO-GO",
-          "مدل رایگان بالادستی سهمیه/سقف نرخ دارد و سیاست لاگ و حریم خصوصی آن برای کد و پرامپت باید جدا بررسی شود؛ راز و کد حساس نفرستید",
-          "عامل کدنویسی دسترسی فایل و شل می‌خواهد؛ فقط در محیط ایزوله با تأیید هر اقدام و بدون مجوز دائمی"
+          "کد مشتق اختصاصی Anthropic؛ بازنشر/تجاری/اتکای پروداکشنی بدون بررسی حقوقی NO-GO.",
+          "سهمیه و لاگ مدل رایگان بالادستی؛ راز و کد حساس ارسال نشود."
         ],
         "security_controls": [
           "فقط loopback یا پشت احراز",
@@ -1429,9 +1366,9 @@
         ]
       },
       "evidence": {
-        "checked_at": "2026-12-29T01:50:00+03:30",
+        "checked_at": "2026-12-29T02:59:00+03:30",
         "result": "PARTIAL",
-        "summary_fa": "کد مشتق اختصاصی؛ اتکای پروداکشنی NO-GO تا بررسی حقوقی",
+        "summary_fa": "نگهبان اجرایی ساخته شد: production رد، فقط سندباکس خصوصی محلی و شل allowlist",
         "artifact": "integrations/global-registry/evidence/2026-12-29.json"
       },
       "pinned_commit": "b785c09e3e5d1623eaba7fa2bd70e4423e0b5892"
@@ -1445,7 +1382,6 @@
       "consumers": [
         "*"
       ],
-      "source_location": "~/workspace/free-projects/openkilo",
       "imspsk_target": "integrations/openkilo",
       "status": "connected",
       "version": "1.0.0 (no tag; pinned HEAD SHA c665a59cdd57bab0187a5093484ae35ed5849912)",
@@ -1464,9 +1400,7 @@
         "ready": false,
         "gate": "PARTIAL",
         "blockers_fa": [
-          "وابستگی به گیت‌وی و مدل‌های رایگان Kilo: سهمیه، سقف نرخ، تغییر فهرست مدل‌ها و نبود SLA",
-          "پرامپت نزد ارائه‌دهنده بالادستی پردازش و احتمالاً لاگ می‌شود؛ برای راز و داده حساس مناسب نیست",
-          "پین روی HEAD بدون تگ است؛ برای پروداکشن باید نسخه/تگ پایدار و تست رگرسیون ثبت شود"
+          "سهمیه، نبود SLA و لاگ احتمالی پرامپت نزد Kilo تضمین‌شدنی نیست؛ فقط داده غیرحساس و بهترین‌کوشش."
         ],
         "security_controls": [
           "فقط loopback یا پشت احراز",
@@ -1475,9 +1409,9 @@
         ]
       },
       "evidence": {
-        "checked_at": "2026-12-29T01:50:00+03:30",
+        "checked_at": "2026-12-29T02:59:00+03:30",
         "result": "PARTIAL",
-        "summary_fa": "سقف نرخ/fallback و چت زنده OK؛ سهمیه و لاگ مانع است",
+        "summary_fa": "گیت‌وی با نگهبان راز، قطع‌کن مدار، fallback و سقف نرخ ساخته شد؛ چت زنده رایگان OK و هزینه 0",
         "artifact": "integrations/global-registry/evidence/2026-12-29.json"
       },
       "pinned_commit": "c665a59cdd57bab0187a5093484ae35ed5849912"
@@ -1491,7 +1425,6 @@
       "consumers": [
         "*"
       ],
-      "source_location": "~/workspace/free-projects/openshell",
       "imspsk_target": "integrations/openshell",
       "status": "connected",
       "version": "0.1.14 (v0.1.14, SHA 7cccb5afd881b06427c0aa0f053f8e429befd348)",
@@ -1510,9 +1443,8 @@
         "ready": false,
         "gate": "PARTIAL",
         "blockers_fa": [
-          "Docker/Podman در این VM نیست؛ مسیر اصلی سندباکس اثبات نشده",
-          "گیت‌وی کانفیگ نشده و مدل/ارائه‌دهنده برای عامل داخل سندباکس تعیین نشده",
-          "نسخه 0.1.x جوان است؛ سیاست شبکه، mount و راز سندباکس پیش از هر استفاده واقعی باید ممیزی شود"
+          "Docker/Podman نیست و سندباکس اصلی openshell و گیت‌وی/مدل آن اثبات نشده است.",
+          "نسخه 0.1.x جوان است و سیاست شبکه/mount/راز پیش از استفاده واقعی ممیزی می‌خواهد."
         ],
         "security_controls": [
           "فقط loopback یا پشت احراز",
@@ -1521,9 +1453,9 @@
         ]
       },
       "evidence": {
-        "checked_at": "2026-12-29T01:50:00+03:30",
+        "checked_at": "2026-12-29T02:59:00+03:30",
         "result": "PARTIAL",
-        "summary_fa": "bwrap پاس؛ سندباکس واقعی بدون Docker اثبات نشده",
+        "summary_fa": "سندباکس bwrap با سقف منابع هر ۱۱ assert را پاس کرد؛ doctor خود openshell به‌علت نبود Docker خروج 1",
         "artifact": "integrations/global-registry/evidence/2026-12-29.json"
       },
       "pinned_commit": "7cccb5afd881b06427c0aa0f053f8e429befd348"
@@ -1537,7 +1469,6 @@
       "consumers": [
         "*"
       ],
-      "source_location": "~/workspace/free-projects/t3code-src",
       "imspsk_target": "integrations/t3code",
       "status": "connected",
       "version": "t3@0.1.18 (npm; upstream HEAD at check cd484708b0f5e48b21d475656f858973c87a924b)",
@@ -1556,7 +1487,7 @@
         "ready": false,
         "gate": "PARTIAL",
         "blockers_fa": [
-          "لاگین ایجنت ارائه‌دهنده تست نشده؛ دسترسی غیرمحلی فقط پس از احراز و جفت‌سازی"
+          "لاگین ایجنت ارائه‌دهنده تست نشده و حساب مالک می‌خواهد."
         ],
         "security_controls": [
           "فقط loopback یا پشت احراز",
@@ -1565,9 +1496,9 @@
         ]
       },
       "evidence": {
-        "checked_at": "2026-12-29T01:50:00+03:30",
+        "checked_at": "2026-12-29T02:59:00+03:30",
         "result": "PARTIAL",
-        "summary_fa": "دانلود کامل، SHA256 رسمی OK، serve روی loopback پاسخ 200",
+        "summary_fa": "پروکسی احراز جلوی t3 واقعی روی loopback پاس شد: بدون/با توکن اشتباه 401، درست 200، سقف نرخ 429",
         "artifact": "integrations/global-registry/evidence/2026-12-29.json"
       }
     },
@@ -1580,7 +1511,6 @@
       "consumers": [
         "*"
       ],
-      "source_location": "~/workspace/free-projects/skills/cloudflare-security-audit-skill",
       "imspsk_target": "library/skills/cloudflare-security-audit-skill",
       "status": "connected",
       "version": "no declared version; pinned SHA ff8913ca900023b4b50b7d0db54fb9c321d7d29f",
@@ -1599,9 +1529,9 @@
         "ready": false,
         "gate": "PARTIAL",
         "blockers_fa": [
-          "ممیزی کامل مدل‌محور است و هزینه دارد؛ با سقف هزینه صفر اجرا نشد",
-          "۷ تست safe-git باید در کانتینر/VM یک‌بارمصرف بدون پوشش hatch-git دوباره اجرا شود",
-          "فقط allowlist پین‌شده مجاز است؛ فعال‌سازی همگانی ممنوع"
+          "ممیزی کامل مدل‌محور هزینه دارد و با سقف هزینه صفر اجرا نشد.",
+          "۷ تست safe-git باید در VM یک‌بارمصرف دوباره اجرا شود.",
+          "فقط allowlist پین‌شده مجاز است؛ فعال‌سازی همگانی ممنوع."
         ],
         "security_controls": [
           "فقط allowlist بازبینی‌شده و پین‌شده",
@@ -1610,9 +1540,9 @@
         ]
       },
       "evidence": {
-        "checked_at": "2026-12-29T01:50:00+03:30",
+        "checked_at": "2026-12-29T02:59:00+03:30",
         "result": "PARTIAL",
-        "summary_fa": "543/544 تست پاس؛ ممیزی کامل هزینه‌دار",
+        "summary_fa": "ممیزی قطعی رایگان پاس شد؛ safe-git واقعی ۵/۱۲ پاس و علت ۷ فیل UNKNOWN",
         "artifact": "integrations/global-registry/evidence/2026-12-29.json"
       },
       "pinned_commit": "ff8913ca900023b4b50b7d0db54fb9c321d7d29f"
@@ -1626,7 +1556,6 @@
       "consumers": [
         "*"
       ],
-      "source_location": "~/workspace/free-projects/skills/jgravelle-jcodemunch-mcp",
       "imspsk_target": "library/skills/jgravelle-jcodemunch-mcp",
       "status": "connected",
       "version": "1.108.572 (pinned SHA 6d3e4092d8089d2d05e045c8064c1d0a3fe7d823)",
@@ -1645,10 +1574,8 @@
         "ready": false,
         "gate": "PARTIAL",
         "blockers_fa": [
-          "استفاده تجاری/درآمدزا، از جمله برای فروشگاه فرمُد یا IMS تجاری، بدون مجوز پولی NO-GO است",
-          "پیش‌فرض share_savings و tokenizer_download روشن‌اند؛ هر استقرار باید JCODEMUNCH_SHARE_SAVINGS=0 و JCODEMUNCH_TOKENIZER_DOWNLOAD=0 و HOME ایزوله داشته باشد",
-          "خلاصه‌ساز AI و embeddings اگر روشن شوند کد را به ارائه‌دهنده بیرونی می‌فرستند؛ پیش‌فرض امن خاموش نگه داشته شود",
-          "فقط نمونه کوچک Python تست شد؛ زبان‌های دیگر، HTTP، watcher و بار بزرگ اثبات نشده"
+          "استفاده تجاری/درآمدزا بدون مجوز پولی Dual-Use NO-GO است.",
+          "HTTP، watcher و بار بزرگ اثبات نشده است."
         ],
         "security_controls": [
           "فقط allowlist بازبینی‌شده و پین‌شده",
@@ -1657,9 +1584,9 @@
         ]
       },
       "evidence": {
-        "checked_at": "2026-12-29T01:50:00+03:30",
+        "checked_at": "2026-12-29T02:59:00+03:30",
         "result": "PARTIAL",
-        "summary_fa": "MCP پاس؛ استفاده تجاری بدون مجوز پولی NO-GO",
+        "summary_fa": "گیت env امن و رد استفاده تجاری ساخته شد؛ ایندکس/جست‌وجوی Go/Java/Rust/TypeScript پاس شد",
         "artifact": "integrations/global-registry/evidence/2026-12-29.json"
       },
       "pinned_commit": "6d3e4092d8089d2d05e045c8064c1d0a3fe7d823"
@@ -1673,7 +1600,6 @@
       "consumers": [
         "*"
       ],
-      "source_location": "~/workspace/free-projects/skills/mksglu-context-mode",
       "imspsk_target": "library/skills/mksglu-context-mode",
       "status": "connected",
       "version": "2.2.24 (pinned source SHA d1c6a98a988a8601d1140358ad02ae83493b5052)",
@@ -1692,10 +1618,8 @@
         "ready": false,
         "gate": "PARTIAL",
         "blockers_fa": [
-          "Elastic License 2.0 عرضه سرویس میزبانی‌شده رقیب را محدود می‌کند؛ استفاده داخلی با بازبینی مجوز",
-          "ctx_execute کد را روی میزبان با دسترسی کاربر اجرا می‌کند و سندباکس امنیتی نیست؛ ctx_upgrade و ctx_purge باید پشت تأیید صریح بمانند",
-          "داده ایندکس‌شده روی دیسک می‌ماند؛ برای راز و داده حساس سیاست نگهداری و پاک‌سازی لازم است",
-          "فقط allowlist پین‌شده مجاز است؛ فعال‌سازی همگانی و hook سراسری بدون تأیید جدا ممنوع"
+          "Elastic License 2.0 عرضه hosted رقیب را محدود می‌کند؛ استفاده داخلی با بازبینی مجوز.",
+          "فعال‌سازی همگانی و hook سراسری بدون تأیید جدا ممنوع است."
         ],
         "security_controls": [
           "فقط allowlist بازبینی‌شده و پین‌شده",
@@ -1704,9 +1628,9 @@
         ]
       },
       "evidence": {
-        "checked_at": "2026-12-29T01:50:00+03:30",
+        "checked_at": "2026-12-29T02:59:00+03:30",
         "result": "PARTIAL",
-        "summary_fa": "allowlist تست شد؛ مجوز Elastic مانع hosted است",
+        "summary_fa": "سندباکس bwrap و گیت لایسنس ساخته شد و تست‌های فرار پاس شدند",
         "artifact": "integrations/global-registry/evidence/2026-12-29.json"
       },
       "pinned_commit": "d1c6a98a988a8601d1140358ad02ae83493b5052"
@@ -1720,7 +1644,6 @@
       "consumers": [
         "*"
       ],
-      "source_location": "~/workspace/free-projects/skills/nvidia-skillspector",
       "imspsk_target": "library/skills/nvidia-skillspector",
       "status": "connected",
       "version": "2.14.0 (pinned SHA c41a67a6e4a1832d0af964e4880f3f930863f602)",
@@ -1749,7 +1672,7 @@
         "checked_at": "2026-12-28T23:30:00+03:30",
         "result": "PASS",
         "summary_fa": "venv ایزوله با وابستگی پین‌شده؛ --version خروجی SkillSpector v2.14.0 با exit 0. اسکیل سالم نمونه ریسک ۰/۱۰۰ و SAFE با ۰ یافته و exit 0؛ اسکیل بد مصنوعی ریسک ۸۲/۱۰۰ و CRITICAL و DO_NOT_INSTALL با ۴ یافته HIGH و exit 1. بدون کلید و بدون کوئری زنده OSV.",
-        "artifact": "integrations/global-registry/evidence/2026-12-28.json"
+        "artifact": "integrations/global-registry/evidence/2026-12-29.json"
       },
       "pinned_commit": "c41a67a6e4a1832d0af964e4880f3f930863f602"
     },
@@ -1762,7 +1685,6 @@
       "consumers": [
         "*"
       ],
-      "source_location": "~/workspace/free-projects/skills/rebelytics-one-skill-to-rule-them-all",
       "imspsk_target": "library/skills/rebelytics-one-skill-to-rule-them-all",
       "status": "connected",
       "version": "3.16.4 (skill task-observer; pinned SHA dc737c8bc563b3752044f3192075a2a4a0c58457)",
@@ -1791,7 +1713,7 @@
         "checked_at": "2026-12-28T23:30:00+03:30",
         "result": "PASS",
         "summary_fa": "کپی ۲۶ فایل در HOME ایزوله و diff با سورس یکسان؛ خودآزمایی اعتبارسنج ۴۵۴ از ۴۵۴ پاس با exit 0؛ اعتبارسنجی بسته OK با exit 0؛ ثبت مشاهده واقعی در فضای ایزوله با exit 0. hook پلاگین نصب نشد و دستور اجرای همگانی داخل متن اسکیل اجرا نشد.",
-        "artifact": "integrations/global-registry/evidence/2026-12-28.json"
+        "artifact": "integrations/global-registry/evidence/2026-12-29.json"
       },
       "pinned_commit": "dc737c8bc563b3752044f3192075a2a4a0c58457"
     }

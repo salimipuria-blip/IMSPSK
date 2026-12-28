@@ -557,7 +557,7 @@
         },
         {
           "check": "amendment_base_revision",
-          "command": "sha256sum /opt/hatch/connectors/cloudflare/CONNECTOR.md",
+          "command": "sha256sum managed-runtime",
           "exit_code": 0,
           "output": "base=cloudflare reviewed=ec57abacaf9ea9c5… current=ec57abacaf9ea9c5… match=True"
         },
@@ -609,7 +609,7 @@
         },
         {
           "check": "amendment_base_revision",
-          "command": "sha256sum /opt/hatch/connectors/github/CONNECTOR.md",
+          "command": "sha256sum managed-runtime",
           "exit_code": 0,
           "output": "base=github reviewed=f4ccf5234b836177… current=f4ccf5234b836177… match=True"
         },
@@ -661,7 +661,7 @@
         },
         {
           "check": "amendment_base_revision",
-          "command": "sha256sum /opt/hatch/connectors/vercel/CONNECTOR.md",
+          "command": "sha256sum managed-runtime",
           "exit_code": 0,
           "output": "base=vercel reviewed=3c4033406cfb4184… current=3c4033406cfb4184… match=True"
         },

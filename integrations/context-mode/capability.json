@@ -22,8 +22,8 @@
     "ready": false,
     "gate": "PARTIAL",
     "blockers_fa": [
-      "ctx_execute سندباکس امنیتی نیست و ctx_upgrade و ctx_purge باید پشت تأیید صریح بمانند.",
-      "عرضه hosted رقیب زیر Elastic License 2.0 محدود است و فعال‌سازی همگانی ممنوع است."
+      "Elastic License 2.0 عرضه hosted رقیب را محدود می‌کند و فعال‌سازی همگانی ممنوع است.",
+      "داده ایندکس‌شده روی دیسک می‌ماند و سیاست نگهداری/پاک‌سازی لازم است."
     ],
     "security_controls": [
       "محیط ایزوله و allowlist پین‌شده",
@@ -32,9 +32,10 @@
     ]
   },
   "evidence": {
-    "checked_at": "2026-12-29T01:50:00+03:30",
+    "checked_at": "2026-12-29T02:59:00+03:30",
     "result": "PARTIAL",
-    "summary_fa": "allowlist و قفل ابزار خطرناک تست شد؛ مجوز Elastic مانع hosted است",
+    "summary_fa": "سندباکس bwrap جایگزین اجرای خام ctx_execute شد و تست‌های فرار پاس شدند",
     "artifact": "integrations/global-registry/evidence/2026-12-29.json"
-  }
+  },
+  "notes_fa": "ابزار مدیریت کانتکست؛ ثبت سراسری نشده."
 }

@@ -22,7 +22,7 @@
     "ready": false,
     "gate": "PARTIAL",
     "blockers_fa": [
-      "پایداری پس از خواب Codespace و ورود مستقیم کاربر هنوز به‌صورت پایدار اثبات نشده است."
+      "چرخه واقعی خواب/بیداری Codespace، اعمال postStartCommand و ورود کاربر با پاسخ مدل اجازه جدا می‌خواهد."
     ],
     "security_controls": [
       "allowlist پین‌شده",
@@ -31,9 +31,9 @@
     ]
   },
   "evidence": {
-    "checked_at": "2026-12-29T01:50:00+03:30",
+    "checked_at": "2026-12-29T02:59:00+03:30",
     "result": "PARTIAL",
-    "summary_fa": "بازیابی ایدمپوتنت تست شد؛ چرخه خواب/بیداری واقعی اثبات نشده",
+    "summary_fa": "ensure-opencode سخت‌سازی شد و شبیه‌سازی خواب/بیداری ۱۹/۱۹ پاس شد",
     "artifact": "integrations/global-registry/evidence/2026-12-29.json"
   },
   "notes_fa": "در Muse سراسری فعال است؛ هنوز در IMSPSK ثبت نشده.",

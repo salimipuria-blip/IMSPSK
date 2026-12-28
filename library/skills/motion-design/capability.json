@@ -32,7 +32,8 @@
     "checked_at": "2026-12-28T23:30:00+03:30",
     "result": "PASS",
     "summary_fa": "directory exists: managed-runtime parsed keys: ['category', 'description', 'include_in_prompt', 'name', 'skill_improvement', 'title']؛ declared='motion_design_farmod' registry='motion_design_farmod'؛ 7609 chars, 61 lines; 0 local links checked, broken=[]",
-    "artifact": "integrations/global-registry/evidence/2026-12-28.json"
+    "artifact": "integrations/global-registry/evidence/2026-12-29.json"
   },
+  "notes_fa": "قابلیت موشن سراسری است؛ فرمُد فقط یک پروفایل مصرف‌کننده است، نه مالک قابلیت.",
   "doc_sha256": "40d22e9957585674ee792559f8a4366e0c204a5b59b70b58d7c1c44feb55f374"
 }

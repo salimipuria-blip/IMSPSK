@@ -8,7 +8,7 @@
     "*"
   ],
   "imspsk_target": "integrations/connectors/vercel-public-link",
-  "status": "connected",
+  "status": "blocked",
   "version": "1.0.0",
   "license": "Owner-controlled (IMSPSK global capability; no third-party redistribution grant)",
   "connection": {
@@ -20,9 +20,9 @@
   },
   "production": {
     "ready": false,
-    "gate": "PARTIAL",
+    "gate": "BLOCKED",
     "blockers_fa": [
-      "اصلاحیه به کانکتور پایه Vercel وابسته است و scope تیم پیش‌تر 403 داده بود؛ وضعیت زنده اثبات نشد."
+      "دیده‌شدن تیم اقدام مالک حساب می‌خواهد؛ قطع‌ووصل دوباره راه‌حل نیست."
     ],
     "security_controls": [
       "اعتبارنامه فقط در خزانه امن",
@@ -31,11 +31,11 @@
     ]
   },
   "evidence": {
-    "checked_at": "2026-12-29T01:50:00+03:30",
-    "result": "PARTIAL",
-    "summary_fa": "Vercel connected ولی list_teams خالی؛ scope اثبات نشده",
+    "checked_at": "2026-12-29T02:59:00+03:30",
+    "result": "BLOCKED",
+    "summary_fa": "گیت اسکوپ فقط‌خواندنی ساخته شد؛ زنده connected ولی صفر تیم و BLOCKED_ZERO_TEAMS",
     "artifact": "integrations/global-registry/evidence/2026-12-29.json"
   },
   "notes_fa": "کانکتور سراسری است؛ اعتبارنامه فقط در خزانه امن می‌ماند و هرگز وارد IMSPSK عمومی نمی‌شود.",
-  "doc_sha256": "e979c08ab1180bc3949ff58d64fdd26651a494742b0d73fdc18dbb1ea1385ccd"
+  "doc_sha256": "3d3439a0951b49083db0eb351fc9f02b9b7de578627de3a9e04c713dd2acd303"
 }
