@@ -1,0 +1,40 @@
+{
+  "id": "tool.security-audit-skill",
+  "name": "security-audit-skill",
+  "kind": "tool",
+  "scope": "global",
+  "owner": "imspsk-global",
+  "consumers": [
+    "*"
+  ],
+  "imspsk_target": "integrations/security-audit-skill",
+  "status": "connected",
+  "version": "commit:ff8913ca9000",
+  "license": "MIT",
+  "connection": {
+    "adapter_path": "integrations/security-audit-skill",
+    "adapter_present": true,
+    "registry_registered": true,
+    "branch": "feat/global-capability-registry-production",
+    "pull_request": null
+  },
+  "production": {
+    "ready": false,
+    "gate": "PARTIAL",
+    "blockers_fa": [
+      "ممیزی کامل مدل‌محور و هزینه‌دار است و با سقف هزینه صفر اجرا نشد.",
+      "7 تست safe-git باید در محیط یک‌بارمصرف بدون پوشش امنیتی سیستم دوباره اجرا شود."
+    ],
+    "security_controls": [
+      "محیط ایزوله و allowlist پین‌شده",
+      "بدون فعال‌سازی همگانی",
+      "بدون راز در IMSPSK عمومی"
+    ]
+  },
+  "evidence": {
+    "checked_at": "2026-12-28T23:30:00+03:30",
+    "result": "PARTIAL",
+    "summary_fa": "advise.cjs روی نمونه مصنوعی برآورد حدود 7 ایجنت و 0.3 ساعت داد؛ 44 پاس از 51؛ 7 تست safe-git به‌علت پوشش امنیتی سیستم UNKNOWN ماند",
+    "artifact": "integrations/global-registry/evidence/2026-12-28.json"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "runtime.open-design",
+  "name": "Open Design",
+  "kind": "runtime",
+  "scope": "global",
+  "owner": "imspsk-global",
+  "consumers": [
+    "*"
+  ],
+  "imspsk_target": "integrations/open-design",
+  "status": "connected",
+  "version": "0.27.2+59e4f2ae85de",
+  "license": "Apache-2.0",
+  "connection": {
+    "adapter_path": "integrations/open-design",
+    "adapter_present": true,
+    "registry_registered": true,
+    "branch": "feat/global-capability-registry-production",
+    "pull_request": null
+  },
+  "production": {
+    "ready": false,
+    "gate": "PARTIAL",
+    "blockers_fa": [
+      "لینک Pinggy موقت است و دسترسی پایدار بدون تونل هنوز اثبات نشده است.",
+      "7 ایجنت حساب‌دار، 175 کانکتور و 25 پرووایدر رسانه حساب/کلید/هزینه می‌خواهند.",
+      "ارتقای 63 وابستگی آسیب‌پذیر شاخه جدا و اجازه جدا می‌خواهد.",
+      "مدل رایگان بالادستی ممکن است پرامپت را لاگ کند و برای داده حساس مناسب نیست."
+    ],
+    "security_controls": [
+      "فقط loopback یا پشت احراز",
+      "بدون عمومی‌کردن بدون احراز",
+      "بدون راز در IMSPSK عمومی",
+      "توقف امن و پشتیبان پیش از ارتقا"
+    ]
+  },
+  "evidence": {
+    "checked_at": "2026-12-28T23:30:00+03:30",
+    "result": "PARTIAL",
+    "summary_fa": "GET /api/health با احراز 200 و ok:true نسخه 0.27.2؛ بدون احراز 401؛ 27/27 ایجنت available، 18 ایجنت پاسخ واقعی بدون حساب تازه، 39/39 MCP فعال، 8 کانکتور فقط‌خواندنی تست‌شده از 183؛ Arena claude-opus-5-6 و Kilo رایگان پاسخ واقعی دادند؛ apmix 401 و سهمیه Cloudflare/Pollinations تمام بود",
+    "artifact": "integrations/global-registry/evidence/2026-12-28.json"
+  }
+}

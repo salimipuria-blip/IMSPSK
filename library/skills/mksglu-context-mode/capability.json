@@ -1,0 +1,42 @@
+{
+  "id": "skillpack.mksglu-context-mode",
+  "name": "mksglu-context-mode",
+  "kind": "skillpack",
+  "scope": "global",
+  "owner": "imspsk-global",
+  "consumers": [
+    "*"
+  ],
+  "imspsk_target": "library/skills/mksglu-context-mode",
+  "status": "connected",
+  "version": "2.2.24 (pinned source SHA d1c6a98a988a8601d1140358ad02ae83493b5052)",
+  "license": "Elastic License 2.0 (source-available؛ عرضه hosted رقیب محدود)",
+  "connection": {
+    "adapter_path": "library/skills/mksglu-context-mode",
+    "adapter_present": true,
+    "registry_registered": true,
+    "branch": "feat/global-capability-registry-production",
+    "pull_request": null
+  },
+  "production": {
+    "ready": false,
+    "gate": "PARTIAL",
+    "blockers_fa": [
+      "Elastic License 2.0 عرضه سرویس میزبانی‌شده رقیب را محدود می‌کند؛ استفاده داخلی با بازبینی مجوز",
+      "ctx_execute کد را روی میزبان با دسترسی کاربر اجرا می‌کند و سندباکس امنیتی نیست؛ ctx_upgrade و ctx_purge باید پشت تأیید صریح بمانند",
+      "داده ایندکس‌شده روی دیسک می‌ماند؛ برای راز و داده حساس سیاست نگهداری و پاک‌سازی لازم است",
+      "فقط allowlist پین‌شده مجاز است؛ فعال‌سازی همگانی و hook سراسری بدون تأیید جدا ممنوع"
+    ],
+    "security_controls": [
+      "فقط allowlist بازبینی‌شده و پین‌شده",
+      "بدون فعال‌سازی همگانی",
+      "بدون راز در IMSPSK عمومی"
+    ]
+  },
+  "evidence": {
+    "checked_at": "2026-12-28T23:30:00+03:30",
+    "result": "PARTIAL",
+    "summary_fa": "شاهد بعدی evidence/mcp-test.json حکم PASS دارد و گزارش اولیه UNKNOWN را تکمیل می‌کند: initialize با serverInfo نسخه 2.2.24، فهرست ۹ ابزار ctx_*، ایندکس متن مصنوعی با نشان یکتا و بازیابی همان نشان با ctx_search موفق بود. نصب npm دقیق 2.2.24 با --ignore-scripts در HOME ایزوله انجام شده بود.",
+    "artifact": "integrations/global-registry/evidence/2026-12-28.json"
+  }
+}

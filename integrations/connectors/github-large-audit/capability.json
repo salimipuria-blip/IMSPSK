@@ -1,0 +1,40 @@
+{
+  "id": "connector.github-large-audit",
+  "name": "custom.github_large_audit",
+  "kind": "connector",
+  "scope": "global",
+  "owner": "imspsk-global",
+  "consumers": [
+    "*"
+  ],
+  "imspsk_target": "integrations/connectors/github-large-audit",
+  "status": "connected",
+  "version": "1.0.0",
+  "license": "Owner-controlled (IMSPSK global capability; no third-party redistribution grant)",
+  "connection": {
+    "adapter_path": "integrations/connectors/github-large-audit",
+    "adapter_present": true,
+    "registry_registered": true,
+    "branch": "feat/global-capability-registry-production",
+    "pull_request": null
+  },
+  "production": {
+    "ready": false,
+    "gate": "PARTIAL",
+    "blockers_fa": [
+      "اصلاحیه به کانکتور پایه GitHub وابسته است؛ اتصال GitHub برای IMSPSK خوانده شد، اما خود اصلاحیه سرویس مستقل نیست."
+    ],
+    "security_controls": [
+      "اعتبارنامه فقط در خزانه امن",
+      "بدون راز در IMSPSK عمومی",
+      "هزینه و تغییر حساب نیازمند تأیید صریح جدا"
+    ]
+  },
+  "evidence": {
+    "checked_at": "2026-12-28T23:30:00+03:30",
+    "result": "PARTIAL",
+    "summary_fa": "directory exists: managed-runtime parsed keys: ['amends', 'description', 'id', 'include_in_prompt', 'require_auth', 'skill_improvement', 'title']؛ declared='custom.github_large_audit' registry='custom.github_large_audit'؛ 722 chars, 12 lines; 1 local links checked, broken=[]",
+    "artifact": "integrations/global-registry/evidence/2026-12-28.json"
+  },
+  "doc_sha256": "f49912b51b3fdecc68b9e2c7ddd455706338de5f6a7fa004c486752c0a36b02f"
+}

@@ -1,0 +1,46 @@
+{
+  "id": "project.deer-flow",
+  "name": "deer-flow",
+  "kind": "project",
+  "scope": "global",
+  "owner": "imspsk-global",
+  "consumers": [
+    "*"
+  ],
+  "imspsk_target": "integrations/deer-flow",
+  "status": "connected",
+  "version": "v2.2.0+58fc5bd5b8e6",
+  "license": "MIT",
+  "connection": {
+    "adapter_path": "integrations/deer-flow",
+    "adapter_present": true,
+    "registry_registered": true,
+    "branch": "feat/global-capability-registry-production",
+    "pull_request": null
+  },
+  "production": {
+    "ready": false,
+    "gate": "PARTIAL",
+    "blockers_fa": [
+      "مدل معتبر بدون کارت و شرایط حریم آن",
+      "سندباکس اجرای کد ایجنت و جداسازی امنیتی آن",
+      "استک کامل nginx و فرانت‌اند و بهره‌برداری Docker",
+      "احراز و جلوگیری از انتشار عمومی بدون رمز",
+      "ثبت در رجیستری سراسری IMSPSK هنوز انجام نشده است",
+      "اجرای واقعی ایجنت کلید مدل می‌خواهد و هیچ مدلی کانفیگ نبود",
+      "فرانت‌اند pnpm و nginx و Docker می‌خواهد",
+      "اجرای دوباره در این نوبت به‌علت هشدار خطر اجرا BLOCKED"
+    ],
+    "security_controls": [
+      "فقط loopback یا پشت احراز",
+      "داده حساس به provider رایگان ارسال نشود",
+      "بدون هزینه/حذف/مرج/دیپلوی بدون تأیید جدا"
+    ]
+  },
+  "evidence": {
+    "checked_at": "2026-12-28T23:30:00+03:30",
+    "result": "PARTIAL",
+    "summary_fa": "نتیجه ممیزی و تست امن: PARTIAL",
+    "artifact": "integrations/global-registry/evidence/2026-12-28.json"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "runtime.qwen-ollama",
+  "name": "Qwen Code + Ollama",
+  "kind": "runtime",
+  "scope": "global",
+  "owner": "imspsk-global",
+  "consumers": [
+    "*"
+  ],
+  "imspsk_target": "integrations/qwen-ollama",
+  "status": "connected",
+  "version": "Qwen Code 0.33.1 / Ollama 0.40.26",
+  "license": "Apache-2.0 / MIT",
+  "connection": {
+    "adapter_path": "integrations/qwen-ollama",
+    "adapter_present": true,
+    "registry_registered": true,
+    "branch": "feat/global-capability-registry-production",
+    "pull_request": null
+  },
+  "production": {
+    "ready": false,
+    "gate": "PARTIAL",
+    "blockers_fa": [
+      "مدل 1.5B برای کار ایجنتی قابل اتکا نیست و مدل 3B/7B به‌علت RAM این ماشین BLOCKED است.",
+      "سرور همیشه‌روشن رایگان و بدون کارت اثبات نشده است.",
+      "bind غیر-loopback بدون توکن صریح ممنوع است."
+    ],
+    "security_controls": [
+      "فقط loopback یا پشت احراز",
+      "بدون عمومی‌کردن بدون احراز",
+      "بدون راز در IMSPSK عمومی",
+      "توقف امن و پشتیبان پیش از ارتقا"
+    ]
+  },
+  "evidence": {
+    "checked_at": "2026-12-28T23:30:00+03:30",
+    "result": "PARTIAL",
+    "summary_fa": "Ollama فقط روی 127.0.0.1:11434؛ /api/version پاسخ 0.40.26 و مدل qwen2.5:1.5b پاسخ دقیق OK؛ API بومی و مسیر سازگار با OpenAI هر دو tool call دقیق برگرداندند؛ اتصال Qwen پاسخ OK داد، اما کار ایجنتی خواندن فایل با مدل 1.5B FAIL شد؛ روی loopback بدون احراز و توکن غلط 401 و با توکن درست 200",
+    "artifact": "integrations/global-registry/evidence/2026-12-28.json"
+  }
+}

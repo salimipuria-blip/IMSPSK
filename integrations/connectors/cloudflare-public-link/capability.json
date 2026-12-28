@@ -1,0 +1,40 @@
+{
+  "id": "connector.cloudflare-public-link",
+  "name": "custom.cloudflare_public_link",
+  "kind": "connector",
+  "scope": "global",
+  "owner": "imspsk-global",
+  "consumers": [
+    "*"
+  ],
+  "imspsk_target": "integrations/connectors/cloudflare-public-link",
+  "status": "connected",
+  "version": "1.0.0",
+  "license": "Owner-controlled (IMSPSK global capability; no third-party redistribution grant)",
+  "connection": {
+    "adapter_path": "integrations/connectors/cloudflare-public-link",
+    "adapter_present": true,
+    "registry_registered": true,
+    "branch": "feat/global-capability-registry-production",
+    "pull_request": null
+  },
+  "production": {
+    "ready": false,
+    "gate": "PARTIAL",
+    "blockers_fa": [
+      "اصلاحیه به کانکتور پایه Cloudflare وابسته است؛ وضعیت زنده حساب در این نوبت اثبات نشد."
+    ],
+    "security_controls": [
+      "اعتبارنامه فقط در خزانه امن",
+      "بدون راز در IMSPSK عمومی",
+      "هزینه و تغییر حساب نیازمند تأیید صریح جدا"
+    ]
+  },
+  "evidence": {
+    "checked_at": "2026-12-28T23:30:00+03:30",
+    "result": "PARTIAL",
+    "summary_fa": "directory exists: managed-runtime parsed keys: ['amends', 'description', 'id', 'include_in_prompt', 'require_auth', 'skill_improvement', 'title']؛ declared='custom.cloudflare_public_link' registry='custom.cloudflare_public_link'؛ 730 chars, 12 lines; 1 local links checked, broken=[]",
+    "artifact": "integrations/global-registry/evidence/2026-12-28.json"
+  },
+  "doc_sha256": "02722abe4862be4004b7e4029f83206f391d317ee1cf8a654d369fd1416332ee"
+}

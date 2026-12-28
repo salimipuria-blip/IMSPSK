@@ -1,0 +1,42 @@
+{
+  "id": "runtime.openmausbot",
+  "name": "OpenMausBot",
+  "kind": "runtime",
+  "scope": "global",
+  "owner": "imspsk-global",
+  "consumers": [
+    "*"
+  ],
+  "imspsk_target": "integrations/openmausbot",
+  "status": "connected",
+  "version": "0.1.221+2675e0924c99",
+  "license": "Apache-2.0",
+  "connection": {
+    "adapter_path": "integrations/openmausbot",
+    "adapter_present": true,
+    "registry_registered": true,
+    "branch": "feat/global-capability-registry-production",
+    "pull_request": null
+  },
+  "production": {
+    "ready": false,
+    "gate": "PARTIAL",
+    "blockers_fa": [
+      "بیلد یکپارچه رسمی هنوز پاس نشده و نسخه محلی از سر شاخه اصلی عقب است.",
+      "مدل Full Access و نگهداری متن ساده برخی تنظیمات Provider/MCP نیازمند سخت‌سازی است.",
+      "مدل/حساب معتبر بدون هزینه و میزبان همیشه‌روشن اثبات نشده است."
+    ],
+    "security_controls": [
+      "فقط loopback یا پشت احراز",
+      "بدون عمومی‌کردن بدون احراز",
+      "بدون راز در IMSPSK عمومی",
+      "توقف امن و پشتیبان پیش از ارتقا"
+    ]
+  },
+  "evidence": {
+    "checked_at": "2026-12-28T23:30:00+03:30",
+    "result": "PARTIAL",
+    "summary_fa": "نصب ایزوله با frozen-lockfile و ignore-scripts؛ تست نهایی 303 pass و 1 skip؛ سرو محلی 127.0.0.1 پاسخ 200 و بعد متوقف شد؛ دستور یکپارچه رسمی pnpm build به‌علت کمبود حافظه عیناً پاس نشد؛ PASS کامل ادعا نمی‌شود؛ دریافت model-manifest از شبکه در انتظار تأیید ماند و کنار گذاشته شد؛ UNKNOWN",
+    "artifact": "integrations/global-registry/evidence/2026-12-28.json"
+  }
+}

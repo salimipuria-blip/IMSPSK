@@ -1,0 +1,38 @@
+{
+  "id": "skill.photo-grounded-image-editing",
+  "name": "photo_grounded_image_editing",
+  "kind": "skill",
+  "scope": "global",
+  "owner": "imspsk-global",
+  "consumers": [
+    "*"
+  ],
+  "imspsk_target": "library/skills/photo-grounded-image-editing",
+  "status": "connected",
+  "version": "1.0.0",
+  "license": "Owner-controlled (IMSPSK global capability; no third-party redistribution grant)",
+  "connection": {
+    "adapter_path": "library/skills/photo-grounded-image-editing",
+    "adapter_present": true,
+    "registry_registered": true,
+    "branch": "feat/global-capability-registry-production",
+    "pull_request": null
+  },
+  "production": {
+    "ready": true,
+    "gate": "PASS",
+    "blockers_fa": [],
+    "security_controls": [
+      "allowlist پین‌شده",
+      "بدون راز در رجیستری عمومی",
+      "مصرف‌کننده فقط با شناسه و نسخه ارجاع می‌دهد"
+    ]
+  },
+  "evidence": {
+    "checked_at": "2026-12-28T23:30:00+03:30",
+    "result": "PASS",
+    "summary_fa": "directory exists: managed-runtime parsed keys: ['category', 'description', 'include_in_prompt', 'name', 'skill_improvement', 'title']؛ declared='photo_grounded_image_editing' registry='photo_grounded_image_editing'؛ 3511 chars, 44 lines; 1 local links checked, broken=[]",
+    "artifact": "integrations/global-registry/evidence/2026-12-28.json"
+  },
+  "doc_sha256": "1abcab64cf8a45df44628df035b6d3b911cd1ea35ad1b5602e14520b924f0354"
+}

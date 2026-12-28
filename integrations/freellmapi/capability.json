@@ -1,0 +1,46 @@
+{
+  "id": "project.freellmapi",
+  "name": "freellmapi",
+  "kind": "project",
+  "scope": "global",
+  "owner": "imspsk-global",
+  "consumers": [
+    "*"
+  ],
+  "imspsk_target": "integrations/freellmapi",
+  "status": "blocked",
+  "version": "v0.16.88+d9c985f073c3",
+  "license": "MIT",
+  "connection": {
+    "adapter_path": "integrations/freellmapi",
+    "adapter_present": true,
+    "registry_registered": true,
+    "branch": "feat/global-capability-registry-production",
+    "pull_request": null
+  },
+  "production": {
+    "ready": false,
+    "gate": "BLOCKED",
+    "blockers_fa": [
+      "تأیید صریح امنیتی برای کامیت دقیق پیش از هر اجرا",
+      "شرایط رسمی، سهمیه، لاگ‌شدن پرامپت و حریم کد نزد هر provider رایگان",
+      "احراز گیت‌وی و جلوگیری قطعی از عمومی‌شدن بدون رمز",
+      "پایداری و دسترس‌پذیری providerها از ایران UNKNOWN",
+      "ثبت در رجیستری سراسری IMSPSK هنوز انجام نشده است",
+      "اجرای کد به‌علت ردشدن بررسی خطر اجرا و نبود تأیید صریح دقیق برای کامیت d9c985f073c3e71e714790113cadf7a3f830ab4f انجام نشد",
+      "چت بالادستی UNKNOWN؛ حساب ادمین محلی و کانفیگ provider لازم دارد",
+      "بدون‌کارت‌بودن و شرایط رسمی هر provider خوانده نشده و UNKNOWN است"
+    ],
+    "security_controls": [
+      "فقط loopback یا پشت احراز",
+      "داده حساس به provider رایگان ارسال نشود",
+      "بدون هزینه/حذف/مرج/دیپلوی بدون تأیید جدا"
+    ]
+  },
+  "evidence": {
+    "checked_at": "2026-12-28T23:30:00+03:30",
+    "result": "BLOCKED",
+    "summary_fa": "نتیجه ممیزی و تست امن: BLOCKED",
+    "artifact": "integrations/global-registry/evidence/2026-12-28.json"
+  }
+}

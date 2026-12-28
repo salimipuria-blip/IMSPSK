@@ -1,0 +1,40 @@
+{
+  "id": "connector.apmix",
+  "name": "custom.apmix",
+  "kind": "connector",
+  "scope": "global",
+  "owner": "imspsk-global",
+  "consumers": [
+    "*"
+  ],
+  "imspsk_target": "integrations/connectors/apmix",
+  "status": "connected",
+  "version": "1.0.0",
+  "license": "Owner-controlled (IMSPSK global capability; no third-party redistribution grant)",
+  "connection": {
+    "adapter_path": "integrations/connectors/apmix",
+    "adapter_present": true,
+    "registry_registered": true,
+    "branch": "feat/global-capability-registry-production",
+    "pull_request": null
+  },
+  "production": {
+    "ready": false,
+    "gate": "PARTIAL",
+    "blockers_fa": [
+      "کلید فعلی نامعتبر گزارش شده و تست زنده نیازمند کلید تازه در مسیر امن و تأیید صریح جداست."
+    ],
+    "security_controls": [
+      "اعتبارنامه فقط در خزانه امن",
+      "بدون راز در IMSPSK عمومی",
+      "هزینه و تغییر حساب نیازمند تأیید صریح جدا"
+    ]
+  },
+  "evidence": {
+    "checked_at": "2026-12-28T23:30:00+03:30",
+    "result": "PARTIAL",
+    "summary_fa": "directory exists: managed-runtime parsed keys: ['description', 'id', 'include_in_prompt', 'require_auth', 'title']؛ declared='custom.apmix' registry='custom.apmix'؛ 1694 chars, 51 lines; 0 local links checked, broken=[]",
+    "artifact": "integrations/global-registry/evidence/2026-12-28.json"
+  },
+  "doc_sha256": "fbe68ba770ecc8e1771fc5e763b907f062dbfb8665114c25cc146cfb6863e0e1"
+}

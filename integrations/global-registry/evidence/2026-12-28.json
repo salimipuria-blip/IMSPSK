@@ -1,0 +1,1342 @@
+{
+  "checked_at": "2026-12-28T23:30:00+03:30",
+  "canonical_repo": "salimipuria-blip/IMSPSK",
+  "branch": "feat/global-capability-registry-production",
+  "method_fa": "تست امن محلی/ایزوله و شاهد همان روز؛ بدون هزینه، حذف، مرج، دیپلوی، عمومی‌کردن بدون احراز و بدون چاپ راز. PASS شاهد به‌تنهایی آماده پروداکشن نیست.",
+  "summary": {
+    "PARTIAL": 28,
+    "PASS": 10,
+    "BLOCKED": 2
+  },
+  "production_ready": 10,
+  "total": 40,
+  "items": [
+    {
+      "id": "skill.custom-connector-website-signin",
+      "verdict": "PARTIAL",
+      "production_gate": "PARTIAL",
+      "production_ready": false,
+      "version": "1.0.0",
+      "license": "Owner-controlled (IMSPSK global capability; no third-party redistribution grant)",
+      "pinned_commit": null,
+      "blockers_fa": [
+        "اصلاحیه به اسکیل پایه custom_connector_setup وابسته است که هنوز در IMSPSK ثبت نشده است."
+      ],
+      "evidence": [
+        {
+          "check": "source_exists",
+          "command": "test -d managed-runtime",
+          "exit_code": 0,
+          "output": "directory exists: managed-runtime"
+        },
+        {
+          "check": "metadata_parse",
+          "command": "python3 -c yaml.safe_load(skill.yaml)",
+          "exit_code": 0,
+          "output": "parsed keys: ['amends', 'category', 'description', 'include_in_prompt', 'name', 'skill_improvement', 'title']"
+        },
+        {
+          "check": "name_match_registry",
+          "command": "compare metadata name/id vs registry name",
+          "exit_code": 0,
+          "output": "declared='custom_connector_website_signin' registry='custom_connector_website_signin'"
+        },
+        {
+          "check": "doc_read_and_local_links",
+          "command": "read SKILL.md; resolve relative/absolute local links",
+          "exit_code": 0,
+          "output": "3365 chars, 30 lines; 1 local links checked, broken=[]"
+        },
+        {
+          "check": "amendment_base_revision",
+          "command": "sha256sum /opt/muse/skills/custom-connector-setup/SKILL.md",
+          "exit_code": 0,
+          "output": "base=custom_connector_setup reviewed=b0c54815a340a99e… current=b0c54815a340a99e… match=True"
+        }
+      ],
+      "command": null,
+      "exit_code": null
+    },
+    {
+      "id": "skill.garbled-voice-message-recovery",
+      "verdict": "PASS",
+      "production_gate": "PASS",
+      "production_ready": true,
+      "version": "1.0.0",
+      "license": "Owner-controlled (IMSPSK global capability; no third-party redistribution grant)",
+      "pinned_commit": null,
+      "blockers_fa": [],
+      "evidence": [
+        {
+          "check": "source_exists",
+          "command": "test -d managed-runtime",
+          "exit_code": 0,
+          "output": "directory exists: managed-runtime"
+        },
+        {
+          "check": "metadata_parse",
+          "command": "python3 -c yaml.safe_load(skill.yaml)",
+          "exit_code": 0,
+          "output": "parsed keys: ['category', 'description', 'include_in_prompt', 'name', 'skill_improvement', 'title']"
+        },
+        {
+          "check": "name_match_registry",
+          "command": "compare metadata name/id vs registry name",
+          "exit_code": 0,
+          "output": "declared='garbled_voice_message_recovery' registry='garbled_voice_message_recovery'"
+        },
+        {
+          "check": "doc_read_and_local_links",
+          "command": "read SKILL.md; resolve relative/absolute local links",
+          "exit_code": 0,
+          "output": "2326 chars, 36 lines; 1 local links checked, broken=[]"
+        }
+      ],
+      "command": null,
+      "exit_code": null
+    },
+    {
+      "id": "skill.arex-6-1",
+      "verdict": "PASS",
+      "production_gate": "PASS",
+      "production_ready": true,
+      "version": "6.1",
+      "license": "Owner-controlled (IMSPSK global capability; no third-party redistribution grant)",
+      "pinned_commit": null,
+      "blockers_fa": [],
+      "evidence": [
+        {
+          "check": "source_exists",
+          "command": "test -d managed-runtime",
+          "exit_code": 0,
+          "output": "directory exists: managed-runtime"
+        },
+        {
+          "check": "metadata_parse",
+          "command": "python3 -c yaml.safe_load(skill.yaml)",
+          "exit_code": 0,
+          "output": "parsed keys: ['category', 'description', 'include_in_prompt', 'name', 'title']"
+        },
+        {
+          "check": "name_match_registry",
+          "command": "compare metadata name/id vs registry name",
+          "exit_code": 0,
+          "output": "declared='infinity_mega_skill_arex' registry='infinity_mega_skill_arex'"
+        },
+        {
+          "check": "doc_read_and_local_links",
+          "command": "read SKILL.md; resolve relative/absolute local links",
+          "exit_code": 0,
+          "output": "8191 chars, 89 lines; 0 local links checked, broken=[]"
+        }
+      ],
+      "command": null,
+      "exit_code": null
+    },
+    {
+      "id": "skill.arex-3-2",
+      "verdict": "PARTIAL",
+      "production_gate": "PARTIAL",
+      "production_ready": false,
+      "version": "3.2",
+      "license": "Owner-controlled (IMSPSK global capability; no third-party redistribution grant)",
+      "pinned_commit": null,
+      "blockers_fa": [
+        "نامزد معماری است و راستی‌آزمایی تجربی آن هنوز کامل نشده است؛ پیش‌فرض پروداکشن نیست."
+      ],
+      "evidence": [
+        {
+          "check": "source_exists",
+          "command": "test -d managed-runtime",
+          "exit_code": 0,
+          "output": "directory exists: managed-runtime"
+        },
+        {
+          "check": "metadata_parse",
+          "command": "python3 -c yaml.safe_load(skill.yaml)",
+          "exit_code": 0,
+          "output": "parsed keys: ['category', 'description', 'include_in_prompt', 'name', 'title']"
+        },
+        {
+          "check": "name_match_registry",
+          "command": "compare metadata name/id vs registry name",
+          "exit_code": 0,
+          "output": "declared='infinity_mega_skill_arex_3_2' registry='infinity_mega_skill_arex_3_2'"
+        },
+        {
+          "check": "doc_read_and_local_links",
+          "command": "read SKILL.md; resolve relative/absolute local links",
+          "exit_code": 0,
+          "output": "16731 chars, 332 lines; 0 local links checked, broken=[]"
+        }
+      ],
+      "command": null,
+      "exit_code": null
+    },
+    {
+      "id": "skill.arex-6-2",
+      "verdict": "PASS",
+      "production_gate": "PASS",
+      "production_ready": true,
+      "version": "6.2",
+      "license": "Owner-controlled (IMSPSK global capability; no third-party redistribution grant)",
+      "pinned_commit": null,
+      "blockers_fa": [],
+      "evidence": [
+        {
+          "check": "source_exists",
+          "command": "test -d managed-runtime",
+          "exit_code": 0,
+          "output": "directory exists: managed-runtime"
+        },
+        {
+          "check": "metadata_parse",
+          "command": "python3 -c yaml.safe_load(skill.yaml)",
+          "exit_code": 0,
+          "output": "parsed keys: ['category', 'description', 'include_in_prompt', 'name', 'title']"
+        },
+        {
+          "check": "name_match_registry",
+          "command": "compare metadata name/id vs registry name",
+          "exit_code": 0,
+          "output": "declared='infinity_mega_skill_arex_6_2' registry='infinity_mega_skill_arex_6_2'"
+        },
+        {
+          "check": "doc_read_and_local_links",
+          "command": "read SKILL.md; resolve relative/absolute local links",
+          "exit_code": 0,
+          "output": "11386 chars, 112 lines; 0 local links checked, broken=[]"
+        }
+      ],
+      "command": null,
+      "exit_code": null
+    },
+    {
+      "id": "skill.large-item-by-item-audit",
+      "verdict": "PASS",
+      "production_gate": "PASS",
+      "production_ready": true,
+      "version": "1.0.0",
+      "license": "Owner-controlled (IMSPSK global capability; no third-party redistribution grant)",
+      "pinned_commit": null,
+      "blockers_fa": [],
+      "evidence": [
+        {
+          "check": "source_exists",
+          "command": "test -d managed-runtime",
+          "exit_code": 0,
+          "output": "directory exists: managed-runtime"
+        },
+        {
+          "check": "metadata_parse",
+          "command": "python3 -c yaml.safe_load(skill.yaml)",
+          "exit_code": 0,
+          "output": "parsed keys: ['category', 'description', 'include_in_prompt', 'name', 'skill_improvement', 'title']"
+        },
+        {
+          "check": "name_match_registry",
+          "command": "compare metadata name/id vs registry name",
+          "exit_code": 0,
+          "output": "declared='large_item_by_item_audit' registry='large_item_by_item_audit'"
+        },
+        {
+          "check": "doc_read_and_local_links",
+          "command": "read SKILL.md; resolve relative/absolute local links",
+          "exit_code": 0,
+          "output": "4587 chars, 54 lines; 2 local links checked, broken=[]"
+        }
+      ],
+      "command": null,
+      "exit_code": null
+    },
+    {
+      "id": "skill.motion-design",
+      "verdict": "PASS",
+      "production_gate": "PASS",
+      "production_ready": true,
+      "version": "1.0.0",
+      "license": "Owner-controlled (IMSPSK global capability; no third-party redistribution grant)",
+      "pinned_commit": null,
+      "blockers_fa": [],
+      "evidence": [
+        {
+          "check": "source_exists",
+          "command": "test -d managed-runtime",
+          "exit_code": 0,
+          "output": "directory exists: managed-runtime"
+        },
+        {
+          "check": "metadata_parse",
+          "command": "python3 -c yaml.safe_load(skill.yaml)",
+          "exit_code": 0,
+          "output": "parsed keys: ['category', 'description', 'include_in_prompt', 'name', 'skill_improvement', 'title']"
+        },
+        {
+          "check": "name_match_registry",
+          "command": "compare metadata name/id vs registry name",
+          "exit_code": 0,
+          "output": "declared='motion_design_farmod' registry='motion_design_farmod'"
+        },
+        {
+          "check": "doc_read_and_local_links",
+          "command": "read SKILL.md; resolve relative/absolute local links",
+          "exit_code": 0,
+          "output": "7609 chars, 61 lines; 0 local links checked, broken=[]"
+        }
+      ],
+      "command": null,
+      "exit_code": null
+    },
+    {
+      "id": "skill.opencode-codespaces-direct-access",
+      "verdict": "PARTIAL",
+      "production_gate": "PARTIAL",
+      "production_ready": false,
+      "version": "1.0.0",
+      "license": "Owner-controlled (IMSPSK global capability; no third-party redistribution grant)",
+      "pinned_commit": null,
+      "blockers_fa": [
+        "پایداری پس از خواب Codespace و ورود مستقیم کاربر هنوز به‌صورت پایدار اثبات نشده است."
+      ],
+      "evidence": [
+        {
+          "check": "source_exists",
+          "command": "test -d managed-runtime",
+          "exit_code": 0,
+          "output": "directory exists: managed-runtime"
+        },
+        {
+          "check": "metadata_parse",
+          "command": "python3 -c yaml.safe_load(skill.yaml)",
+          "exit_code": 0,
+          "output": "parsed keys: ['category', 'description', 'include_in_prompt', 'name', 'skill_improvement', 'title']"
+        },
+        {
+          "check": "name_match_registry",
+          "command": "compare metadata name/id vs registry name",
+          "exit_code": 0,
+          "output": "declared='opencode_codespaces_direct_access' registry='opencode_codespaces_direct_access'"
+        },
+        {
+          "check": "doc_read_and_local_links",
+          "command": "read SKILL.md; resolve relative/absolute local links",
+          "exit_code": 0,
+          "output": "5551 chars, 62 lines; 1 local links checked, broken=[]"
+        }
+      ],
+      "command": null,
+      "exit_code": null
+    },
+    {
+      "id": "skill.photo-grounded-image-editing",
+      "verdict": "PASS",
+      "production_gate": "PASS",
+      "production_ready": true,
+      "version": "1.0.0",
+      "license": "Owner-controlled (IMSPSK global capability; no third-party redistribution grant)",
+      "pinned_commit": null,
+      "blockers_fa": [],
+      "evidence": [
+        {
+          "check": "source_exists",
+          "command": "test -d managed-runtime",
+          "exit_code": 0,
+          "output": "directory exists: managed-runtime"
+        },
+        {
+          "check": "metadata_parse",
+          "command": "python3 -c yaml.safe_load(skill.yaml)",
+          "exit_code": 0,
+          "output": "parsed keys: ['category', 'description', 'include_in_prompt', 'name', 'skill_improvement', 'title']"
+        },
+        {
+          "check": "name_match_registry",
+          "command": "compare metadata name/id vs registry name",
+          "exit_code": 0,
+          "output": "declared='photo_grounded_image_editing' registry='photo_grounded_image_editing'"
+        },
+        {
+          "check": "doc_read_and_local_links",
+          "command": "read SKILL.md; resolve relative/absolute local links",
+          "exit_code": 0,
+          "output": "3511 chars, 44 lines; 1 local links checked, broken=[]"
+        }
+      ],
+      "command": null,
+      "exit_code": null
+    },
+    {
+      "id": "skill.publish-space-public-link",
+      "verdict": "PASS",
+      "production_gate": "PASS",
+      "production_ready": true,
+      "version": "1.0.0",
+      "license": "Owner-controlled (IMSPSK global capability; no third-party redistribution grant)",
+      "pinned_commit": null,
+      "blockers_fa": [],
+      "evidence": [
+        {
+          "check": "source_exists",
+          "command": "test -d managed-runtime",
+          "exit_code": 0,
+          "output": "directory exists: managed-runtime"
+        },
+        {
+          "check": "metadata_parse",
+          "command": "python3 -c yaml.safe_load(skill.yaml)",
+          "exit_code": 0,
+          "output": "parsed keys: ['category', 'description', 'include_in_prompt', 'name', 'skill_improvement', 'title']"
+        },
+        {
+          "check": "name_match_registry",
+          "command": "compare metadata name/id vs registry name",
+          "exit_code": 0,
+          "output": "declared='publish_space_public_link' registry='publish_space_public_link'"
+        },
+        {
+          "check": "doc_read_and_local_links",
+          "command": "read SKILL.md; resolve relative/absolute local links",
+          "exit_code": 0,
+          "output": "6652 chars, 80 lines; 3 local links checked, broken=[]"
+        }
+      ],
+      "command": null,
+      "exit_code": null
+    },
+    {
+      "id": "connector.anymodel",
+      "verdict": "PARTIAL",
+      "production_gate": "PARTIAL",
+      "production_ready": false,
+      "version": "1.0.0",
+      "license": "Owner-controlled (IMSPSK global capability; no third-party redistribution grant)",
+      "pinned_commit": null,
+      "blockers_fa": [
+        "تست زنده نیازمند مصرف اعتبار/سهمیه و تأیید صریح جداست؛ موجودی جاری اثبات نشده است."
+      ],
+      "evidence": [
+        {
+          "check": "source_exists",
+          "command": "test -d managed-runtime",
+          "exit_code": 0,
+          "output": "directory exists: managed-runtime"
+        },
+        {
+          "check": "metadata_parse",
+          "command": "python3 -c yaml.safe_load(connector.yaml)",
+          "exit_code": 0,
+          "output": "parsed keys: ['description', 'id', 'include_in_prompt', 'require_auth', 'title']"
+        },
+        {
+          "check": "name_match_registry",
+          "command": "compare metadata name/id vs registry name",
+          "exit_code": 0,
+          "output": "declared='custom.anymodel' registry='custom.anymodel'"
+        },
+        {
+          "check": "doc_read_and_local_links",
+          "command": "read CONNECTOR.md; resolve relative/absolute local links",
+          "exit_code": 0,
+          "output": "1926 chars, 53 lines; 0 local links checked, broken=[]"
+        },
+        {
+          "check": "require_auth_flag",
+          "command": "read connector.yaml require_auth (boolean only)",
+          "exit_code": 0,
+          "output": "require_auth=True"
+        },
+        {
+          "check": "helper_syntax_compile_no_exec",
+          "command": "python3 -c \"compile(open('managed-runtime').read(),...)\"  # syntax only, NOT executed",
+          "exit_code": 0,
+          "output": "test_opus56.py: syntax OK; imports=['dynamic_credentials', 'json', 'sys', 'urllib']; hardcoded_secret_literal_names=[]"
+        },
+        {
+          "check": "credential_helper_presence_only",
+          "command": "test -f /opt/muse/skills/custom-connector-setup/bin/dynamic_credentials.py",
+          "exit_code": 0,
+          "output": "dynamic_credentials.py exists (content/credentials not read)"
+        }
+      ],
+      "command": null,
+      "exit_code": null
+    },
+    {
+      "id": "connector.apmix",
+      "verdict": "PARTIAL",
+      "production_gate": "PARTIAL",
+      "production_ready": false,
+      "version": "1.0.0",
+      "license": "Owner-controlled (IMSPSK global capability; no third-party redistribution grant)",
+      "pinned_commit": null,
+      "blockers_fa": [
+        "کلید فعلی نامعتبر گزارش شده و تست زنده نیازمند کلید تازه در مسیر امن و تأیید صریح جداست."
+      ],
+      "evidence": [
+        {
+          "check": "source_exists",
+          "command": "test -d managed-runtime",
+          "exit_code": 0,
+          "output": "directory exists: managed-runtime"
+        },
+        {
+          "check": "metadata_parse",
+          "command": "python3 -c yaml.safe_load(connector.yaml)",
+          "exit_code": 0,
+          "output": "parsed keys: ['description', 'id', 'include_in_prompt', 'require_auth', 'title']"
+        },
+        {
+          "check": "name_match_registry",
+          "command": "compare metadata name/id vs registry name",
+          "exit_code": 0,
+          "output": "declared='custom.apmix' registry='custom.apmix'"
+        },
+        {
+          "check": "doc_read_and_local_links",
+          "command": "read CONNECTOR.md; resolve relative/absolute local links",
+          "exit_code": 0,
+          "output": "1694 chars, 51 lines; 0 local links checked, broken=[]"
+        },
+        {
+          "check": "require_auth_flag",
+          "command": "read connector.yaml require_auth (boolean only)",
+          "exit_code": 0,
+          "output": "require_auth=True"
+        },
+        {
+          "check": "helper_syntax_compile_no_exec",
+          "command": "python3 -c \"compile(open('managed-runtime').read(),...)\"  # syntax only, NOT executed",
+          "exit_code": 0,
+          "output": "test_hy4.py: syntax OK; imports=['dynamic_credentials', 'json', 'sys', 'urllib']; hardcoded_secret_literal_names=[]"
+        },
+        {
+          "check": "credential_helper_presence_only",
+          "command": "test -f /opt/muse/skills/custom-connector-setup/bin/dynamic_credentials.py",
+          "exit_code": 0,
+          "output": "dynamic_credentials.py exists (content/credentials not read)"
+        }
+      ],
+      "command": null,
+      "exit_code": null
+    },
+    {
+      "id": "connector.cloudflare-public-link",
+      "verdict": "PARTIAL",
+      "production_gate": "PARTIAL",
+      "production_ready": false,
+      "version": "1.0.0",
+      "license": "Owner-controlled (IMSPSK global capability; no third-party redistribution grant)",
+      "pinned_commit": null,
+      "blockers_fa": [
+        "اصلاحیه به کانکتور پایه Cloudflare وابسته است؛ وضعیت زنده حساب در این نوبت اثبات نشد."
+      ],
+      "evidence": [
+        {
+          "check": "source_exists",
+          "command": "test -d managed-runtime",
+          "exit_code": 0,
+          "output": "directory exists: managed-runtime"
+        },
+        {
+          "check": "metadata_parse",
+          "command": "python3 -c yaml.safe_load(connector.yaml)",
+          "exit_code": 0,
+          "output": "parsed keys: ['amends', 'description', 'id', 'include_in_prompt', 'require_auth', 'skill_improvement', 'title']"
+        },
+        {
+          "check": "name_match_registry",
+          "command": "compare metadata name/id vs registry name",
+          "exit_code": 0,
+          "output": "declared='custom.cloudflare_public_link' registry='custom.cloudflare_public_link'"
+        },
+        {
+          "check": "doc_read_and_local_links",
+          "command": "read CONNECTOR.md; resolve relative/absolute local links",
+          "exit_code": 0,
+          "output": "730 chars, 12 lines; 1 local links checked, broken=[]"
+        },
+        {
+          "check": "amendment_base_revision",
+          "command": "sha256sum /opt/hatch/connectors/cloudflare/CONNECTOR.md",
+          "exit_code": 0,
+          "output": "base=cloudflare reviewed=ec57abacaf9ea9c5… current=ec57abacaf9ea9c5… match=True"
+        },
+        {
+          "check": "require_auth_flag",
+          "command": "read connector.yaml require_auth (boolean only)",
+          "exit_code": 0,
+          "output": "require_auth=False"
+        }
+      ],
+      "command": null,
+      "exit_code": null
+    },
+    {
+      "id": "connector.github-large-audit",
+      "verdict": "PARTIAL",
+      "production_gate": "PARTIAL",
+      "production_ready": false,
+      "version": "1.0.0",
+      "license": "Owner-controlled (IMSPSK global capability; no third-party redistribution grant)",
+      "pinned_commit": null,
+      "blockers_fa": [
+        "اصلاحیه به کانکتور پایه GitHub وابسته است؛ اتصال GitHub برای IMSPSK خوانده شد، اما خود اصلاحیه سرویس مستقل نیست."
+      ],
+      "evidence": [
+        {
+          "check": "source_exists",
+          "command": "test -d managed-runtime",
+          "exit_code": 0,
+          "output": "directory exists: managed-runtime"
+        },
+        {
+          "check": "metadata_parse",
+          "command": "python3 -c yaml.safe_load(connector.yaml)",
+          "exit_code": 0,
+          "output": "parsed keys: ['amends', 'description', 'id', 'include_in_prompt', 'require_auth', 'skill_improvement', 'title']"
+        },
+        {
+          "check": "name_match_registry",
+          "command": "compare metadata name/id vs registry name",
+          "exit_code": 0,
+          "output": "declared='custom.github_large_audit' registry='custom.github_large_audit'"
+        },
+        {
+          "check": "doc_read_and_local_links",
+          "command": "read CONNECTOR.md; resolve relative/absolute local links",
+          "exit_code": 0,
+          "output": "722 chars, 12 lines; 1 local links checked, broken=[]"
+        },
+        {
+          "check": "amendment_base_revision",
+          "command": "sha256sum /opt/hatch/connectors/github/CONNECTOR.md",
+          "exit_code": 0,
+          "output": "base=github reviewed=f4ccf5234b836177… current=f4ccf5234b836177… match=True"
+        },
+        {
+          "check": "require_auth_flag",
+          "command": "read connector.yaml require_auth (boolean only)",
+          "exit_code": 0,
+          "output": "require_auth=False"
+        }
+      ],
+      "command": null,
+      "exit_code": null
+    },
+    {
+      "id": "connector.vercel-public-link",
+      "verdict": "PARTIAL",
+      "production_gate": "PARTIAL",
+      "production_ready": false,
+      "version": "1.0.0",
+      "license": "Owner-controlled (IMSPSK global capability; no third-party redistribution grant)",
+      "pinned_commit": null,
+      "blockers_fa": [
+        "اصلاحیه به کانکتور پایه Vercel وابسته است و scope تیم پیش‌تر 403 داده بود؛ وضعیت زنده اثبات نشد."
+      ],
+      "evidence": [
+        {
+          "check": "source_exists",
+          "command": "test -d managed-runtime",
+          "exit_code": 0,
+          "output": "directory exists: managed-runtime"
+        },
+        {
+          "check": "metadata_parse",
+          "command": "python3 -c yaml.safe_load(connector.yaml)",
+          "exit_code": 0,
+          "output": "parsed keys: ['amends', 'description', 'id', 'include_in_prompt', 'require_auth', 'skill_improvement', 'title']"
+        },
+        {
+          "check": "name_match_registry",
+          "command": "compare metadata name/id vs registry name",
+          "exit_code": 0,
+          "output": "declared='custom.vercel_public_link' registry='custom.vercel_public_link'"
+        },
+        {
+          "check": "doc_read_and_local_links",
+          "command": "read CONNECTOR.md; resolve relative/absolute local links",
+          "exit_code": 0,
+          "output": "526 chars, 10 lines; 1 local links checked, broken=[]"
+        },
+        {
+          "check": "amendment_base_revision",
+          "command": "sha256sum /opt/hatch/connectors/vercel/CONNECTOR.md",
+          "exit_code": 0,
+          "output": "base=vercel reviewed=3c4033406cfb4184… current=3c4033406cfb4184… match=True"
+        },
+        {
+          "check": "require_auth_flag",
+          "command": "read connector.yaml require_auth (boolean only)",
+          "exit_code": 0,
+          "output": "require_auth=False"
+        }
+      ],
+      "command": null,
+      "exit_code": null
+    },
+    {
+      "id": "runtime.open-design",
+      "verdict": "PARTIAL",
+      "production_gate": "PARTIAL",
+      "production_ready": false,
+      "version": "0.27.2+59e4f2ae85de",
+      "license": "Apache-2.0",
+      "pinned_commit": "59e4f2ae85de7e7318a5e6bdcf3a34584c4b7582",
+      "blockers_fa": [
+        "لینک Pinggy موقت است و دسترسی پایدار بدون تونل هنوز اثبات نشده است.",
+        "7 ایجنت حساب‌دار، 175 کانکتور و 25 پرووایدر رسانه حساب/کلید/هزینه می‌خواهند.",
+        "ارتقای 63 وابستگی آسیب‌پذیر شاخه جدا و اجازه جدا می‌خواهد.",
+        "مدل رایگان بالادستی ممکن است پرامپت را لاگ کند و برای داده حساس مناسب نیست."
+      ],
+      "evidence": [
+        {
+          "check": "daemon_health",
+          "exit_code": 0,
+          "output": "GET /api/health با احراز 200 و ok:true نسخه 0.27.2؛ بدون احراز 401"
+        },
+        {
+          "check": "agents_mcp_connectors",
+          "exit_code": 0,
+          "output": "27/27 ایجنت available، 18 ایجنت پاسخ واقعی بدون حساب تازه، 39/39 MCP فعال، 8 کانکتور فقط‌خواندنی تست‌شده از 183"
+        },
+        {
+          "check": "model",
+          "exit_code": 0,
+          "output": "Arena claude-opus-5-6 و Kilo رایگان پاسخ واقعی دادند؛ apmix 401 و سهمیه Cloudflare/Pollinations تمام بود"
+        }
+      ],
+      "command": null,
+      "exit_code": null
+    },
+    {
+      "id": "runtime.openmausbot",
+      "verdict": "PARTIAL",
+      "production_gate": "PARTIAL",
+      "production_ready": false,
+      "version": "0.1.221+2675e0924c99",
+      "license": "Apache-2.0",
+      "pinned_commit": "2675e0924c994bad325e47bd765f7c76b667eb25",
+      "blockers_fa": [
+        "بیلد یکپارچه رسمی هنوز پاس نشده و نسخه محلی از سر شاخه اصلی عقب است.",
+        "مدل Full Access و نگهداری متن ساده برخی تنظیمات Provider/MCP نیازمند سخت‌سازی است.",
+        "مدل/حساب معتبر بدون هزینه و میزبان همیشه‌روشن اثبات نشده است."
+      ],
+      "evidence": [
+        {
+          "check": "isolated_install_test",
+          "exit_code": 0,
+          "output": "نصب ایزوله با frozen-lockfile و ignore-scripts؛ تست نهایی 303 pass و 1 skip؛ سرو محلی 127.0.0.1 پاسخ 200 و بعد متوقف شد"
+        },
+        {
+          "check": "unified_build",
+          "exit_code": 1,
+          "output": "دستور یکپارچه رسمی pnpm build به‌علت کمبود حافظه عیناً پاس نشد؛ PASS کامل ادعا نمی‌شود"
+        },
+        {
+          "check": "network_manifest",
+          "exit_code": null,
+          "output": "دریافت model-manifest از شبکه در انتظار تأیید ماند و کنار گذاشته شد؛ UNKNOWN"
+        }
+      ],
+      "command": null,
+      "exit_code": null
+    },
+    {
+      "id": "runtime.qwen-ollama",
+      "verdict": "PARTIAL",
+      "production_gate": "PARTIAL",
+      "production_ready": false,
+      "version": "Qwen Code 0.33.1 / Ollama 0.40.26",
+      "license": "Apache-2.0 / MIT",
+      "pinned_commit": null,
+      "blockers_fa": [
+        "مدل 1.5B برای کار ایجنتی قابل اتکا نیست و مدل 3B/7B به‌علت RAM این ماشین BLOCKED است.",
+        "سرور همیشه‌روشن رایگان و بدون کارت اثبات نشده است.",
+        "bind غیر-loopback بدون توکن صریح ممنوع است."
+      ],
+      "evidence": [
+        {
+          "check": "ollama_health",
+          "exit_code": 0,
+          "output": "Ollama فقط روی 127.0.0.1:11434؛ /api/version پاسخ 0.40.26 و مدل qwen2.5:1.5b پاسخ دقیق OK"
+        },
+        {
+          "check": "tool_calling",
+          "exit_code": 0,
+          "output": "API بومی و مسیر سازگار با OpenAI هر دو tool call دقیق برگرداندند"
+        },
+        {
+          "check": "qwen_agent",
+          "exit_code": 0,
+          "output": "اتصال Qwen پاسخ OK داد، اما کار ایجنتی خواندن فایل با مدل 1.5B FAIL شد"
+        },
+        {
+          "check": "daemon_auth",
+          "exit_code": 0,
+          "output": "روی loopback بدون احراز و توکن غلط 401 و با توکن درست 200"
+        }
+      ],
+      "command": null,
+      "exit_code": null
+    },
+    {
+      "id": "tool.skillspector",
+      "verdict": "PASS",
+      "production_gate": "PASS",
+      "production_ready": true,
+      "version": "2.14.0+c41a67a6e4a1",
+      "license": "Apache-2.0",
+      "pinned_commit": "c41a67a6e4a1832d0af964e4880f3f930863f602",
+      "blockers_fa": [],
+      "evidence": [
+        {
+          "check": "static_scan_safe",
+          "exit_code": 0,
+          "output": "نمونه سالم ریسک 0/100 و SAFE"
+        },
+        {
+          "check": "static_scan_bad",
+          "exit_code": 1,
+          "output": "نمونه بد مصنوعی ریسک 82/100 و DO_NOT_INSTALL با 4 یافته HIGH"
+        }
+      ],
+      "command": null,
+      "exit_code": null
+    },
+    {
+      "id": "tool.context-mode",
+      "verdict": "PARTIAL",
+      "production_gate": "PARTIAL",
+      "production_ready": false,
+      "version": "2.2.24+d1c6a98a988a",
+      "license": "Elastic License 2.0",
+      "pinned_commit": "d1c6a98a988a8601d1140358ad02ae83493b5052",
+      "blockers_fa": [
+        "ctx_execute سندباکس امنیتی نیست و ctx_upgrade و ctx_purge باید پشت تأیید صریح بمانند.",
+        "عرضه hosted رقیب زیر Elastic License 2.0 محدود است و فعال‌سازی همگانی ممنوع است."
+      ],
+      "evidence": [
+        {
+          "check": "mcp_initialize_tools",
+          "exit_code": 0,
+          "output": "initialize نسخه 2.2.24 و tools/list تعداد 9 ابزار ctx_* برگرداند"
+        },
+        {
+          "check": "mcp_index_search",
+          "exit_code": 0,
+          "output": "ایندکس متن مصنوعی و بازیابی همان نشان یکتا با ctx_search موفق بود"
+        }
+      ],
+      "command": null,
+      "exit_code": null
+    },
+    {
+      "id": "tool.security-audit-skill",
+      "verdict": "PARTIAL",
+      "production_gate": "PARTIAL",
+      "production_ready": false,
+      "version": "commit:ff8913ca9000",
+      "license": "MIT",
+      "pinned_commit": "ff8913ca900023b4b50b7d0db54fb9c321d7d29f",
+      "blockers_fa": [
+        "ممیزی کامل مدل‌محور و هزینه‌دار است و با سقف هزینه صفر اجرا نشد.",
+        "7 تست safe-git باید در محیط یک‌بارمصرف بدون پوشش امنیتی سیستم دوباره اجرا شود."
+      ],
+      "evidence": [
+        {
+          "check": "advise",
+          "exit_code": 0,
+          "output": "advise.cjs روی نمونه مصنوعی برآورد حدود 7 ایجنت و 0.3 ساعت داد"
+        },
+        {
+          "check": "unit_tests",
+          "exit_code": 1,
+          "output": "44 پاس از 51؛ 7 تست safe-git به‌علت پوشش امنیتی سیستم UNKNOWN ماند"
+        }
+      ],
+      "command": null,
+      "exit_code": null
+    },
+    {
+      "id": "tool.claude-mem",
+      "verdict": "PARTIAL",
+      "production_gate": "PARTIAL",
+      "production_ready": false,
+      "version": "17.18.1 tested / 18.0.1 current upstream",
+      "license": "Apache-2.0",
+      "pinned_commit": null,
+      "blockers_fa": [
+        "Telemetry و auto-update و نگه‌داری اسکرین‌شات پیش‌فرض روشن‌اند و باید خاموش شوند.",
+        "Observer توکن مصرف می‌کند؛ فعال‌سازی دائمی فقط با سقف هزینه صفر، سقف توکن و ledger مجاز است.",
+        "حریم Prompt و Transcript و مسیر خروج داده باید پیش از استفاده واقعی بسته شود."
+      ],
+      "evidence": [
+        {
+          "check": "isolated_synthetic",
+          "exit_code": 0,
+          "output": "نسخه 17.18.1 قبلاً ایزوله با داده مصنوعی PASS شد؛ نسخه فعلی 18.0.1 دوباره تست نشده است"
+        }
+      ],
+      "command": null,
+      "exit_code": null
+    },
+    {
+      "id": "tool.vscode",
+      "verdict": "PARTIAL",
+      "production_gate": "PARTIAL",
+      "production_ready": false,
+      "version": "1.151.1",
+      "license": "MIT",
+      "pinned_commit": null,
+      "blockers_fa": [
+        "اجرای GUI و افزونه‌ها در این نوبت تازه اثبات نشد.",
+        "افزونه‌ها فقط از allowlist پین‌شده مجازند و داده/راز نباید وارد IMSPSK عمومی شود."
+      ],
+      "evidence": [
+        {
+          "check": "installed_metadata",
+          "exit_code": 0,
+          "output": "بسته محلی VS Code نسخه 1.151.1 در محیط ایزوله موجود و متادیتای آن خوانده شد؛ اجرای GUI در این نوبت تازه تست نشد"
+        }
+      ],
+      "command": null,
+      "exit_code": null
+    },
+    {
+      "id": "project.agent-reach",
+      "verdict": "PARTIAL",
+      "production_gate": "PARTIAL",
+      "production_ready": false,
+      "version": "1.6.3+aa2aaa64a202",
+      "license": "MIT",
+      "pinned_commit": "aa2aaa64a20200087d14527c0c9c08c230847227",
+      "blockers_fa": [
+        "تکلیف لاگین و شرایط استفاده‌ی هر کانال اجتماعی و حریم کوکی/نشست",
+        "سقف نرخ و پایداری منابع وب و دسترس‌پذیری از ایران UNKNOWN",
+        "اسکن آسیب‌پذیری وابستگی‌ها و سیاست به‌روزرسانی پین‌شده",
+        "ثبت در رجیستری سراسری IMSPSK هنوز انجام نشده است",
+        "خواندن وب عمومی با 401 و 429 بالادستی بدون کلید",
+        "کانال‌های توییتر/اینستاگرام/ردیت لاگین می‌خواهند و انجام نشد",
+        "اجرای دوباره در این نوبت به‌علت هشدار خطر اجرا BLOCKED"
+      ],
+      "evidence": [
+        {
+          "command": "agent-reach doctor (prior isolated venv, 2026-12-28)",
+          "exit": null,
+          "result_fa": "ok با ۱۴ کانال؛ کد خروج در گزارش ثبت نشده است"
+        },
+        {
+          "command": "pytest (prior isolated run)",
+          "exit": null,
+          "result_fa": "۱۳/۱۳ تست پاس"
+        },
+        {
+          "command": "live GitHub search without key (prior)",
+          "exit": null,
+          "result_fa": "موفق؛ نتیجه‌ی اول n8n-io/n8n"
+        },
+        {
+          "command": "read pyproject.toml + LICENSE (this session, read-only)",
+          "exit": null,
+          "result_fa": "version=1.6.3 و license=MIT تأیید متنی شد"
+        }
+      ],
+      "command": null,
+      "exit_code": null
+    },
+    {
+      "id": "project.nextchat",
+      "verdict": "PARTIAL",
+      "production_gate": "PARTIAL",
+      "production_ready": false,
+      "version": "commit:1d3dc3315129",
+      "license": "MIT",
+      "pinned_commit": "1d3dc331512929a4b1d3e82354e72acce33b5c7a",
+      "blockers_fa": [
+        "BYOK است و مدل رایگان داخلی ندارد؛ سقف هزینه‌ی صفر بدون provider رایگان معتبر ثابت نشده",
+        "احراز دسترسی و جلوگیری از عمومی‌شدن بدون رمز پیش از هر انتشار",
+        "حریم پرامپت نزد provider و شرایط رسمی آن",
+        "به‌روزرسانی Next.js قدیمی 14.1.1 و اسکن آسیب‌پذیری",
+        "ثبت در رجیستری سراسری IMSPSK هنوز انجام نشده است",
+        "چت واقعی کلید ارائه‌دهنده می‌خواهد و کلیدی داده نشد",
+        "تلاش بدون کلید به گیت‌وی رایگان در این VM با ERR_SSL_WRONG_VERSION_NUMBER پروکسی محیطی شکست خورد",
+        "اجرای دوباره در این نوبت به‌علت هشدار خطر اجرا BLOCKED"
+      ],
+      "evidence": [
+        {
+          "command": "npm install --ignore-scripts --legacy-peer-deps (prior isolated)",
+          "exit": 0,
+          "result_fa": "نصب موفق"
+        },
+        {
+          "command": "standalone build (prior isolated)",
+          "exit": 0,
+          "result_fa": "بیلد موفق؛ لاگ evidence/nextchat-build.log"
+        },
+        {
+          "command": "run on 127.0.0.1:18788; GET / and GET /api/config (prior)",
+          "exit": null,
+          "result_fa": "هر دو HTTP 200؛ ریشه ۱۵۶۹۱ بایت با عنوان NextChat؛ بعد متوقف شد"
+        },
+        {
+          "command": "read package.json (this session, read-only)",
+          "exit": null,
+          "result_fa": "license=mit و next ^14.1.1؛ فیلد version نیست"
+        }
+      ],
+      "command": null,
+      "exit_code": null
+    },
+    {
+      "id": "project.octop",
+      "verdict": "PARTIAL",
+      "production_gate": "PARTIAL",
+      "production_ready": false,
+      "version": "1.0.3+ba107b303fd5",
+      "license": "MIT",
+      "pinned_commit": "ba107b303fd5e539f0a7fadb72e378f5bde28f13",
+      "blockers_fa": [
+        "provider مدل معتبر بدون کارت و شرایط حریم آن",
+        "سخت‌سازی احراز چندکاربره، رمز ویزارد و پشتیبان‌گیری دیتابیس",
+        "حجم و وابستگی‌های سنگین مانند playwright و boto3 و اسکن آسیب‌پذیری",
+        "ثبت در رجیستری سراسری IMSPSK هنوز انجام نشده است",
+        "چت/ایجنت واقعی پیکربندی مدل و کلید می‌خواهد و داده نشد",
+        "بدون‌کارت‌بودن مسیر مدل UNKNOWN",
+        "اجرای دوباره در این نوبت به‌علت هشدار خطر اجرا BLOCKED"
+      ],
+      "evidence": [
+        {
+          "command": "pip install octop==1.0.3 in isolated venv (prior)",
+          "exit": 0,
+          "result_fa": "نصب موفق، حدود ۱٫۶ گیگابایت"
+        },
+        {
+          "command": "octop --version (prior)",
+          "exit": 0,
+          "result_fa": "octop v1.0.3"
+        },
+        {
+          "command": "octop run --host 127.0.0.1 --port 18789; GET / (prior)",
+          "exit": null,
+          "result_fa": "HTTP 200، داشبورد ۱۵۱۳۱ بایت؛ خاموشی تمیز در evidence/octop-run-verify.log"
+        },
+        {
+          "command": "read pyproject.toml + LICENSE (this session, read-only)",
+          "exit": null,
+          "result_fa": "version=1.0.3 و MIT تأیید متنی شد"
+        }
+      ],
+      "command": null,
+      "exit_code": null
+    },
+    {
+      "id": "project.openbot",
+      "verdict": "PARTIAL",
+      "production_gate": "PARTIAL",
+      "production_ready": false,
+      "version": "1.4.3+1ec527b6c148",
+      "license": "MIT",
+      "pinned_commit": "1ec527b6c148e8ca1d6bbc0a81fc390a188d4df7",
+      "blockers_fa": [
+        "لایسنس Intelligence و هزینه‌ی احتمالی در تعارض با سقف هزینه‌ی صفر",
+        "زیرساخت Docker/Kubernetes و بهره‌برداری آن",
+        "کلید مدل و حریم داده نزد provider",
+        "ثبت در رجیستری سراسری IMSPSK هنوز انجام نشده است",
+        "اجرای کامل Docker/Kubernetes می‌خواهد و در این محیط نیست",
+        "حساب و لایسنس CopilotKit Intelligence و کلید مدل لازم است و داده نشد",
+        "نسخه‌ی دسکتاپ لینوکس ندارد",
+        "اجرای دوباره در این نوبت به‌علت هشدار خطر اجرا BLOCKED"
+      ],
+      "evidence": [
+        {
+          "command": "bun install --frozen-lockfile (prior isolated, Bun 1.4.4)",
+          "exit": 0,
+          "result_fa": "در تلاش دوم موفق؛ evidence/openbot-bun-install.log"
+        },
+        {
+          "command": "bun test scripts/action-pins.test.ts (prior)",
+          "exit": null,
+          "result_fa": "۲ pass و ۰ fail؛ evidence/openbot-test.log"
+        },
+        {
+          "command": "read package.json (this session, read-only)",
+          "exit": null,
+          "result_fa": "version=1.4.3 و license=MIT تأیید متنی شد"
+        }
+      ],
+      "command": null,
+      "exit_code": null
+    },
+    {
+      "id": "project.deer-flow",
+      "verdict": "PARTIAL",
+      "production_gate": "PARTIAL",
+      "production_ready": false,
+      "version": "v2.2.0+58fc5bd5b8e6",
+      "license": "MIT",
+      "pinned_commit": "58fc5bd5b8e6ea46538e9481ba06ca2a46e14e2a",
+      "blockers_fa": [
+        "مدل معتبر بدون کارت و شرایط حریم آن",
+        "سندباکس اجرای کد ایجنت و جداسازی امنیتی آن",
+        "استک کامل nginx و فرانت‌اند و بهره‌برداری Docker",
+        "احراز و جلوگیری از انتشار عمومی بدون رمز",
+        "ثبت در رجیستری سراسری IMSPSK هنوز انجام نشده است",
+        "اجرای واقعی ایجنت کلید مدل می‌خواهد و هیچ مدلی کانفیگ نبود",
+        "فرانت‌اند pnpm و nginx و Docker می‌خواهد",
+        "اجرای دوباره در این نوبت به‌علت هشدار خطر اجرا BLOCKED"
+      ],
+      "evidence": [
+        {
+          "command": "make check (prior)",
+          "exit": null,
+          "result_fa": "نبود pnpm و uv و nginx و Docker را نشان داد؛ uv ایزوله‌ی 0.14.0 گذاشته شد"
+        },
+        {
+          "command": "uv sync --locked --no-dev (backend, prior isolated)",
+          "exit": null,
+          "result_fa": "موفق"
+        },
+        {
+          "command": "gateway on 127.0.0.1:18002; GET /health and GET /docs (prior)",
+          "exit": null,
+          "result_fa": "هر دو HTTP 200؛ health پاسخ healthy و service=deer-flow-gateway داد"
+        },
+        {
+          "command": "agent guide check (prior)",
+          "exit": null,
+          "result_fa": "۵۷ فایل بدون خطا"
+        },
+        {
+          "command": "read LICENSE (this session, read-only)",
+          "exit": null,
+          "result_fa": "MIT تأیید متنی شد"
+        }
+      ],
+      "command": null,
+      "exit_code": null
+    },
+    {
+      "id": "project.freellmapi",
+      "verdict": "BLOCKED",
+      "production_gate": "BLOCKED",
+      "production_ready": false,
+      "version": "v0.16.88+d9c985f073c3",
+      "license": "MIT",
+      "pinned_commit": "d9c985f073c3e71e714790113cadf7a3f830ab4f",
+      "blockers_fa": [
+        "تأیید صریح امنیتی برای کامیت دقیق پیش از هر اجرا",
+        "شرایط رسمی، سهمیه، لاگ‌شدن پرامپت و حریم کد نزد هر provider رایگان",
+        "احراز گیت‌وی و جلوگیری قطعی از عمومی‌شدن بدون رمز",
+        "پایداری و دسترس‌پذیری providerها از ایران UNKNOWN",
+        "ثبت در رجیستری سراسری IMSPSK هنوز انجام نشده است",
+        "اجرای کد به‌علت ردشدن بررسی خطر اجرا و نبود تأیید صریح دقیق برای کامیت d9c985f073c3e71e714790113cadf7a3f830ab4f انجام نشد",
+        "چت بالادستی UNKNOWN؛ حساب ادمین محلی و کانفیگ provider لازم دارد",
+        "بدون‌کارت‌بودن و شرایط رسمی هر provider خوانده نشده و UNKNOWN است"
+      ],
+      "evidence": [
+        {
+          "command": "read package.json + LICENSE (this session, read-only)",
+          "exit": null,
+          "result_fa": "مونوریپو خصوصی بدون فیلد version و مجوز MIT تأیید متنی شد؛ هیچ کدی اجرا نشد"
+        },
+        {
+          "command": "search prior approval files for exact commit (this session, read-only)",
+          "exit": 0,
+          "result_fa": "تأیید صریح انتخاب‌شده برای اجرای همین کامیت پیدا نشد؛ فقط گزینه‌ی تأیید به کاربر نشان داده شده بود و پاسخ بعدی او موضوع دیگری بود"
+        },
+        {
+          "command": "prior isolated run before later security block (2026-12-28)",
+          "exit": 0,
+          "result_fa": "npm ci و بیلد سرور/کلاینت کد خروج 0؛ داشبورد روی 127.0.0.1:18787 پاسخ 200 و /v1/models بدون کلید 401 داد؛ این شاهد تاریخی است و حکم فعلی را به PASS تبدیل نمی‌کند"
+        }
+      ],
+      "command": null,
+      "exit_code": null
+    },
+    {
+      "id": "project.freellmpool",
+      "verdict": "PARTIAL",
+      "production_gate": "PARTIAL",
+      "production_ready": false,
+      "version": "0.9.3 (v0.9.3, SHA 14e46273189c8e09d1a5322f6d5ce8ab92fe8efa)",
+      "license": "MIT",
+      "pinned_commit": "14e46273189c8e09d1a5322f6d5ce8ab92fe8efa",
+      "blockers_fa": [
+        "چت بالادستی در این محیط اثبات نشده و بقیه ارائه‌دهنده‌ها کلید/حساب می‌خواهند",
+        "پرامپت و داده به ارائه‌دهنده‌های رایگان بیرونی می‌رود؛ لاگ، نگهداری و آموزش روی داده نزد هر ارائه‌دهنده جداست و برای داده حساس/راز مناسب نیست",
+        "سقف نرخ و سهمیه رایگان، نبود SLA و تغییر شرایط ارائه‌دهنده‌ها",
+        "نسخه نصب‌شده 0.9.3 از PyPI جدیدتر (0.14.5 در گزارش) عقب است؛ ارتقا نیازمند پین و تست جدا",
+        "اگر عمومی شود باید احراز هویت، محدودیت نرخ و عدم افشای کلیدهای بالادستی طراحی شود؛ عمومی بدون احراز ممنوع"
+      ],
+      "evidence": "venv ایزوله و نصب از سورس؛ providers شانزده ارائه‌دهنده و ۲۳۵ مدل نشان داد و سه مورد بدون کلید کانفیگ‌شده بود؛ پروکسی روی 127.0.0.1 و هر دو مسیر /v1/models و /dashboard پاسخ 200 دادند؛ حدود ۷۲ تست خودش با ۲ fail. چت واقعی بدون کلید در این VM نرسید: پروکسی محیطی با httpx ناسازگار بود (InvalidURL: Invalid port) و خروجی مستقیم هم تایم‌اوت شد.",
+      "command": "providers; local proxy GET /v1/models and /dashboard; own test suite",
+      "exit_code": null
+    },
+    {
+      "id": "project.n8n",
+      "verdict": "PARTIAL",
+      "production_gate": "PARTIAL",
+      "production_ready": false,
+      "version": "2.50.20 (npm pin; tag n8n@2.50.20, SHA 74a3726134025f8bdb3af008483b08b5b1b6e852)",
+      "license": "Sustainable Use License 1.0 (source-available؛ فایل‌های .ee. نیازمند مجوز Enterprise)",
+      "pinned_commit": null,
+      "blockers_fa": [
+        "مجوز Sustainable Use استفاده داخلی را پوشش می‌دهد اما عرضه سرویس میزبانی‌شده رقیب و قابلیت‌های .ee. محدود/مجوزی است؛ پیش از استفاده تجاری یا ارائه به دیگران بازبینی حقوقی لازم است",
+        "میزبان همیشه‌روشن رایگان و بدون کارت برای ایران اثبات نشده؛ سقف هزینه صفر ناظر دائمی هنوز باز است",
+        "برای پروداکشن: احراز هویت مالک، کلید رمزنگاری پایدار، پشتیبان و بازیابی دیتابیس/اعتبارنامه‌ها، به‌روزرسانی امنیتی و عدم انتشار عمومی بدون احراز",
+        "اعتبارنامه‌های ورک‌فلو رازند و نباید وارد IMSPSK عمومی یا رجیستری شوند"
+      ],
+      "evidence": "نصب محلی پکیج رسمی npm؛ نسخه 2.50.20 برگشت؛ اجرای محلی روی 127.0.0.1:15678 و GET /healthz پاسخ HTTP 200 با {\"status\":\"ok\"} و ریشه هم 200 داد؛ بدون حساب و کلید کار کرد و بعد متوقف شد.",
+      "command": "n8n --version; GET http://127.0.0.1:15678/healthz; GET /",
+      "exit_code": null
+    },
+    {
+      "id": "project.openclaude",
+      "verdict": "PARTIAL",
+      "production_gate": "PARTIAL",
+      "production_ready": false,
+      "version": "@twigpine/openclaude@0.40.0 (source SHA b785c09e3e5d1623eaba7fa2bd70e4423e0b5892)",
+      "license": "SEE LICENSE FILE: کد مشتق از Claude Code اختصاصی Anthropic است؛ فقط تغییرات مشارکت‌کنندگان OpenClaude تا حد مجاز قانونی MIT است",
+      "pinned_commit": "b785c09e3e5d1623eaba7fa2bd70e4423e0b5892",
+      "blockers_fa": [
+        "مجوز: بخش مشتق از Claude Code اختصاصی است؛ بازنشر، استفاده تجاری و اتکای پروداکشنی بدون بررسی حقوقی NO-GO",
+        "مدل رایگان بالادستی سهمیه/سقف نرخ دارد و سیاست لاگ و حریم خصوصی آن برای کد و پرامپت باید جدا بررسی شود؛ راز و کد حساس نفرستید",
+        "عامل کدنویسی دسترسی فایل و شل می‌خواهد؛ فقط در محیط ایزوله با تأیید هر اقدام و بدون مجوز دائمی"
+      ],
+      "evidence": "نصب محلی ایزوله؛ --version خروجی 0.40.0 (OpenClaude) داد؛ چت واقعی بدون کلید با مدل رایگان kilo-auto/free پاسخ OK داد (evidence/openclaude-chat.log). از نظر کارکرد PASS است، اما حکم کلی به‌علت مجوز PARTIAL شد.",
+      "command": "--version; keyless chat with kilo-auto/free",
+      "exit_code": null
+    },
+    {
+      "id": "project.openkilo",
+      "verdict": "PARTIAL",
+      "production_gate": "PARTIAL",
+      "production_ready": false,
+      "version": "1.0.0 (no tag; pinned HEAD SHA c665a59cdd57bab0187a5093484ae35ed5849912)",
+      "license": "MIT",
+      "pinned_commit": "c665a59cdd57bab0187a5093484ae35ed5849912",
+      "blockers_fa": [
+        "وابستگی به گیت‌وی و مدل‌های رایگان Kilo: سهمیه، سقف نرخ، تغییر فهرست مدل‌ها و نبود SLA",
+        "پرامپت نزد ارائه‌دهنده بالادستی پردازش و احتمالاً لاگ می‌شود؛ برای راز و داده حساس مناسب نیست",
+        "پین روی HEAD بدون تگ است؛ برای پروداکشن باید نسخه/تگ پایدار و تست رگرسیون ثبت شود"
+      ],
+      "evidence": "نصب محلی نه سراسری؛ بیلد TypeScript و typecheck هر دو exit 0؛ فراخوانی زنده رجیستری گیت‌وی کیلو بدون کلید ۴۸۶ مدل و ۲۰ مدل رایگان برگرداند (ادعای README مبنی بر ۴۰+ در عمل ۲۰ بود)؛ تکمیل چت واقعی با مدل رایگان HTTP 200 و هزینه گزارش‌شده ۰.",
+      "command": "local install; TypeScript build; typecheck; live Kilo gateway registry call; free-model chat completion",
+      "exit_code": 0
+    },
+    {
+      "id": "project.openshell",
+      "verdict": "PARTIAL",
+      "production_gate": "PARTIAL",
+      "production_ready": false,
+      "version": "0.1.14 (v0.1.14, SHA 7cccb5afd881b06427c0aa0f053f8e429befd348)",
+      "license": "Apache-2.0",
+      "pinned_commit": "7cccb5afd881b06427c0aa0f053f8e429befd348",
+      "blockers_fa": [
+        "Docker/Podman در این VM نیست؛ مسیر اصلی سندباکس اثبات نشده",
+        "گیت‌وی کانفیگ نشده و مدل/ارائه‌دهنده برای عامل داخل سندباکس تعیین نشده",
+        "نسخه 0.1.x جوان است؛ سیاست شبکه، mount و راز سندباکس پیش از هر استفاده واقعی باید ممیزی شود"
+      ],
+      "evidence": "باینری رسمی ریلیز با چک‌سام SHA256 راستی‌آزمایی شد (OK)؛ --version خروجی 0.1.14 داد؛ SDK پایتون در venv ایزوله import شد. اما doctor check گفت Docker نیست (failed to execute docker info) و گیت‌وی کانفیگ نشده؛ ساخت سندباکس بدون Docker/Podman ممکن نشد.",
+      "command": "openshell --version; Python SDK import openshell==0.1.14; doctor check",
+      "exit_code": null
+    },
+    {
+      "id": "project.t3code",
+      "verdict": "BLOCKED",
+      "production_gate": "BLOCKED",
+      "production_ready": false,
+      "version": "t3@0.1.18 (npm; upstream HEAD at check cd484708b0f5e48b21d475656f858973c87a924b)",
+      "license": "MIT (package t3)",
+      "pinned_commit": null,
+      "blockers_fa": [
+        "دانلود ران‌تایم در شبکه این VM مسدود/تایم‌اوت است",
+        "برای کار واقعی یک ایجنت نصب و لاگین‌شده مثل Claude Code یا Codex می‌خواهد؛ لاگین انجام نشد و حساب/هزینه آن جدا است",
+        "تا اجرای واقعی و health روی loopback دیده نشود PASS نیست"
+      ],
+      "evidence": "نصب محلی ایزوله موفق بود (evidence/t3-npm-install.log) اما اجرای اول باید ران‌تایم 0.1.18 را دانلود کند و دانلود در این محیط سه بار پس از ۴۵ ثانیه تایم‌اوت شد و فقط پوشه‌های staging ناتمام ماند (evidence/t3-run.log). کلون کامل سورس هم دو بار با قطع شبکه ناتمام مانده بود.",
+      "command": "local npm install t3@0.1.18; first run t3 (runtime download)",
+      "exit_code": null
+    },
+    {
+      "id": "skillpack.cloudflare-security-audit-skill",
+      "verdict": "PARTIAL",
+      "production_gate": "PARTIAL",
+      "production_ready": false,
+      "version": "no declared version; pinned SHA ff8913ca900023b4b50b7d0db54fb9c321d7d29f",
+      "license": "MIT",
+      "pinned_commit": "ff8913ca900023b4b50b7d0db54fb9c321d7d29f",
+      "blockers_fa": [
+        "ممیزی کامل مدل‌محور است و هزینه دارد؛ با سقف هزینه صفر اجرا نشد",
+        "۷ تست safe-git باید در کانتینر/VM یک‌بارمصرف بدون پوشش hatch-git دوباره اجرا شود",
+        "فقط allowlist پین‌شده مجاز است؛ فعال‌سازی همگانی ممنوع"
+      ],
+      "evidence": "کپی ۸۵ فایل در HOME ایزوله و diff با سورس پین‌شده یکسان؛ advise.cjs با exit 0 یک واحد و برآورد حدود ۷ ایجنت و ۰٫۳ ساعت برای نمونه داد و هشدار نبود کانتینر یک‌بارمصرف را نشان داد. تست واحد ۴۴ پاس از ۵۱ بود؛ هر ۷ افتاده در safe-git و ناشی از پوشش امنیتی git همین سیستم (hatch-git) دانسته شد، پس آن بخش UNKNOWN است نه PASS و نه شاهد خرابی.",
+      "command": "advise.cjs on synthetic 2-file repo; node --test advise.test.cjs safe-git.test.cjs safe-open.test.cjs",
+      "exit_code": 0
+    },
+    {
+      "id": "skillpack.jgravelle-jcodemunch-mcp",
+      "verdict": "PARTIAL",
+      "production_gate": "PARTIAL",
+      "production_ready": false,
+      "version": "1.108.572 (pinned SHA 6d3e4092d8089d2d05e045c8064c1d0a3fe7d823)",
+      "license": "jCodeMunch Dual-Use 1.3: غیرتجاری رایگان؛ تجاری/درآمدزا نیازمند مجوز پولی",
+      "pinned_commit": "6d3e4092d8089d2d05e045c8064c1d0a3fe7d823",
+      "blockers_fa": [
+        "استفاده تجاری/درآمدزا، از جمله برای فروشگاه فرمُد یا IMS تجاری، بدون مجوز پولی NO-GO است",
+        "پیش‌فرض share_savings و tokenizer_download روشن‌اند؛ هر استقرار باید JCODEMUNCH_SHARE_SAVINGS=0 و JCODEMUNCH_TOKENIZER_DOWNLOAD=0 و HOME ایزوله داشته باشد",
+        "خلاصه‌ساز AI و embeddings اگر روشن شوند کد را به ارائه‌دهنده بیرونی می‌فرستند؛ پیش‌فرض امن خاموش نگه داشته شود",
+        "فقط نمونه کوچک Python تست شد؛ زبان‌های دیگر، HTTP، watcher و بار بزرگ اثبات نشده"
+      ],
+      "evidence": "تست واقعی MCP در ادامه همان روز انجام و در evidence/report-fa.md ثبت شد: initialize موفق با serverInfo نسخه 1.108.572، tools/list کامل ۸۹ ابزار، index_folder روی نمونه مصنوعی موفق (۶ نماد)، search_symbols نماد یکتای مصنوعی را پیدا کرد و سرور با بستن stdin با exit 0 متوقف شد. تله‌متری و دانلود توکنایزر خاموش بودند و telemetry.db ساخته نشد. کارکرد PASS است اما حکم کلی به‌علت مجوز تجاری PARTIAL و برای استفاده تجاری NO-GO است.",
+      "command": "MCP stdio initialize; tools/list (full); index_folder on synthetic sample; search_symbols",
+      "exit_code": 0
+    },
+    {
+      "id": "skillpack.mksglu-context-mode",
+      "verdict": "PARTIAL",
+      "production_gate": "PARTIAL",
+      "production_ready": false,
+      "version": "2.2.24 (pinned source SHA d1c6a98a988a8601d1140358ad02ae83493b5052)",
+      "license": "Elastic License 2.0 (source-available؛ عرضه hosted رقیب محدود)",
+      "pinned_commit": "d1c6a98a988a8601d1140358ad02ae83493b5052",
+      "blockers_fa": [
+        "Elastic License 2.0 عرضه سرویس میزبانی‌شده رقیب را محدود می‌کند؛ استفاده داخلی با بازبینی مجوز",
+        "ctx_execute کد را روی میزبان با دسترسی کاربر اجرا می‌کند و سندباکس امنیتی نیست؛ ctx_upgrade و ctx_purge باید پشت تأیید صریح بمانند",
+        "داده ایندکس‌شده روی دیسک می‌ماند؛ برای راز و داده حساس سیاست نگهداری و پاک‌سازی لازم است",
+        "فقط allowlist پین‌شده مجاز است؛ فعال‌سازی همگانی و hook سراسری بدون تأیید جدا ممنوع"
+      ],
+      "evidence": "شاهد بعدی evidence/mcp-test.json حکم PASS دارد و گزارش اولیه UNKNOWN را تکمیل می‌کند: initialize با serverInfo نسخه 2.2.24، فهرست ۹ ابزار ctx_*، ایندکس متن مصنوعی با نشان یکتا و بازیابی همان نشان با ctx_search موفق بود. نصب npm دقیق 2.2.24 با --ignore-scripts در HOME ایزوله انجام شده بود.",
+      "command": "MCP stdio initialize; tools/list; ctx_index synthetic marker; ctx_search; ctx_stats",
+      "exit_code": null
+    },
+    {
+      "id": "skillpack.nvidia-skillspector",
+      "verdict": "PASS",
+      "production_gate": "PASS",
+      "production_ready": true,
+      "version": "2.14.0 (pinned SHA c41a67a6e4a1832d0af964e4880f3f930863f602)",
+      "license": "Apache-2.0",
+      "pinned_commit": "c41a67a6e4a1832d0af964e4880f3f930863f602",
+      "blockers_fa": [],
+      "evidence": "venv ایزوله با وابستگی پین‌شده؛ --version خروجی SkillSpector v2.14.0 با exit 0. اسکیل سالم نمونه ریسک ۰/۱۰۰ و SAFE با ۰ یافته و exit 0؛ اسکیل بد مصنوعی ریسک ۸۲/۱۰۰ و CRITICAL و DO_NOT_INSTALL با ۴ یافته HIGH و exit 1. بدون کلید و بدون کوئری زنده OSV.",
+      "command": "--version; static scan --no-llm on safe sample; static scan --no-llm on synthetic bad skill",
+      "exit_code": 0
+    },
+    {
+      "id": "skillpack.rebelytics-one-skill-to-rule-them-all",
+      "verdict": "PASS",
+      "production_gate": "PASS",
+      "production_ready": true,
+      "version": "3.16.4 (skill task-observer; pinned SHA dc737c8bc563b3752044f3192075a2a4a0c58457)",
+      "license": "CC-BY-4.0",
+      "pinned_commit": "dc737c8bc563b3752044f3192075a2a4a0c58457",
+      "blockers_fa": [],
+      "evidence": "کپی ۲۶ فایل در HOME ایزوله و diff با سورس یکسان؛ خودآزمایی اعتبارسنج ۴۵۴ از ۴۵۴ پاس با exit 0؛ اعتبارسنجی بسته OK با exit 0؛ ثبت مشاهده واقعی در فضای ایزوله با exit 0. hook پلاگین نصب نشد و دستور اجرای همگانی داخل متن اسکیل اجرا نشد.",
+      "command": "validator self-test; validate installed bundle; create observation in isolated workspace",
+      "exit_code": 0
+    }
+  ]
+}

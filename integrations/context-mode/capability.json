@@ -1,0 +1,40 @@
+{
+  "id": "tool.context-mode",
+  "name": "context-mode",
+  "kind": "tool",
+  "scope": "global",
+  "owner": "imspsk-global",
+  "consumers": [
+    "*"
+  ],
+  "imspsk_target": "integrations/context-mode",
+  "status": "connected",
+  "version": "2.2.24+d1c6a98a988a",
+  "license": "Elastic License 2.0",
+  "connection": {
+    "adapter_path": "integrations/context-mode",
+    "adapter_present": true,
+    "registry_registered": true,
+    "branch": "feat/global-capability-registry-production",
+    "pull_request": null
+  },
+  "production": {
+    "ready": false,
+    "gate": "PARTIAL",
+    "blockers_fa": [
+      "ctx_execute سندباکس امنیتی نیست و ctx_upgrade و ctx_purge باید پشت تأیید صریح بمانند.",
+      "عرضه hosted رقیب زیر Elastic License 2.0 محدود است و فعال‌سازی همگانی ممنوع است."
+    ],
+    "security_controls": [
+      "محیط ایزوله و allowlist پین‌شده",
+      "بدون فعال‌سازی همگانی",
+      "بدون راز در IMSPSK عمومی"
+    ]
+  },
+  "evidence": {
+    "checked_at": "2026-12-28T23:30:00+03:30",
+    "result": "PARTIAL",
+    "summary_fa": "initialize نسخه 2.2.24 و tools/list تعداد 9 ابزار ctx_* برگرداند؛ ایندکس متن مصنوعی و بازیابی همان نشان یکتا با ctx_search موفق بود",
+    "artifact": "integrations/global-registry/evidence/2026-12-28.json"
+  }
+}

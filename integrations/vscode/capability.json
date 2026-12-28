@@ -1,0 +1,40 @@
+{
+  "id": "tool.vscode",
+  "name": "VS Code",
+  "kind": "tool",
+  "scope": "global",
+  "owner": "imspsk-global",
+  "consumers": [
+    "*"
+  ],
+  "imspsk_target": "integrations/vscode",
+  "status": "connected",
+  "version": "1.151.1",
+  "license": "MIT",
+  "connection": {
+    "adapter_path": "integrations/vscode",
+    "adapter_present": true,
+    "registry_registered": true,
+    "branch": "feat/global-capability-registry-production",
+    "pull_request": null
+  },
+  "production": {
+    "ready": false,
+    "gate": "PARTIAL",
+    "blockers_fa": [
+      "اجرای GUI و افزونه‌ها در این نوبت تازه اثبات نشد.",
+      "افزونه‌ها فقط از allowlist پین‌شده مجازند و داده/راز نباید وارد IMSPSK عمومی شود."
+    ],
+    "security_controls": [
+      "محیط ایزوله و allowlist پین‌شده",
+      "بدون فعال‌سازی همگانی",
+      "بدون راز در IMSPSK عمومی"
+    ]
+  },
+  "evidence": {
+    "checked_at": "2026-12-28T23:30:00+03:30",
+    "result": "PARTIAL",
+    "summary_fa": "بسته محلی VS Code نسخه 1.151.1 در محیط ایزوله موجود و متادیتای آن خوانده شد؛ اجرای GUI در این نوبت تازه تست نشد",
+    "artifact": "integrations/global-registry/evidence/2026-12-28.json"
+  }
+}

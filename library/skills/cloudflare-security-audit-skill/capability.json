@@ -1,0 +1,41 @@
+{
+  "id": "skillpack.cloudflare-security-audit-skill",
+  "name": "cloudflare-security-audit-skill",
+  "kind": "skillpack",
+  "scope": "global",
+  "owner": "imspsk-global",
+  "consumers": [
+    "*"
+  ],
+  "imspsk_target": "library/skills/cloudflare-security-audit-skill",
+  "status": "connected",
+  "version": "no declared version; pinned SHA ff8913ca900023b4b50b7d0db54fb9c321d7d29f",
+  "license": "MIT",
+  "connection": {
+    "adapter_path": "library/skills/cloudflare-security-audit-skill",
+    "adapter_present": true,
+    "registry_registered": true,
+    "branch": "feat/global-capability-registry-production",
+    "pull_request": null
+  },
+  "production": {
+    "ready": false,
+    "gate": "PARTIAL",
+    "blockers_fa": [
+      "ممیزی کامل مدل‌محور است و هزینه دارد؛ با سقف هزینه صفر اجرا نشد",
+      "۷ تست safe-git باید در کانتینر/VM یک‌بارمصرف بدون پوشش hatch-git دوباره اجرا شود",
+      "فقط allowlist پین‌شده مجاز است؛ فعال‌سازی همگانی ممنوع"
+    ],
+    "security_controls": [
+      "فقط allowlist بازبینی‌شده و پین‌شده",
+      "بدون فعال‌سازی همگانی",
+      "بدون راز در IMSPSK عمومی"
+    ]
+  },
+  "evidence": {
+    "checked_at": "2026-12-28T23:30:00+03:30",
+    "result": "PARTIAL",
+    "summary_fa": "کپی ۸۵ فایل در HOME ایزوله و diff با سورس پین‌شده یکسان؛ advise.cjs با exit 0 یک واحد و برآورد حدود ۷ ایجنت و ۰٫۳ ساعت برای نمونه داد و هشدار نبود کانتینر یک‌بارمصرف را نشان داد. تست واحد ۴۴ پاس از ۵۱ بود؛ هر ۷ افتاده در safe-git و ناشی از پوشش امنیتی git همین سیستم (hatch-git) دانسته شد، پس آن بخش UNKNOWN است نه PASS و نه شاهد خرابی.",
+    "artifact": "integrations/global-registry/evidence/2026-12-28.json"
+  }
+}

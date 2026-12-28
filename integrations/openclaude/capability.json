@@ -1,0 +1,41 @@
+{
+  "id": "project.openclaude",
+  "name": "openclaude",
+  "kind": "project",
+  "scope": "global",
+  "owner": "imspsk-global",
+  "consumers": [
+    "*"
+  ],
+  "imspsk_target": "integrations/openclaude",
+  "status": "connected",
+  "version": "@twigpine/openclaude@0.40.0 (source SHA b785c09e3e5d1623eaba7fa2bd70e4423e0b5892)",
+  "license": "SEE LICENSE FILE: کد مشتق از Claude Code اختصاصی Anthropic است؛ فقط تغییرات مشارکت‌کنندگان OpenClaude تا حد مجاز قانونی MIT است",
+  "connection": {
+    "adapter_path": "integrations/openclaude",
+    "adapter_present": true,
+    "registry_registered": true,
+    "branch": "feat/global-capability-registry-production",
+    "pull_request": null
+  },
+  "production": {
+    "ready": false,
+    "gate": "PARTIAL",
+    "blockers_fa": [
+      "مجوز: بخش مشتق از Claude Code اختصاصی است؛ بازنشر، استفاده تجاری و اتکای پروداکشنی بدون بررسی حقوقی NO-GO",
+      "مدل رایگان بالادستی سهمیه/سقف نرخ دارد و سیاست لاگ و حریم خصوصی آن برای کد و پرامپت باید جدا بررسی شود؛ راز و کد حساس نفرستید",
+      "عامل کدنویسی دسترسی فایل و شل می‌خواهد؛ فقط در محیط ایزوله با تأیید هر اقدام و بدون مجوز دائمی"
+    ],
+    "security_controls": [
+      "فقط loopback یا پشت احراز",
+      "داده حساس به provider رایگان ارسال نشود",
+      "بدون هزینه/حذف/مرج/دیپلوی بدون تأیید جدا"
+    ]
+  },
+  "evidence": {
+    "checked_at": "2026-12-28T23:30:00+03:30",
+    "result": "PARTIAL",
+    "summary_fa": "نصب محلی ایزوله؛ --version خروجی 0.40.0 (OpenClaude) داد؛ چت واقعی بدون کلید با مدل رایگان kilo-auto/free پاسخ OK داد (evidence/openclaude-chat.log). از نظر کارکرد PASS است، اما حکم کلی به‌علت مجوز PARTIAL شد.",
+    "artifact": "integrations/global-registry/evidence/2026-12-28.json"
+  }
+}

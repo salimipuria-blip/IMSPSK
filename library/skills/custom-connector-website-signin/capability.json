@@ -1,0 +1,40 @@
+{
+  "id": "skill.custom-connector-website-signin",
+  "name": "custom_connector_website_signin",
+  "kind": "skill",
+  "scope": "global",
+  "owner": "imspsk-global",
+  "consumers": [
+    "*"
+  ],
+  "imspsk_target": "library/skills/custom-connector-website-signin",
+  "status": "connected",
+  "version": "1.0.0",
+  "license": "Owner-controlled (IMSPSK global capability; no third-party redistribution grant)",
+  "connection": {
+    "adapter_path": "library/skills/custom-connector-website-signin",
+    "adapter_present": true,
+    "registry_registered": true,
+    "branch": "feat/global-capability-registry-production",
+    "pull_request": null
+  },
+  "production": {
+    "ready": false,
+    "gate": "PARTIAL",
+    "blockers_fa": [
+      "اصلاحیه به اسکیل پایه custom_connector_setup وابسته است که هنوز در IMSPSK ثبت نشده است."
+    ],
+    "security_controls": [
+      "allowlist پین‌شده",
+      "بدون راز در رجیستری عمومی",
+      "مصرف‌کننده فقط با شناسه و نسخه ارجاع می‌دهد"
+    ]
+  },
+  "evidence": {
+    "checked_at": "2026-12-28T23:30:00+03:30",
+    "result": "PARTIAL",
+    "summary_fa": "directory exists: managed-runtime parsed keys: ['amends', 'category', 'description', 'include_in_prompt', 'name', 'skill_improvement', 'title']؛ declared='custom_connector_website_signin' registry='custom_connector_website_signin'؛ 3365 chars, 30 lines; 1 local links checked, broken=[]",
+    "artifact": "integrations/global-registry/evidence/2026-12-28.json"
+  },
+  "doc_sha256": "998126fe06811de468e564d4f7cf1325de93f7d8cf7695f587b10fd4e904c3b9"
+}

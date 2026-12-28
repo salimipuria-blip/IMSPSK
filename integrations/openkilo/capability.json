@@ -1,0 +1,41 @@
+{
+  "id": "project.openkilo",
+  "name": "openkilo",
+  "kind": "project",
+  "scope": "global",
+  "owner": "imspsk-global",
+  "consumers": [
+    "*"
+  ],
+  "imspsk_target": "integrations/openkilo",
+  "status": "connected",
+  "version": "1.0.0 (no tag; pinned HEAD SHA c665a59cdd57bab0187a5093484ae35ed5849912)",
+  "license": "MIT",
+  "connection": {
+    "adapter_path": "integrations/openkilo",
+    "adapter_present": true,
+    "registry_registered": true,
+    "branch": "feat/global-capability-registry-production",
+    "pull_request": null
+  },
+  "production": {
+    "ready": false,
+    "gate": "PARTIAL",
+    "blockers_fa": [
+      "وابستگی به گیت‌وی و مدل‌های رایگان Kilo: سهمیه، سقف نرخ، تغییر فهرست مدل‌ها و نبود SLA",
+      "پرامپت نزد ارائه‌دهنده بالادستی پردازش و احتمالاً لاگ می‌شود؛ برای راز و داده حساس مناسب نیست",
+      "پین روی HEAD بدون تگ است؛ برای پروداکشن باید نسخه/تگ پایدار و تست رگرسیون ثبت شود"
+    ],
+    "security_controls": [
+      "فقط loopback یا پشت احراز",
+      "داده حساس به provider رایگان ارسال نشود",
+      "بدون هزینه/حذف/مرج/دیپلوی بدون تأیید جدا"
+    ]
+  },
+  "evidence": {
+    "checked_at": "2026-12-28T23:30:00+03:30",
+    "result": "PARTIAL",
+    "summary_fa": "نصب محلی نه سراسری؛ بیلد TypeScript و typecheck هر دو exit 0؛ فراخوانی زنده رجیستری گیت‌وی کیلو بدون کلید ۴۸۶ مدل و ۲۰ مدل رایگان برگرداند (ادعای README مبنی بر ۴۰+ در عمل ۲۰ بود)؛ تکمیل چت واقعی با مدل رایگان HTTP 200 و هزینه گزارش‌شده ۰.",
+    "artifact": "integrations/global-registry/evidence/2026-12-28.json"
+  }
+}

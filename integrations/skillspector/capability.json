@@ -1,0 +1,37 @@
+{
+  "id": "tool.skillspector",
+  "name": "SkillSpector",
+  "kind": "tool",
+  "scope": "global",
+  "owner": "imspsk-global",
+  "consumers": [
+    "*"
+  ],
+  "imspsk_target": "integrations/skillspector",
+  "status": "connected",
+  "version": "2.14.0+c41a67a6e4a1",
+  "license": "Apache-2.0",
+  "connection": {
+    "adapter_path": "integrations/skillspector",
+    "adapter_present": true,
+    "registry_registered": true,
+    "branch": "feat/global-capability-registry-production",
+    "pull_request": null
+  },
+  "production": {
+    "ready": true,
+    "gate": "PASS",
+    "blockers_fa": [],
+    "security_controls": [
+      "محیط ایزوله و allowlist پین‌شده",
+      "بدون فعال‌سازی همگانی",
+      "بدون راز در IMSPSK عمومی"
+    ]
+  },
+  "evidence": {
+    "checked_at": "2026-12-28T23:30:00+03:30",
+    "result": "PASS",
+    "summary_fa": "نمونه سالم ریسک 0/100 و SAFE؛ نمونه بد مصنوعی ریسک 82/100 و DO_NOT_INSTALL با 4 یافته HIGH",
+    "artifact": "integrations/global-registry/evidence/2026-12-28.json"
+  }
+}

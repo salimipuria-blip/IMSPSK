@@ -1,0 +1,45 @@
+{
+  "id": "project.agent-reach",
+  "name": "Agent-Reach",
+  "kind": "project",
+  "scope": "global",
+  "owner": "imspsk-global",
+  "consumers": [
+    "*"
+  ],
+  "imspsk_target": "integrations/agent-reach",
+  "status": "connected",
+  "version": "1.6.3+aa2aaa64a202",
+  "license": "MIT",
+  "connection": {
+    "adapter_path": "integrations/agent-reach",
+    "adapter_present": true,
+    "registry_registered": true,
+    "branch": "feat/global-capability-registry-production",
+    "pull_request": null
+  },
+  "production": {
+    "ready": false,
+    "gate": "PARTIAL",
+    "blockers_fa": [
+      "تکلیف لاگین و شرایط استفاده‌ی هر کانال اجتماعی و حریم کوکی/نشست",
+      "سقف نرخ و پایداری منابع وب و دسترس‌پذیری از ایران UNKNOWN",
+      "اسکن آسیب‌پذیری وابستگی‌ها و سیاست به‌روزرسانی پین‌شده",
+      "ثبت در رجیستری سراسری IMSPSK هنوز انجام نشده است",
+      "خواندن وب عمومی با 401 و 429 بالادستی بدون کلید",
+      "کانال‌های توییتر/اینستاگرام/ردیت لاگین می‌خواهند و انجام نشد",
+      "اجرای دوباره در این نوبت به‌علت هشدار خطر اجرا BLOCKED"
+    ],
+    "security_controls": [
+      "فقط loopback یا پشت احراز",
+      "داده حساس به provider رایگان ارسال نشود",
+      "بدون هزینه/حذف/مرج/دیپلوی بدون تأیید جدا"
+    ]
+  },
+  "evidence": {
+    "checked_at": "2026-12-28T23:30:00+03:30",
+    "result": "PARTIAL",
+    "summary_fa": "نتیجه ممیزی و تست امن: PARTIAL",
+    "artifact": "integrations/global-registry/evidence/2026-12-28.json"
+  }
+}

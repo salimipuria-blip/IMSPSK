@@ -1,0 +1,42 @@
+{
+  "id": "skillpack.jgravelle-jcodemunch-mcp",
+  "name": "jgravelle-jcodemunch-mcp",
+  "kind": "skillpack",
+  "scope": "global",
+  "owner": "imspsk-global",
+  "consumers": [
+    "*"
+  ],
+  "imspsk_target": "library/skills/jgravelle-jcodemunch-mcp",
+  "status": "connected",
+  "version": "1.108.572 (pinned SHA 6d3e4092d8089d2d05e045c8064c1d0a3fe7d823)",
+  "license": "jCodeMunch Dual-Use 1.3: غیرتجاری رایگان؛ تجاری/درآمدزا نیازمند مجوز پولی",
+  "connection": {
+    "adapter_path": "library/skills/jgravelle-jcodemunch-mcp",
+    "adapter_present": true,
+    "registry_registered": true,
+    "branch": "feat/global-capability-registry-production",
+    "pull_request": null
+  },
+  "production": {
+    "ready": false,
+    "gate": "PARTIAL",
+    "blockers_fa": [
+      "استفاده تجاری/درآمدزا، از جمله برای فروشگاه فرمُد یا IMS تجاری، بدون مجوز پولی NO-GO است",
+      "پیش‌فرض share_savings و tokenizer_download روشن‌اند؛ هر استقرار باید JCODEMUNCH_SHARE_SAVINGS=0 و JCODEMUNCH_TOKENIZER_DOWNLOAD=0 و HOME ایزوله داشته باشد",
+      "خلاصه‌ساز AI و embeddings اگر روشن شوند کد را به ارائه‌دهنده بیرونی می‌فرستند؛ پیش‌فرض امن خاموش نگه داشته شود",
+      "فقط نمونه کوچک Python تست شد؛ زبان‌های دیگر، HTTP، watcher و بار بزرگ اثبات نشده"
+    ],
+    "security_controls": [
+      "فقط allowlist بازبینی‌شده و پین‌شده",
+      "بدون فعال‌سازی همگانی",
+      "بدون راز در IMSPSK عمومی"
+    ]
+  },
+  "evidence": {
+    "checked_at": "2026-12-28T23:30:00+03:30",
+    "result": "PARTIAL",
+    "summary_fa": "تست واقعی MCP در ادامه همان روز انجام و در evidence/report-fa.md ثبت شد: initialize موفق با serverInfo نسخه 1.108.572، tools/list کامل ۸۹ ابزار، index_folder روی نمونه مصنوعی موفق (۶ نماد)، search_symbols نماد یکتای مصنوعی را پیدا کرد و سرور با بستن stdin با exit 0 متوقف شد. تله‌متری و دانلود توکنایزر خاموش بودند و telemetry.db ساخته نشد. کارکرد PASS است اما حکم کلی به‌علت مجوز تجاری PARTIAL و برای استفاده تجاری NO-GO است.",
+    "artifact": "integrations/global-registry/evidence/2026-12-28.json"
+  }
+}

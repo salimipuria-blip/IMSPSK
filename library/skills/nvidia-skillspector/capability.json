@@ -1,0 +1,37 @@
+{
+  "id": "skillpack.nvidia-skillspector",
+  "name": "nvidia-skillspector",
+  "kind": "skillpack",
+  "scope": "global",
+  "owner": "imspsk-global",
+  "consumers": [
+    "*"
+  ],
+  "imspsk_target": "library/skills/nvidia-skillspector",
+  "status": "connected",
+  "version": "2.14.0 (pinned SHA c41a67a6e4a1832d0af964e4880f3f930863f602)",
+  "license": "Apache-2.0",
+  "connection": {
+    "adapter_path": "library/skills/nvidia-skillspector",
+    "adapter_present": true,
+    "registry_registered": true,
+    "branch": "feat/global-capability-registry-production",
+    "pull_request": null
+  },
+  "production": {
+    "ready": true,
+    "gate": "PASS",
+    "blockers_fa": [],
+    "security_controls": [
+      "فقط allowlist بازبینی‌شده و پین‌شده",
+      "بدون فعال‌سازی همگانی",
+      "بدون راز در IMSPSK عمومی"
+    ]
+  },
+  "evidence": {
+    "checked_at": "2026-12-28T23:30:00+03:30",
+    "result": "PASS",
+    "summary_fa": "venv ایزوله با وابستگی پین‌شده؛ --version خروجی SkillSpector v2.14.0 با exit 0. اسکیل سالم نمونه ریسک ۰/۱۰۰ و SAFE با ۰ یافته و exit 0؛ اسکیل بد مصنوعی ریسک ۸۲/۱۰۰ و CRITICAL و DO_NOT_INSTALL با ۴ یافته HIGH و exit 1. بدون کلید و بدون کوئری زنده OSV.",
+    "artifact": "integrations/global-registry/evidence/2026-12-28.json"
+  }
+}
