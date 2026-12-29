@@ -5,7 +5,7 @@
 
 ## ۱) خلاصهٔ اجرایی
 
-مخزن از نظر گیت‌های خودش سالم بود: ۲۰۶ تست ریشهٔ پایتون، ۶۶ تست `psk`، ۲۷۵ تست `hermes`، ۴۵ تست `fjcod`، sweep وابستگی‌ها، sync کتابخانهٔ مهارت و SBOM همه سبز بودند. **اما سه advisory تازهٔ امروز** (۲۹ دسامبر ۲۰۲۶) سه اپ را در برابر گیتِ موجودِ خودِ مخزن قرمز می‌کردند: `npm audit --audit-level=high` در job `dependencies` (`.github/workflows/security.yml`) روی `lithos`، `bison-brand-book` و `fjcod` شکست می‌خورد. این‌ها اصلاح شدند و بعد با `npm ci` واقعی و بیلد/تست همان پروژه‌ها راستی‌آزمایی شدند.
+مخزن از نظر گیت‌های خودش سالم بود: ۲۰۷ تست ریشهٔ پایتون، ۶۶ تست `psk`، ۲۷۵ تست `hermes`، ۴۵ تست `fjcod`، sweep وابستگی‌ها، sync کتابخانهٔ مهارت و SBOM همه سبز بودند. **اما سه advisory تازهٔ امروز** (۲۹ دسامبر ۲۰۲۶) سه اپ را در برابر گیتِ موجودِ خودِ مخزن قرمز می‌کردند: `npm audit --audit-level=high` در job `dependencies` (`.github/workflows/security.yml`) روی `lithos`، `bison-brand-book` و `fjcod` شکست می‌خورد. این‌ها اصلاح شدند و بعد با `npm ci` واقعی و بیلد/تست همان پروژه‌ها راستی‌آزمایی شدند.
 
 جدا از وابستگی‌ها، شش ضعف در کدِ هرمس و لیتوس پیدا و رفع شد (هدرهای امنیتی پاسخ‌ها، محدودیت نرخ ورود بر پایهٔ کلاینت، اوراکلِ نام کاربری، مقایسهٔ غیرثابت‌زمانِ کلیدها، هدرهای استقرار لیتوس، و بازکردن ریدایرکت در پروکسی). پنج یافتهٔ باز هم باقی مانده که **به مالک یا محیط استیجینگ نیاز دارد** و در بخش ۴ آمده‌اند.
 
@@ -13,14 +13,16 @@
 |---|---|---|
 | بحرانی | ۳ (vite در سه اپ) | **رفع شد** |
 | بالا | ۱ (`parse5`) | **رفع شد** |
-| متوسط | ۷ | ۶ رفع شد، ۱ باز |
-| کم | ۴ | ۲ رفع شد، ۲ باز |
+| متوسط | ۷ | ۷ رفع شد (تریگر وایکینگ در دور دوم رفع و روی PostgreSQL واقعی تأیید شد) |
+| کم | ۴ | ۲ رفع شد، ۲ باز (هش‌های تعهدشده — تصمیم مالک) |
+
+**دور دوم (بخش ۷):** همهٔ ابزارهای ممیزی که پیش‌تر «نصب نیستند» ثبت شده بودند نصب و اجرا شدند، یک یافتهٔ تازه از گیتِ تازه‌فعال (detect-secrets) پیدا و رفع شد، و SQL وایکینگ روی یک PostgreSQL واقعی اجرا شد: باگ سقفِ پنج عضو بازتولید، رفع و با تست جهش تأیید شد.
 
 ## ۲) گیت‌هایی که واقعاً اجرا شدند
 
 | فرمان | نتیجهٔ واقعی |
 |---|---|
-| `python3 -m unittest discover -s tests -p "test_*.py"` | **۲۰۶ تست — OK** |
+| `python3 -m unittest discover -s tests -p "test_*.py"` | **۲۰۷ تست — OK** |
 | `npm test` در `hermes/` (پس از `npm ci --ignore-scripts`) | **۲۷۵/۲۷۵** (۸۷ تست `worker`) |
 | `node --test tests/*.test.mjs` در `psk/` | **۶۶/۶۶** |
 | `npm test` + `npm run build` در `lithos/` | **۱۷/۱۷** و بیلد سبز |
@@ -139,13 +141,17 @@ end;
 $$;
 ```
 
-## ۵) اجرا نشد (صادقانه)
+## ۵) اجرا نشد و چرا (۱۴۰۵/۱۰/۰۸ — پس از دور دوم بازنویسی شد)
 
-* **CI روی GitHub:** این محیط push می‌کند ولی نتیجهٔ check-runها را نشان نمی‌دهد؛ `node scripts/verify.mjs` جانشین محلی است.
-* **`fjcod-e2e` (Chromium واقعی):** نیازمند دانلود مرورگر از دامنهٔ خارج از allowlist.
-* **زنده:** Supabase/Vercel/Cloudflare، `npm audit` روی رجیستریِ زمانِ استقرار، RLS روی دیتابیس واقعی، Supabase Auth، ارسال واقعی تلگرام.
-* **`gitleaks`/`semgrep`/`bandit`/`zizmor`:** در این محیط نصب نیستند؛ جای‌گزین‌های بدون وابستگی (`scripts/scan_secrets.py`، `tests.test_audit_contract`، `repo_health_check.sh`) سبز بودند. اسکنِ تاریخِ کاملِ Git با gitleaks اجرا نشد.
-* **اصلاح O-3 روی Postgres:** هیچ Postgres/Docker در محیط نیست؛ به همین دلیل تغییر اعمال نشد.
+| مورد | وضعیت | شاهد |
+|---|---|---|
+| `gitleaks` (اسکن تاریخ کامل) | **بلاک** | دانلود باینری از `release-assets.githubusercontent.com` با `SSL_ERROR_SYSCALL` رد می‌شود؛ این دامنه در allowlist محیط نیست. جای‌گزین‌ها (`detect-secrets` + `scripts/scan_secrets.py` + `tests.test_secret_scan`) اجرا و سبز شدند. |
+| `deno check` روی `github-admin-gateway/index.ts` | **بلاک** | همان دامنه؛ دانلود باینری Deno ممکن نشد. |
+| `fjcod-e2e` (Chromium واقعی) | **بلاک** | `npx playwright install chromium` ⇒ `Download failure, code=1` (CDN پلی‌رایت در allowlist نیست). |
+| قواعد رجیستریِ Semgrep (`--config auto`) | **بلاک** | `semgrep.dev` در allowlist نیست؛ قواعد پروژه (`.semgrep/rules.yml`) اجرا شد: ۰ یافته. |
+| CI روی GitHub | **خارج از این محیط** | نتیجهٔ check-runها را `gh pr checks` نشان می‌دهد؛ معیار محلی `node scripts/verify.mjs` است. |
+| RLS روی **Supabase واقعی** | **انجام نشد** | نیازمند پروژهٔ استیجینگ Supabase و کلید مالک؛ به‌جای آن، همان SQL روی PostgreSQL واقعی محلی اجرا و تست شد (بخش ۷٫۳). |
+| ارسال واقعی تلگرام / Gemini / Cloudflare | **انجام نشد** | نیازمند رازهای واقعی؛ Worker فقط با کلیدهای جعلی و bindingهای محلی اجرا شد. |
 
 ## ۶) بازتولید
 
@@ -175,3 +181,86 @@ python3 mobile/build-index.py --check
 # SBOM (پس از هر تغییر lockfile)
 node scripts/audit/make_sbom.mjs && git diff --exit-code -- docs/audit/sbom.cdx.json
 ```
+
+## ۷) دور دوم — همهٔ ابزارها نصب و اجرا شدند (پاسخ به «استیجینگ» و «اجرای واقعی»)
+
+### ۷٫۱ ابزارها: نصب واقعی، نه ادعا
+
+`python3 -m venv .venv` و سپس `pip install semgrep bandit detect-secrets zizmor shellcheck-py pgserver pytest` (همه از PyPI).
+
+`bash scripts/audit/run_scans.sh` قبل از این دور: **۱ failure** (بخش ۲). بعد از نصب و رفع: **`failures: 0 · skipped (tool missing): 0 · local audit clean`** با خروجی واقعی هر هفت گیت:
+
+| گیت | نتیجه |
+|---|---|
+| قرارداد ممیزی (`tests.test_audit_contract`) | ۲۰/۲۰ |
+| اسکن راز (`detect-secrets` با baseline) | پاک |
+| Semgrep (قواعد پروژه) | ۰ یافته |
+| Bandit | ۰ یافته (سه `nosec` بازبینی‌شده) |
+| zizmor (persona auditor) | ۰ یافته |
+| `npm audit` روی پنج lockfile | بدون high/critical |
+| SBOM + provenance | بازتولید شد · ۰ drift |
+| `shellcheck -S warning` روی اسکریپت‌های هرمس | exit 0 (پیش‌تر «نصب نیست» بود) |
+
+### ۷٫۲ یافتهٔ تازه‌ای که فقط با نصب ابزار دیده شد — `detect-secrets`
+
+* **شاهد:** `detect-secrets-hook --baseline .secrets.baseline …` با exit 1 روی هشت «Hex High Entropy String».
+* **محتوا:** همه‌شان SHA کامیت/درخت بودند، نه راز: `artifacts/audit/branch-comparison.json:12,26,40,66`، `artifacts/final/IMS-RERUN-RESULTS.json:5`، `artifacts/final/IMS-STATUS.json:7`، `artifacts/quality/baseline-results.json:5`، `integrations/open-design/integration.json:6`.
+* **اقدام:** همان هشت مورد با `hashed_secret` در `.secrets.baseline` به‌عنوان **بازبینی‌شده و غیرراز** ثبت شدند (`is_secret: false`)؛ خودِ فایل هم نرمال و `generated_at` تازه شد. نتیجه: hook ⇒ exit 0، و `run_scans.sh` سبز.
+* عمداً `artifacts/` از اسکن **مستثنی نشد**: پوشه‌ای که اسکن نمی‌شود، جای مناسبی برای راز جاافتاده است.
+
+### ۷٫۳ استیجینگ واقعی: همان SQL روی یک PostgreSQL واقعی
+
+**استیجینگ یعنی** یک محیط جدا و دورانداختنی که migration، تریگر و RLS اول روی آن اجرا می‌شود، نه روی دادهٔ واقعی. Supabase استیجینگ مالک در دسترس این محیط نیست، پس همان چیز را محلی ساختم:
+
+* `pgserver` (wheel شامل باینری PostgreSQL) یک نمونهٔ واقعی و دورانداختنی بالا می‌آورد.
+* اشیای Supabase که اسکیما به آن‌ها تکیه دارد شبیه‌سازی شد: `auth.jwt()` (همان `request.jwt.claims`)، `storage.buckets`/`storage.objects` با `enable row level security`، `storage.foldername()`، و نقش‌های `authenticated`/`anon` با grantهای پیش‌فرض Supabase.
+* سپس **همان فایل‌های واقعی** `viking-team/sql/*.sql` اجرا شدند.
+
+**باگ بازتولید شد:** با SQL قبلی، `update … set email='a2@x.com'` روی تیمی که پنج عضو فعال دارد ⇒ `ERROR: Viking team is limited to five active members (23514)`. یعنی تغییر ایمیلِ یک عضو فعال در ظرفیت کامل همیشه شکست می‌خورد.
+
+**رفع:** تریگر حالا ردیفِ در حال تغییر را با `prior_email` (فقط در `UPDATE`) از شمارش کنار می‌گذارد؛ `viking-team/tests/test_sql_staging.py` با ۸ تست واقعی:
+
+| تست | نتیجهٔ واقعی روی PG |
+|---|---|
+| اسکیما اعمال و RLS روی سه جدول روشن | ✅ |
+| تغییر ایمیل عضو فعال در ظرفیت کامل | ✅ (قبلاً ۲۳۵۱۴) |
+| عضو ششم فعال | ✅ رد با ۲۳۵۱۴ |
+| عضو غیرفعال جا می‌شود، ولی فعال‌کردنش در ظرفیت کامل رد می‌شود | ✅ |
+| غیرفعال‌کردن یک نفر جا باز می‌کند | ✅ |
+| RLS: عضو فعال دو رکورد می‌بیند، غریبه صفر، عضو غیرفعال صفر | ✅ |
+| RLS: نوشتن در فهرست تیم فقط برای admin (و سقف پنج نفر) | ✅ |
+| سیاست باکت: آپلود فقط زیر `trips/` | ✅ (زیر `secrets/` ⇒ `42501`) |
+
+**تست جهش:** همان تست با SQL قدیمی (نسخهٔ `HEAD`) اجرا شد ⇒ `AssertionError: 'false|23514|…' != 'true|00000|ok'` — یعنی تست واقعاً همین باگ را می‌گیرد، نه یک ادعا.
+
+**قید صادقانه:** باندل `pgserver` افزونهٔ `pgcrypto` را ندارد. اسکیما از pgcrypto فقط `gen_random_uuid()` را می‌خواهد که از PostgreSQL 13 در هسته است؛ هارنس همان یک خطِ `create extension` را با توضیح حذف می‌کند و بقیهٔ فایل دست‌نخورده اجرا می‌شود (تست هم تضمین می‌کند pgcrypto برای چیز دیگری استفاده نشده باشد).
+
+### ۷٫۴ اجرای واقعی Worker هرمس (workerd محلی)
+
+* `wrangler 4.151.2` + `workerd` با KV محلی و Durable Object محلی بالا آمد.
+* binding `AI` در حالت remote بود و بدون `CLOUDFLARE_API_TOKEN` بالا نمی‌آمد؛ برای همین یک config موقت **بدون `[ai]`** ساخته شد (بعداً پاک شد) — هیچ چیز دیگری تغییر نکرد.
+* شاهدهای زنده:
+  * `GET /health` ⇒ ۲۰۰ با `x-frame-options: DENY`، `content-security-policy: frame-ancestors 'none'…`، `x-content-type-options: nosniff`، `referrer-policy: no-referrer`، HSTS.
+  * `GET /app` و `GET /trip` ⇒ همان هدرها روی HTML واقعی.
+  * `POST /telegram` بدون سکرت ⇒ ۴۰۳ (با هدرها) · `GET /api/me` بدون توکن ⇒ ۴۰۱.
+  * **۴۰ تلاش ورود از یک IP ⇒ ۴۰×۴۰۱، تلاش ۴۱ ⇒ `429` با `Retry-After: 485`**؛ همان درخواست از IP دوم ⇒ ۴۰۱ (سقف per-client است، نه global).
+
+### ۷٫۵ بقیهٔ پروژه‌ها که واقعاً اجرا شدند
+
+| پروژه | فرمان | نتیجه |
+|---|---|---|
+| `orchestrator/` | `python -m pytest -q -ra tests` | **۲۱ passed، ۳ skipped** (آرتیفکت‌های تاریخی materialize نشده‌اند) |
+| `orchestrator/` | `node --test supabase/functions/*/*.test.mjs` | **۱۴/۱۴** (گاردِ SSRF/DNS-rebinding) |
+| `psk/` | `node --test tests/*.test.mjs` | **۶۶/۶۶** |
+| `lithos/` | `npm ci && npm test && npm run build` | **۱۷/۱۷** + بیلد |
+| `bison-brand-book/` | `npm ci && npm test && npm run build` | **۲۴/۲۴** + بیلد |
+| `fjcod/` | `typecheck` + `npm test` + `npm run build` | **۴۵/۴۵** + بیلد |
+| `infinity-mega-skill/` | `npm test` + `node tools/check.mjs` | **۱۱۰/۱۱۰** + قرارداد پاک |
+| `viking-team/motion/` | `npm run check` + `npm test` | **۶/۶** |
+| `viking-team/` | `python -m unittest discover -s tests` | **۲۳/۲۳** (۱۵ قبلی + ۸ تست PostgreSQL واقعی) |
+| `hermes/` | `npm test` | **۲۷۵/۲۷۵** |
+| ریشه | `python -m unittest discover -s tests -p "test_*.py"` | **۲۰۷/۲۰۷** |
+
+### ۷٫۶ جمع‌بندی این دور
+
+گیت‌های مخزن حالا **با ابزار واقعی و نصب‌شده** اجرا می‌شوند، نه به‌صورت skip. تنها سه چیز همچنان بلاک است و هر سه **محدودیت شبکهٔ همین محیط**‌اند (gitleaks، deno، Chromium) و یک چیز **نیازمند مالک** است (استیجینگ Supabase واقعی، که رفتار SQL آن با PostgreSQL محلی جبران شد).

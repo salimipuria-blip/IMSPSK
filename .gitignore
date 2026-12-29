@@ -11,7 +11,12 @@ node_modules/
 !**/.env.example
 !**/.env.*.example
 
+# Audit toolchain venv (scripts/audit/run_scans.sh), recreated per machine
+.venv/
+
 # Build outputs
+build.log
+infinity-mega-skill/release/
 dist/
 build/
 .vite/
