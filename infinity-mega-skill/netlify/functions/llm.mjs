@@ -85,7 +85,10 @@ export default async (request) => {
 
   let res;
   try {
-    res = await fetch(target, { method: 'POST', headers, body: text });
+    // `redirect: 'error'`: an allowlisted vendor that answers 302 could otherwise steer this
+    // server-side request (and the key in its header) at an address of its choosing, e.g. a cloud
+    // metadata endpoint. The vendors' JSON APIs never redirect, so refusing one costs nothing.
+    res = await fetch(target, { method: 'POST', headers, body: text, redirect: 'error' });
   } catch (err) {
     // A fetch failure can quote the URL it tried. For Google the key is in that URL, so the message
     // is redacted before it is allowed to travel back to a browser.

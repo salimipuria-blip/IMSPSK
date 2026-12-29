@@ -5,6 +5,8 @@ node_modules/
 # Local secrets; sanitized examples remain versioned.
 .env
 .env.*
+# hermes/sync-secrets.mjs writes this for the duration of one `wrangler secret bulk` call.
+.secrets.tmp.json
 !.env.example
 !**/.env.example
 !**/.env.*.example

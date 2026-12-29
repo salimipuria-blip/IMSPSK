@@ -65,3 +65,5 @@ See `PROFESSIONAL_GUIDE.md` in this folder for performance improvements, debuggi
   - کارایی: تصاویر زیر fold lazy (بار eager از ~۳٫۰۴MB به ۱٫۴۶MB)، hero با `fetchpriority="high"`، فونت از `@import` به `<link>` + preconnect.
   - README از لینک‌های مرده (Pages 404، raw 403) پاک شد.
   - تست‌ها ۸ → **۲۴** (`tests/a11y.test.mjs` ۱۲، `tests/zip.test.mjs` ۴)؛ هر تست با جهش قرمز شد. بیلد سبز (JS 140.01kB / gzip 52.71)، audit صفر. استقرار زندهٔ Vercel از این محیط تأیید نشد.
+
+- **۲۰۲۶-۱۲-۲۹ — advisory بحرانیِ vite.** `vite` 6.4.5 → **6.4.6** (`^6.4.6` در `devDependencies`؛ `GHSA-p4f5-76q4-ffq7`). تأیید: `npm ci` + `npm test` **۲۴/۲۴** + `npm run build` سبز؛ `npm audit --package-lock-only` ⇒ ۰.

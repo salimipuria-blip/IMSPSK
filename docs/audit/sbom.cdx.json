@@ -1,7 +1,7 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:3d7edee1-ee2d-3cbb-3c11-384f29f0743b",
+  "serialNumber": "urn:uuid:05b39e5f-0e70-48e0-383f-2015aa775e83",
   "version": 1,
   "metadata": {
     "timestamp": "1970-01-01T00:00:00.000Z",
@@ -1555,10 +1555,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "bison-brand-book:pkg:npm/vite@6.4.5",
+      "bom-ref": "bison-brand-book:pkg:npm/vite@6.4.6",
       "name": "vite",
-      "version": "6.4.5",
-      "purl": "pkg:npm/vite@6.4.5",
+      "version": "6.4.6",
+      "purl": "pkg:npm/vite@6.4.6",
       "scope": "optional",
       "properties": [
         {
@@ -1571,7 +1571,7 @@
         },
         {
           "name": "sbom:integrity",
-          "value": "sha512-4enwjFfi4IwtEh0w+jPzpLVOFQiPHmmzPxcHXQOyEur47o6u0jE573DmGpjA+7irXoMLYRZD5ZaFUEneS3abPg=="
+          "value": "sha512-RtsraAwEG68idOA6iUOoIpOlcSKROnf815aIq9qHTSrDNpLoBrBa12suyfcEd8qn0xwOVQI1Yhm1GbmTjF600A=="
         }
       ]
     },
@@ -4507,10 +4507,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "fjcod:pkg:npm/semver@6.3.1",
+      "bom-ref": "fjcod:pkg:npm/semver@6.3.2",
       "name": "semver",
-      "version": "6.3.1",
-      "purl": "pkg:npm/semver@6.3.1",
+      "version": "6.3.2",
+      "purl": "pkg:npm/semver@6.3.2",
       "scope": "optional",
       "properties": [
         {
@@ -4523,7 +4523,7 @@
         },
         {
           "name": "sbom:integrity",
-          "value": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA=="
+          "value": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ=="
         }
       ]
     },
@@ -4683,10 +4683,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "fjcod:pkg:npm/vite@7.3.7",
+      "bom-ref": "fjcod:pkg:npm/vite@7.3.8",
       "name": "vite",
-      "version": "7.3.7",
-      "purl": "pkg:npm/vite@7.3.7",
+      "version": "7.3.8",
+      "purl": "pkg:npm/vite@7.3.8",
       "scope": "optional",
       "properties": [
         {
@@ -4699,7 +4699,7 @@
         },
         {
           "name": "sbom:integrity",
-          "value": "sha512-AHEzTORMbi7/7aXp7w7KZ5+DCUdSeLsJz0grY8xHpc9DHdYb0vQu6DqJfm2tOw3gDExNgPgnJTXxM6syYFHaCA=="
+          "value": "sha512-3tTi78MAKhVk9h+YZVXMQ8POmneJuE97QUPAWtJghHzhH7BAyiqQOC2KZh1DWOsu/USB2cRXhznPByaabvYXfw=="
         }
       ]
     },
@@ -6601,10 +6601,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "hermes:pkg:npm/semver@7.8.5",
+      "bom-ref": "hermes:pkg:npm/semver@7.8.6",
       "name": "semver",
-      "version": "7.8.5",
-      "purl": "pkg:npm/semver@7.8.5",
+      "version": "7.8.6",
+      "purl": "pkg:npm/semver@7.8.6",
       "scope": "optional",
       "properties": [
         {
@@ -6617,7 +6617,7 @@
         },
         {
           "name": "sbom:integrity",
-          "value": "sha512-Y7/KDsb8LjooZpwaqGyulO6DQlksgCncchHGk+sZIY4SBvUocMBEFH5Ur1fI4dV+Jvl0w6cjvucaIi40puRioA=="
+          "value": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw=="
         }
       ]
     },
@@ -8436,10 +8436,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "lithos:pkg:npm/vite@6.4.5",
+      "bom-ref": "lithos:pkg:npm/vite@6.4.6",
       "name": "vite",
-      "version": "6.4.5",
-      "purl": "pkg:npm/vite@6.4.5",
+      "version": "6.4.6",
+      "purl": "pkg:npm/vite@6.4.6",
       "scope": "optional",
       "properties": [
         {
@@ -8452,7 +8452,7 @@
         },
         {
           "name": "sbom:integrity",
-          "value": "sha512-4enwjFfi4IwtEh0w+jPzpLVOFQiPHmmzPxcHXQOyEur47o6u0jE573DmGpjA+7irXoMLYRZD5ZaFUEneS3abPg=="
+          "value": "sha512-RtsraAwEG68idOA6iUOoIpOlcSKROnf815aIq9qHTSrDNpLoBrBa12suyfcEd8qn0xwOVQI1Yhm1GbmTjF600A=="
         }
       ]
     }
