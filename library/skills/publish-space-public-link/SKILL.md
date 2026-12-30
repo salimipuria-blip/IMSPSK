@@ -1,3 +1,8 @@
+---
+name: publish-space-public-link
+description: انتشار فضای ساخته‌شده با لینک عمومی تست‌شده برای بازشدن بیرون از Muse — وقتی کاربر لینک عمومی برای دسکتاپ یا گوشی دیگر می‌خواهد.
+---
+
 # Publish a Space With a Public Link
 
 ## Separate the three different links

@@ -1,3 +1,8 @@
+---
+name: arex-6-1
+description: AREX 6.1 نسخه بازگشت مطمئن Infinity Mega Skill (rollback) — وقتی کاربر بازگشت به نسخه پایدار 6.1 یا مقایسه با 6.2 می‌خواهد.
+---
+
 # Infinity Mega Skill AREX 6.1
 
 Status: Known-good rollback. AREX 6.2 is the accepted operational default by the owner's explicit decision on 2026-12-23, after the 6.1 security details were merged into 6.2 and it reached parity on the security mission. Preserve this version unchanged as the rollback baseline.

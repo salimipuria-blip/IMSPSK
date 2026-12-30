@@ -81,7 +81,7 @@ check("429 -> stop exit 5", c.classify_http(429)["exit"] == 5)
 check("401 invalid_api_key", c.classify_http(401, "invalid_api_key")
       ["key_rejected"] is True)
 check("402 no credit", c.classify_http(402)["verdict"] == "NO_CREDIT")
-check("redact secret-shaped", "sk-123456789" not in c.redact("k sk-123456789abc"))
+check("redact secret-shaped", "sk-test-example-token-12345678" not in c.redact("k sk-test-example-token-12345678"))
 
 # check(): ok only when model + positive balance + active
 op = Opener({"/v1/models": MODELS, "/v1/balance": BAL_OK})
@@ -123,7 +123,7 @@ check("preflight fail blocks chat POST",
       code == 2 and all(m == "GET" for m, _ in op.calls))
 
 # chat(): approved + preflight ok -> one POST, whitelisted output
-chat_resp = {"model": "cc/claude-opus-5-6", "secret_field": "sk-leakme123456",
+chat_resp = {"model": "cc/claude-opus-5-6", "secret_field": "sk-test-example-token-12345678",
              "choices": [{"finish_reason": "stop",
                           "message": {"content": "OK"}}],
              "usage": {"prompt_tokens": 5, "completion_tokens": 1,

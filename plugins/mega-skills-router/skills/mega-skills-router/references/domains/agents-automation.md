@@ -1,6 +1,6 @@
 # agents-automation
 
-Skills: 746
+Skills: 751
 
 - `13c-metabolic-flux` → `references/skills/13c-metabolic-flux/INSTRUCTIONS.md`
 - `academy-eval-analyzer` → `references/skills/academy-eval-analyzer/INSTRUCTIONS.md`
@@ -55,6 +55,9 @@ Skills: 746
 - `api-integration-agent` → `references/skills/api-integration-agent/INSTRUCTIONS.md`
 - `ara-rigor-reviewer` → `references/skills/ara-rigor-reviewer/INSTRUCTIONS.md`
 - `arbor` → `references/skills/arbor/INSTRUCTIONS.md`
+- `arex-3-2` → `references/skills/arex-3-2/INSTRUCTIONS.md`
+- `arex-6-1` → `references/skills/arex-6-1/INSTRUCTIONS.md`
+- `arex-6-2` → `references/skills/arex-6-2/INSTRUCTIONS.md`
 - `arize-evaluator` → `references/skills/arize-evaluator/INSTRUCTIONS.md`
 - `arize-prompt-optimization` → `references/skills/arize-prompt-optimization/INSTRUCTIONS.md`
 - `arize-trace` → `references/skills/arize-trace/INSTRUCTIONS.md`
@@ -174,6 +177,8 @@ Skills: 746
 - `cro-advisor` → `references/skills/cro-advisor/INSTRUCTIONS.md`
 - `crossframe-suite` → `references/skills/crossframe-suite/INSTRUCTIONS.md`
 - `cursor-delegate` → `references/skills/cursor-delegate/INSTRUCTIONS.md`
+- `custom-connector-setup` → `references/skills/custom-connector-setup/INSTRUCTIONS.md`
+- `custom-connector-website-signin` → `references/skills/custom-connector-website-signin/INSTRUCTIONS.md`
 - `customer-billing-ops` → `references/skills/customer-billing-ops/INSTRUCTIONS.md`
 - `customer-support-agent-fa` → `references/skills/customer-support-agent-fa/INSTRUCTIONS.md`
 - `daily-focus-board` → `references/skills/daily-focus-board/INSTRUCTIONS.md`

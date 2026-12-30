@@ -1,3 +1,8 @@
+---
+name: motion-design
+description: موشن حرفه‌ای فارسی با تایپوگرافی جنبشی و ریتم هم‌گام با بیت برای فروشگاه و ریل — وقتی کاربر موشن، تیزر یا ریل حرفه‌ای فارسی می‌خواهد.
+---
+
 # Professional Motion Design For Farmod Store
 
 ## Global scope (IMSPSK rule)

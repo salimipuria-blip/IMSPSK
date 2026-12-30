@@ -1,3 +1,8 @@
+---
+name: arex-6-2
+description: AREX 6.2 پیش‌فرض عملیاتی Infinity Mega Skill با کامپایل مأموریت و راستی‌آزمایی مستقل — وقتی کاربر اجرای مهندسی خودکار شاهد‌محور روی IMS می‌خواهد.
+---
+
 # Infinity Mega Skill AREX 6.2
 
 Status: Accepted operational default by the owner's explicit decision on 2026-12-23, after the 6.1 security details were merged into 6.2 and it reached parity on the security mission. AREX 6.1 is preserved unchanged as the known-good rollback.

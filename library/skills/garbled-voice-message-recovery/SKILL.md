@@ -1,3 +1,8 @@
+---
+name: garbled-voice-message-recovery
+description: بازیابی معنای پیام صوتی خراب‌شده از بافت و عکس بدون پرسیدن دوباره از کاربر — وقتی متن تبدیل گفتار خراب یا به زبان دیگری آمده است.
+---
+
 # Garbled Voice Message Recovery
 
 ## Read it as corrupted speech first

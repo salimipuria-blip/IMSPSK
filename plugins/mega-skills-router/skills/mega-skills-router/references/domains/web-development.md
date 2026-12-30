@@ -1,6 +1,6 @@
 # web-development
 
-Skills: 1800
+Skills: 1802
 
 - `1688-product-detail` → `references/skills/1688-product-detail/INSTRUCTIONS.md`
 - `2slides-ppt-generator` → `references/skills/2slides-ppt-generator/INSTRUCTIONS.md`
@@ -1176,6 +1176,7 @@ Skills: 1800
 - `open-notebook` → `references/skills/open-notebook/INSTRUCTIONS.md`
 - `openalex` → `references/skills/openalex/INSTRUCTIONS.md`
 - `openapi-spec-generator` → `references/skills/openapi-spec-generator/INSTRUCTIONS.md`
+- `opencode-codespaces-direct-access` → `references/skills/opencode-codespaces-direct-access/INSTRUCTIONS.md`
 - `opencode-delegate` → `references/skills/opencode-delegate/INSTRUCTIONS.md`
 - `openshift` → `references/skills/openshift/INSTRUCTIONS.md`
 - `opentrons-integration` → `references/skills/opentrons-integration/INSTRUCTIONS.md`
@@ -1285,6 +1286,7 @@ Skills: 1800
 - `protect-mcp-setup` → `references/skills/protect-mcp-setup/INSTRUCTIONS.md`
 - `protobuf-grpc-api-review` → `references/skills/protobuf-grpc-api-review/INSTRUCTIONS.md`
 - `prototype` → `references/skills/prototype/INSTRUCTIONS.md`
+- `publish-space-public-link` → `references/skills/publish-space-public-link/INSTRUCTIONS.md`
 - `publish-to-pages` → `references/skills/publish-to-pages/INSTRUCTIONS.md`
 - `pufferlib` → `references/skills/pufferlib/INSTRUCTIONS.md`
 - `pulse` → `references/skills/pulse/INSTRUCTIONS.md`

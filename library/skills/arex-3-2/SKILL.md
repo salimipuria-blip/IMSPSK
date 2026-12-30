@@ -1,3 +1,8 @@
+---
+name: arex-3-2
+description: موتور مهندسی بازگشتی تطبیقی AREX 3.2 برای IMS (نامزد معماری، در انتظار اعتبارسنجی تجربی) — وقتی کاربر بهینه‌سازی پرامپت و اجرای شاهد‌محور با AREX 3.2 می‌خواهد.
+---
+
 # IMS — AREX 3.2
 
 Adaptive Recursive Engineering & Prompt Optimization Engine

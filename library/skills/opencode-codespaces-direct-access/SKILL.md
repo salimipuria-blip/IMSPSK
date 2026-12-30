@@ -1,3 +1,8 @@
+---
+name: opencode-codespaces-direct-access
+description: دسترسی مستقیم و تست‌شده به OpenCode در GitHub Codespaces از گوشی — وقتی کاربر لینک مستقیم OpenCode خودش را می‌خواهد.
+---
+
 # Direct OpenCode Access in Codespaces
 
 ## Verify the whole path before handing over a link

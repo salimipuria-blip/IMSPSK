@@ -1,3 +1,8 @@
+---
+name: custom-connector-website-signin
+description: بررسی مسیر ورود وب‌سایت و ثبت‌نام اول‌بار پیش از قول‌دادن ورود با گوگل — وقتی سرویس فقط ورود ایمیل و رمز دارد یا ثبت‌نام اول‌بار لازم است.
+---
+
 # Website Sign In Route Check
 
 - This amendment corrects one step in the custom connector setup skill. It applies when a service may only offer website sign in, or when the user asks Muse to sign in or sign up for the first time. The base skill still supplies everything else.

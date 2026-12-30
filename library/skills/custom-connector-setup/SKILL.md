@@ -1,3 +1,8 @@
+---
+name: custom-connector-setup
+description: اتصال سرویس بدون کانکتور آماده از راه API یا MCP با اعتبارنامه در مسیر امن — وقتی کاربر وصل‌کردن سرویس تازه به Muse می‌خواهد.
+---
+
 # Custom Connector Setup — IMSPSK Global Adapter
 
 - Global capability id: `skill.custom-connector-setup`

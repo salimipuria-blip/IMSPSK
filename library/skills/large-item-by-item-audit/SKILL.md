@@ -1,3 +1,8 @@
+---
+name: large-item-by-item-audit
+description: ممیزی بزرگ تک‌به‌تک با فهرست کامل و برش پارتو در زبان ساده — وقتی کاربر ممیزی کامل همه ریپوها یا گزینه‌ها را تک‌به‌تک می‌خواهد.
+---
+
 # Large Item by Item Audit
 
 ## Inventory first, then budget the evidence

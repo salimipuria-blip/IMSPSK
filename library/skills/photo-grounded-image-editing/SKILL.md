@@ -1,3 +1,8 @@
+---
+name: photo-grounded-image-editing
+description: ویرایش عکس کاربر با متن دقیق و جای درست المان‌ها بر اساس خود عکس — وقتی کاربر پوستر یا پس‌زمینه با متن دقیق برند روی عکس خودش می‌خواهد.
+---
+
 # Photo Grounded Image Editing With Exact Text
 
 ## Read the user's photo before generating anything
