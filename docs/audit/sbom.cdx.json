@@ -1,7 +1,7 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:050a5e72-b16c-8210-f92f-a58b663203be",
+  "serialNumber": "urn:uuid:05b39e5f-0e70-48e0-383f-2015aa775e83",
   "version": 1,
   "metadata": {
     "timestamp": "1970-01-01T00:00:00.000Z",
@@ -6601,10 +6601,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "hermes:pkg:npm/semver@7.8.5",
+      "bom-ref": "hermes:pkg:npm/semver@7.8.6",
       "name": "semver",
-      "version": "7.8.5",
-      "purl": "pkg:npm/semver@7.8.5",
+      "version": "7.8.6",
+      "purl": "pkg:npm/semver@7.8.6",
       "scope": "optional",
       "properties": [
         {
@@ -6617,7 +6617,7 @@
         },
         {
           "name": "sbom:integrity",
-          "value": "sha512-Y7/KDsb8LjooZpwaqGyulO6DQlksgCncchHGk+sZIY4SBvUocMBEFH5Ur1fI4dV+Jvl0w6cjvucaIi40puRioA=="
+          "value": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw=="
         }
       ]
     },
