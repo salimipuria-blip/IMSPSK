@@ -63,3 +63,17 @@ test('a failed sync request is reported, not left as an unhandled rejection', ()
   assert.match(script, /try\{r=await fetch\('\/api\/buffer-sync'/);
   assert.match(script, /Sync network error/);
 });
+
+test('the deployment sends framing, sniffing and transport headers with every response', () => {
+  // The dashboard carries the owner's session in the browser, so clickjacking and MIME sniffing
+  // are the same class of bug as a leaked key. psk/ already ships these; lithos/ did not.
+  const cfg = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));
+  const all = cfg.headers.flatMap((h) => h.headers);
+  const value = (key) => all.find((h) => h.key.toLowerCase() === key.toLowerCase())?.value || '';
+  for (const key of ['X-Content-Type-Options', 'Referrer-Policy', 'X-Frame-Options', 'Strict-Transport-Security', 'Content-Security-Policy']) {
+    assert.ok(value(key), `${key} must be set for every response`);
+  }
+  assert.equal(value('X-Frame-Options'), 'DENY');
+  assert.match(value('Content-Security-Policy'), /frame-ancestors 'none'/);
+  assert.match(value('Strict-Transport-Security'), /max-age=\d{6,}/);
+});

@@ -1,12 +1,12 @@
 # MegaSkillClaude Monorepo — دفتر جریان مشترک
 
-> این دفتر فقط تغییرات cross-project (CI، doctor، نقشهٔ پروژه‌ها و قراردادهای مشترک) را نگه می‌دارد. هر محصول دفتر جداگانهٔ خودش را دارد. آخرین به‌روزرسانی: **۲۰۲۶-۱۰-۲۰**.
+> این دفتر فقط تغییرات cross-project (CI، doctor، نقشهٔ پروژه‌ها و قراردادهای مشترک) را نگه می‌دارد. هر محصول دفتر جداگانهٔ خودش را دارد. آخرین به‌روزرسانی: **۲۰۲۶-۱۲-۲۹**.
 
 ## ۱) وضعیت مشترک
 - ۱۳ پروژه/زیرپروژهٔ مدیریت‌شده (به‌علاوهٔ خود مخزن)؛ دفتر هرکدام در جدول `README.md` و دستور توسعهٔ هرکدام در [`docs/directives/`](docs/directives/README.md) است.
 - `node scripts/doctor.mjs <id>` مرجع فرمان‌های دقیق هر پروژه است؛ `--list` فهرست کامل را نشان می‌دهد. اکنون **۴۴ گام در ۱۴ دامنه** (۳۸ تا پیش از ۲۰۲۶-۱۰-۱۴).
 - Router canonical: **۵٬۹۸۰** مهارت = ۳٬۰۰۰ core + ۳۴ پروژه + ۲٬۹۴۶ GitHub؛ **۵٬۹۸۰ routable**، **۰ incomplete** و **۲۹٬۹۷۴ trigger**.
-- تست‌های ریشه: **۲۰۶ تست ریشه** (پایتون) با `python3 -m unittest discover -s tests -p "test_*.py"`. نگهبانِ همین اعداد `tests/test_status_counters.py` است: شمارنده‌های بخش «وضعیت مشترک» را به `triggers.json`، `library/github-skills/INDEX.json`، `scripts/doctor.mjs` و `mobile/skills-index.json` قفل می‌کند، ارجاع‌های `doctor.mjs <id>` و لینک/پوشه‌های `docs/directives/README.md` را resolve می‌کند، و اعداد داخل بخش‌های تاریخ‌دار را به‌عنوان snapshot دست نمی‌زند. قاعدهٔ انسانی‌اش بند ۷ «قواعد مشترک» در [`docs/directives/README.md`](docs/directives/README.md) است.
+- تست‌های ریشه: **۲۰۷ تست ریشه** (پایتون) با `python3 -m unittest discover -s tests -p "test_*.py"`. نگهبانِ همین اعداد `tests/test_status_counters.py` است: شمارنده‌های بخش «وضعیت مشترک» را به `triggers.json`، `library/github-skills/INDEX.json`، `scripts/doctor.mjs` و `mobile/skills-index.json` قفل می‌کند، ارجاع‌های `doctor.mjs <id>` و لینک/پوشه‌های `docs/directives/README.md` را resolve می‌کند، و اعداد داخل بخش‌های تاریخ‌دار را به‌عنوان snapshot دست نمی‌زند. قاعدهٔ انسانی‌اش بند ۷ «قواعد مشترک» در [`docs/directives/README.md`](docs/directives/README.md) است.
 - CI شامل typecheck/build/test، health، skill sync، PWA، دارایی‌های برند و typecheck زیرپروژهٔ Motion است.
 
 ## ۲) اصلاحات بین‌پروژه‌ای
@@ -499,3 +499,24 @@ pushِ اولِ این دور (`4ccf6799`) سه job را قرمز کرد: `commi
 - **دروازهٔ جدید `scripts/verify.mjs`:** فرمان‌ها را مستقیم از `ci.yml` می‌خواند (بدون کپی، پس انحراف ندارد)، هر بلوک `run:` را مثل GitHub با `bash -eo pipefail` در `working-directory` همان job اجرا می‌کند، jobهای سراسری را همیشه و jobهای پروژه را فقط با تغییرِ پوشه یا تعریفشان. ابزارِ غایب = skipِ قابل‌دیدن (`--strict` ردش می‌کند)؛ `fjcod-e2e` فقط با `--full`. jobی که دامنه‌اش تشخیص‌پذیر نباشد دروازه را با exit 2 می‌شکند.
 - **نگهبان:** `tests/test_verify_gate.py` (۴ تست): هر job ci.yml پوشش داده شده، تعدادِ stepهای استخراج‌شده با `run:`های فایل برابر است، jobهای سراسری همیشه انتخاب می‌شوند، دامنه‌ها پوشه‌های واقعی‌اند. تست‌های ریشه: **۱۸۴**.
 - **هوکِ pre-push نصب نشد:** فعال‌کردنِ خودکارِ اجرای کد روی push به اجازهٔ مالک نیاز دارد؛ دروازه فعلاً دستی است (`node scripts/verify.mjs` پیش از هر push).
+
+## ۱۸) لاگ جریان — ۲۰۲۶-۱۲-۲۹ (ممیزی عمیق: advisory بحرانیِ سه اپ + شش سخت‌سازیِ کد)
+
+گزارش کامل با شاهد هر یافته: [`docs/AUDIT_DEEP_2026-12-29.md`](docs/AUDIT_DEEP_2026-12-29.md).
+
+- **سه اپ با advisory بحرانیِ vite** (`GHSA-p4f5-76q4-ffq7`): `lithos` 6.4.5→**6.4.6**، `bison-brand-book` 6.4.5→**6.4.6**، `fjcod` 7.3.7→**7.3.8**. این‌ها job `dependencies` در `security.yml` (`npm audit --audit-level=high`) را قرمز می‌کردند. `parse5` (high، از `jsdom`) با override به **8.1.1**، `semver` به **6.3.2**/**7.8.6**، و Remotion Motion Study به **4.0.552** رسید. `npm audit --package-lock-only` روی هر شش lockfile الان **۰** است.
+- **هرمس:** هدرهای امنیتی روی همهٔ پاسخ‌ها (`SECURITY_HEADERS`؛ عمداً بدون `script-src` و بدون `microphone=()` تا اپ و دکمهٔ ویس نشکند) · محدودیت نرخِ ورودِ per-client با `cf-connecting-ip` (۴۰/۱۰ دقیقه، fail-open) · `verifyPassword` که برای نام کاربریِ ناموجود هم PBKDF2 را اجرا می‌کند (بستنِ اوراکلِ زمان) · `secretEqual` روی `setupKey`/`webhookSecret`/`HEALTH_KEY`/`appKey`. تست هرمس ۲۷۱→**۲۷۵** (worker ۸۳→**۸۷**).
+- **لیتوس:** HSTS + CSP + COOP در `vercel.json` و تست نگهبان در `tests/dashboard.test.mjs`؛ تست ۱۶→**۱۷**.
+- **مِتاکد:** `redirect:'error'` در پروکسی تا یک هاستِ allowlistشده نتواند درخواستِ سرور را به آدرس دیگر ببرد؛ تست ۱۰۹→**۱۱۰**.
+- **بهداشت:** `.secrets.tmp.json` به `.gitignore` و `session-start.sh` از `npm install --no-package-lock` به `npm ci` (چون lockfile لیتوس متعهد است و همان vite audited را پین می‌کند).
+- **گیت‌ها:** discover ⇒ **۲۰۷/۲۰۷** (با تست تازهٔ گیتِ venv) · hermes **۲۷۵/۲۷۵** · psk **۶۶/۶۶** · lithos **۱۷/۱۷** · bison **۲۴/۲۴** · fjcod typecheck+**۴۵/۴۵**+build · infinity **۱۱۰/۱۱۰**+`check.mjs` پاک · motion typecheck+**۶/۶** · viking-team **۱۵/۱۵** · sync/links/quality/provenance/mobile-index همه current · SBOM بازتولید شد (۳۶۹ بسته + ۵ اپ).
+- **باز (نیازمند مالک/استیجینگ):** هشِ رمزهای تیمی در `hermes/users.mjs` · هشِ شمارهٔ تلفنِ مدیر رزرو · تریگرِ سقفِ پنج عضو وایکینگ هنگام تغییر ایمیل در ظرفیت کامل (پچ در گزارش، اجرا نشده چون Postgres در محیط نیست) · احراز هویتِ سمت کلاینت `fjcod` (همان P0) · `TODO(verify)` باتن Buffer.
+- **NOT RUN:** CI روی GitHub · `fjcod-e2e` (Chromium) · gitleaks/semgrep/bandit/zizmor (نصب نیستند؛ جای‌گزین‌های بدون وابستگی سبز بودند) · هر سرویس زنده.
+
+**دور دوم همان روز — همهٔ ابزارها نصب و اجرا شدند:**
+- `python3 -m venv .venv` + `pip install semgrep bandit detect-secrets zizmor shellcheck-py pgserver pytest`؛ `bash scripts/audit/run_scans.sh` ⇒ **failures: 0 · tool missing: 0 · local audit clean** (هفت گیت). `shellcheck -S warning` روی اسکریپت‌های هرمس ⇒ exit 0.
+- **یافتهٔ تازه از گیتِ تازه‌فعال:** `detect-secrets` هشت «Hex High Entropy» را قرمز می‌کرد؛ همه SHA کامیت در `artifacts/**` و `integrations/open-design/integration.json` بودند. همان‌ها با `hashed_secret` در `.secrets.baseline` بازبینی و «غیرراز» ثبت شدند (بدون استثنا کردن پوشه از اسکن)؛ hook ⇒ exit 0.
+- **استیجینگ واقعی (PostgreSQL):** با `pgserver` (باینری واقعی PG) + شبیه‌سازی `auth.jwt()`/`storage.*`/نقش‌ها، همان `viking-team/sql/*.sql` اجرا شد. باگ سقف پنج عضو در تغییر ایمیل **بازتولید شد** (۲۳۵۱۴)، تریگر با `prior_email` رفع شد، و `viking-team/tests/test_sql_staging.py` با **۸ تست واقعی** (سقف، بازفعال‌سازی، RLS خواندن/نوشتن، باکت `trips/`) سبز شد؛ تست جهش با SQL قدیمی قرمز می‌شود.
+- **اجرای واقعی Worker هرمس:** `wrangler dev` (workerd، KV و DO محلی) — هدرهای امنیتی روی `/health`، `/app`، `/trip`؛ `POST /telegram` بدون سکرت ۴۰۳؛ و **۴۰×۴۰۱ سپس ۴۲۹ با `Retry-After`** برای ۴۱ تلاش ورود از یک IP، در حالی که IP دوم ۴۰۱ می‌گیرد. (binding `AI` بدون توکن کلادفلر بالا نمی‌آمد؛ یک config موقت بدون `[ai]` استفاده و پاک شد.)
+- `orchestrator`: pytest **۲۱ passed / ۳ skipped** + `node --test` **۱۴/۱۴**.
+- **بلاک‌های واقعی (با شاهد):** `gitleaks` و `deno` (دامنهٔ `release-assets.githubusercontent.com` در allowlist نیست)، `playwright install chromium` (`Download failure`)، و قواعد رجیستری Semgrep (`semgrep.dev`) — به‌جای skipِ خاموش، در گزارش با پیام خطا ثبت شدند.

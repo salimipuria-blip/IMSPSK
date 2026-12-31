@@ -67,5 +67,5 @@ python3 -m unittest discover -s tests     # باید دقیقاً ۲ تست قر
 اندازه‌گیریِ واقعی در **۲۰۲۶-۱۰-۲۰** — این بخش با نگهبانِ `tests/test_status_counters.py` قفل است: هر عدد از منبعِ canonicalِ خودش در ریپو بازخوانی می‌شود، پس عددِ کهنه یا جابه‌جاییِ واژه قرمز می‌شود. بخش‌های تاریخ‌دارِ پایین/بالای همین سند snapshotِ همان دورند و دست نمی‌خورند (بندِ ۷ «قواعد مشترک»).
 
 - `node --test viking-team/tests/*.test.mjs` ⇒ **۱۱ تست نود**.
-- `python3 -m unittest discover -s viking-team/tests` ⇒ **۱۵ تست پایتون**.
+- `python3 -m unittest discover -s viking-team/tests` ⇒ **۲۳ تست پایتون** (۱۵ قرارداد SQL/کلاینت + ۸ تستی که همان SQL را روی PostgreSQL واقعی اجرا می‌کنند؛ بدون بستهٔ `pgserver` آن هشت تست skip می‌شوند).
 - **NOT RUN:** اجرای SQL/RLS روی Supabase واقعی، ساختِ مدیرِ اول، Confirm email و تست روی دستگاهِ واقعی.
