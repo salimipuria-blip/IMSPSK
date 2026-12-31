@@ -43,6 +43,7 @@ PROJECTS = {
         "docs/directives/10-viking-content-renderer.md",
     ),
     "mobile": ("mobile/PROGRESS.md", "mobile/README.md", "docs/directives/11-mobile-console.md"),
+    "infinity": ("infinity-mega-skill/PROGRESS.md", "infinity-mega-skill/README.md", "docs/directives/13-infinity-mega-skill.md"),
 }
 
 
@@ -91,7 +92,7 @@ class ProjectDocumentationTests(unittest.TestCase):
         self.assertEqual(counts["skills"], len(router_index["skills"]))
         self.assertEqual(counts["incomplete_skills"], 0)
         self.assertEqual(counts["routable_skills"], counts["skills"] - counts["incomplete_skills"])
-        self.assertEqual(len(project_skills), 18)
+        self.assertEqual(len(project_skills), 45)
         self.assertEqual(len(github_index), 2946)
 
         docs = {

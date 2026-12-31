@@ -89,6 +89,12 @@ class HealthCheckTests(unittest.TestCase):
             'orchestrator/scripts/audit/check_repository_contract.py',
             'viking-team/team/index.html', 'viking-team/team/styles.css',
             'viking-team/team/app.js',
+            # 2026-11-04 audit baseline: the health check now also requires the
+            # licence/security baseline and runs the audit contract.
+            'LICENSE', 'SECURITY.md', 'CHANGELOG.md', 'THIRD-PARTY-NOTICES.md',
+            '.github/workflows/security.yml', 'tests/test_audit_contract.py',
+            'psk/api/_limits.mjs', 'psk/tests/limits.test.mjs',
+            'lithos/package-lock.json',
         ]
         for name in files:
             file = self.root / name
@@ -400,7 +406,13 @@ class NormalizationConfigTests(unittest.TestCase):
         jobs = set(re.findall(r'^  ([\w-]+):\n    runs-on:', ci, re.MULTILINE))
         self.assertEqual(jobs, {'repo-health', 'psk', 'lithos', 'router', 'fjcod', 'fjcod-e2e',
                                 'bison-brand-book', 'viking-team', 'viking-motion',
-                                'orchestrator', 'hermes', 'commit-identity'})
+                                'orchestrator', 'hermes', 'commit-identity', 'infinity'})
+        # infinity ships no runtime dependency, so its job has to prove the contract and the suite itself.
+        infinity = ci.split('\n  infinity:\n')[1].split('\n  fjcod:\n')[0]
+        self.assertIn('node tools/check.mjs', infinity)
+        self.assertIn('npm install --no-save --no-audit --no-fund jsdom', infinity)
+        self.assertIn('npm test', infinity)
+        self.assertIn('node tools/make_zip.mjs', infinity)
         health = ci.split('\n  repo-health:\n')[1].split('\n  psk:\n')[0]
         self.assertIn('bash scripts/repo_health_check.sh', health)
         self.assertNotIn('secrets.', health)

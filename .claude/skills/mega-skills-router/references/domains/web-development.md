@@ -1,6 +1,6 @@
 # web-development
 
-Skills: 1800
+Skills: 1802
 
 - `1688-product-detail` → `library/github-skills/1688-product-detail/SKILL.md`
 - `2slides-ppt-generator` → `library/github-skills/2slides-ppt-generator/SKILL.md`
@@ -1176,6 +1176,7 @@ Skills: 1800
 - `open-notebook` → `library/github-skills/open-notebook/SKILL.md`
 - `openalex` → `library/github-skills/openalex/SKILL.md`
 - `openapi-spec-generator` → `library/github-skills/openapi-spec-generator/SKILL.md`
+- `opencode-codespaces-direct-access` → `library/skills/opencode-codespaces-direct-access/SKILL.md`
 - `opencode-delegate` → `library/github-skills/opencode-delegate/SKILL.md`
 - `openshift` → `library/github-skills/openshift/SKILL.md`
 - `opentrons-integration` → `library/github-skills/opentrons-integration/SKILL.md`
@@ -1285,6 +1286,7 @@ Skills: 1800
 - `protect-mcp-setup` → `library/github-skills/protect-mcp-setup/SKILL.md`
 - `protobuf-grpc-api-review` → `library/github-skills/protobuf-grpc-api-review/SKILL.md`
 - `prototype` → `library/github-skills/prototype/SKILL.md`
+- `publish-space-public-link` → `library/skills/publish-space-public-link/SKILL.md`
 - `publish-to-pages` → `library/github-skills/publish-to-pages/SKILL.md`
 - `pufferlib` → `library/github-skills/pufferlib/SKILL.md`
 - `pulse` → `library/github-skills/pulse/SKILL.md`

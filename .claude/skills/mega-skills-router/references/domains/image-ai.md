@@ -1,6 +1,6 @@
 # image-ai
 
-Skills: 117
+Skills: 118
 
 - `academy-watermark-planner` → `psk/data/skills/academy-watermark-planner/SKILL.md`
 - `ai-image-generation-studio` → `library/github-skills/ai-image-generation-studio/SKILL.md`
@@ -80,6 +80,7 @@ Skills: 117
 - `nuts-palette-generator` → `psk/data/skills/nuts-palette-generator/SKILL.md`
 - `people-photo-consent-fa` → `psk/data/skills/people-photo-consent-fa/SKILL.md`
 - `persian-calligraphy-art` → `psk/data/skills/persian-calligraphy-art/SKILL.md`
+- `photo-grounded-image-editing` → `library/skills/photo-grounded-image-editing/SKILL.md`
 - `photo-package-addon` → `psk/data/skills/photo-package-addon/SKILL.md`
 - `photo-print-sizing-guide` → `psk/data/skills/photo-print-sizing-guide/SKILL.md`
 - `photo-restoration-workflow` → `psk/data/skills/photo-restoration-workflow/SKILL.md`

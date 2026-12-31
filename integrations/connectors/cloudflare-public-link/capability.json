@@ -1,0 +1,39 @@
+{
+  "id": "connector.cloudflare-public-link",
+  "name": "custom.cloudflare_public_link",
+  "kind": "connector",
+  "scope": "global",
+  "owner": "imspsk-global",
+  "consumers": [
+    "*"
+  ],
+  "imspsk_target": "integrations/connectors/cloudflare-public-link",
+  "status": "connected",
+  "version": "1.0.0",
+  "license": "Owner-controlled (IMSPSK global capability; no third-party redistribution grant)",
+  "connection": {
+    "adapter_path": "integrations/connectors/cloudflare-public-link",
+    "adapter_present": true,
+    "registry_registered": true,
+    "branch": "feat/global-capability-registry-production",
+    "pull_request": "https://github.com/salimipuria-blip/IMSPSK/pull/199"
+  },
+  "production": {
+    "ready": true,
+    "gate": "PASS",
+    "blockers_fa": [],
+    "security_controls": [
+      "اعتبارنامه فقط در خزانه امن",
+      "بدون راز در IMSPSK عمومی",
+      "هزینه و تغییر حساب نیازمند تأیید صریح جدا"
+    ]
+  },
+  "evidence": {
+    "checked_at": "2026-12-29T01:50:00+03:30",
+    "result": "PASS",
+    "summary_fa": "Cloudflare connected و whoami فقط‌خواندنی موفق؛ اسکوپ نوشتن ادعا نمی‌شود",
+    "artifact": "integrations/global-registry/evidence/2026-12-29.json"
+  },
+  "notes_fa": "کانکتور سراسری است؛ اعتبارنامه فقط در خزانه امن می‌ماند و هرگز وارد IMSPSK عمومی نمی‌شود.",
+  "doc_sha256": "02722abe4862be4004b7e4029f83206f391d317ee1cf8a654d369fd1416332ee"
+}

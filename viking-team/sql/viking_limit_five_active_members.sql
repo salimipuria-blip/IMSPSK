@@ -8,12 +8,22 @@ security invoker
 set search_path = ''
 as $$
 declare active_other_members integer;
+        prior_email text;
 begin
   if new.active then
     perform pg_catalog.pg_advisory_xact_lock(2026, 5);
+    -- Before an UPDATE the row still carries its old email, so counting every row whose email
+    -- differs from the new one counted the row being renamed as *another* member: a rename of an
+    -- active member failed with 23514 whenever the team was already full (reproduced on a local
+    -- PostgreSQL 16 with this exact schema; see tests/test_sql_staging.py).
+    if tg_op = 'UPDATE' then
+      prior_email := old.email;
+    end if;
     select count(*) into active_other_members
     from public.viking_team_members
-    where active is true and email <> new.email;
+    where active is true
+      and email <> new.email
+      and email is distinct from prior_email;
     if active_other_members >= 5 then
       raise exception 'Viking team is limited to five active members' using errcode = '23514';
     end if;

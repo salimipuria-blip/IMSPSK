@@ -1,0 +1,43 @@
+{
+  "id": "runtime.openmausbot",
+  "name": "OpenMausBot",
+  "kind": "runtime",
+  "scope": "global",
+  "owner": "imspsk-global",
+  "consumers": [
+    "*"
+  ],
+  "imspsk_target": "integrations/openmausbot",
+  "status": "connected",
+  "version": "0.1.221+2675e0924c99",
+  "license": "Apache-2.0",
+  "connection": {
+    "adapter_path": "integrations/openmausbot",
+    "adapter_present": true,
+    "registry_registered": true,
+    "branch": "feat/global-capability-registry-production",
+    "pull_request": "https://github.com/salimipuria-blip/IMSPSK/pull/199"
+  },
+  "production": {
+    "ready": false,
+    "gate": "PARTIAL",
+    "blockers_fa": [
+      "بیلد یکپارچه رسمی پاس نشده: تایپ‌چک چهار بخش جدا خروج ۰ ولی tsc سرور کامل OOM خروج ۱۳۷ در سلول ۶ گیگابایتی؛ ماشین/CI پرحافظه‌تر لازم است.",
+      "نسخه محلی از سر شاخه اصلی عقب است و متن ساده تنظیمات بالادستی یکپارچه‌سازی خزانه رمزنگاری‌شده را ندارد.",
+      "مدل/حساب معتبر بدون هزینه و میزبان همیشه‌روشن اثبات نشده است؛ Full Access نباید فعال شود."
+    ],
+    "security_controls": [
+      "فقط loopback یا پشت احراز",
+      "بدون عمومی‌کردن بدون احراز",
+      "بدون راز در IMSPSK عمومی",
+      "توقف امن و پشتیبان پیش از ارتقا"
+    ]
+  },
+  "evidence": {
+    "checked_at": "2026-12-29T03:45:00+03:30",
+    "result": "PARTIAL",
+    "summary_fa": "قفل ask و 0600 و ۶۰ تست approval پاس؛ خزانه رمزنگاری‌شده آماده و تست‌شده ولی یکپارچه‌سازی بالادستی نشده",
+    "artifact": "integrations/global-registry/evidence/2026-12-29.json"
+  },
+  "notes_fa": "نصب ایزوله محلی؛ در رجیستری IMSPSK ثبت نشده."
+}

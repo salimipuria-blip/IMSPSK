@@ -1,0 +1,12 @@
+{
+  "JCODEMUNCH_SHARE_SAVINGS": "0",
+  "JCODEMUNCH_PERF_TELEMETRY": "0",
+  "JCODEMUNCH_TOKENIZER_DOWNLOAD": "0",
+  "JCODEMUNCH_USE_AI_SUMMARIES": "false",
+  "JCODEMUNCH_SUMMARIZER_PROVIDER": "none",
+  "JCODEMUNCH_ALLOW_PAID_SUMMARIES": "0",
+  "JCODEMUNCH_ALLOW_REMOTE_SUMMARIZER": "0",
+  "JCODEMUNCH_TRANSPORT": "stdio",
+  "DO_NOT_TRACK": "1",
+  "_note_fa": "HOME و CODE_INDEX_PATH ایزوله per-project؛ کلیدهای API از env حذف شوند؛ embeddings و خلاصه‌ساز AI خاموش بمانند چون کد را بیرون می‌فرستند. مجوز Dual-Use: استفاده تجاری/درآمدزا بدون مجوز پولی NO-GO."
+}

@@ -1,0 +1,41 @@
+{
+  "id": "project.openkilo",
+  "name": "openkilo",
+  "kind": "project",
+  "scope": "global",
+  "owner": "imspsk-global",
+  "consumers": [
+    "*"
+  ],
+  "imspsk_target": "integrations/openkilo",
+  "status": "connected",
+  "version": "1.0.0 (no tag; pinned HEAD SHA c665a59cdd57bab0187a5093484ae35ed5849912)",
+  "license": "MIT",
+  "connection": {
+    "adapter_path": "integrations/openkilo",
+    "adapter_present": true,
+    "registry_registered": true,
+    "branch": "feat/global-capability-registry-production",
+    "pull_request": "https://github.com/salimipuria-blip/IMSPSK/pull/199"
+  },
+  "production": {
+    "ready": true,
+    "gate": "PASS",
+    "blockers_fa": [],
+    "security_controls": [
+      "فقط loopback یا پشت احراز",
+      "داده حساس به provider رایگان ارسال نشود",
+      "بدون هزینه/حذف/مرج/دیپلوی بدون تأیید جدا",
+      "اسکوپ PASS: هزینه صفر، بهترین‌کوشش، فقط داده غیرحساس، fallback و سقف نرخ محلی",
+      "راز و داده حساس هرگز به Kilo ارسال نشود؛ پرامپت احتمالاً لاگ می‌شود",
+      "SLA و سهمیه تضمینی جزو این PASS نیست"
+    ]
+  },
+  "evidence": {
+    "checked_at": "2026-12-29T03:45:00+03:30",
+    "result": "PASS",
+    "summary_fa": "tsc خروج ۰؛ تست مصنوعی fallback و سقف نرخ و نگهبان راز و قطع‌کن مدار و کش کهنه پاس؛ چت زنده ۴۸۲ مدل و ۱۹ رایگان با پاسخ OK و هزینه صفر؛ PASS فقط در اسکوپ هزینه صفر، بهترین‌کوشش و داده غیرحساس",
+    "artifact": "integrations/global-registry/evidence/2026-12-29.json"
+  },
+  "notes_fa": "نصب/اجرای ایزوله محلی؛ هنوز به رجیستری سراسری IMSPSK وصل نشده و مصرف‌کننده خاصی مالکش نیست."
+}
