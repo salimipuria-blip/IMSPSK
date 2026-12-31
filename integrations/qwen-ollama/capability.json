@@ -1,0 +1,42 @@
+{
+  "id": "runtime.qwen-ollama",
+  "name": "Qwen Code + Ollama",
+  "kind": "runtime",
+  "scope": "global",
+  "owner": "imspsk-global",
+  "consumers": [
+    "*"
+  ],
+  "imspsk_target": "integrations/qwen-ollama",
+  "status": "connected",
+  "version": "Qwen Code 0.33.1 / Ollama 0.40.26",
+  "license": "Apache-2.0 / MIT",
+  "connection": {
+    "adapter_path": "integrations/qwen-ollama",
+    "adapter_present": true,
+    "registry_registered": true,
+    "branch": "feat/global-capability-registry-production",
+    "pull_request": "https://github.com/salimipuria-blip/IMSPSK/pull/199"
+  },
+  "production": {
+    "ready": false,
+    "gate": "PARTIAL",
+    "blockers_fa": [
+      "مدل 1.5B برای کار ایجنتی آزاد قابل اتکا نیست و مدل 3B/7B با RAM این ماشین و کار موازی جا نمی‌شود.",
+      "سرور همیشه‌روشن رایگان و بدون کارت اثبات نشده است."
+    ],
+    "security_controls": [
+      "فقط loopback یا پشت احراز",
+      "بدون عمومی‌کردن بدون احراز",
+      "بدون راز در IMSPSK عمومی",
+      "توقف امن و پشتیبان پیش از ارتقا"
+    ]
+  },
+  "evidence": {
+    "checked_at": "2026-12-29T03:45:00+03:30",
+    "result": "PARTIAL",
+    "summary_fa": "تست سرتاسری loopback و هارنس ساخت‌یافته JSON با راستی‌آزمایی قطعی پاس؛ گارد bind غیر-loopback بدون توکن رد می‌کند",
+    "artifact": "integrations/global-registry/evidence/2026-12-29.json"
+  },
+  "notes_fa": "تست P0 ایزوله؛ ثبت سراسری نشده."
+}

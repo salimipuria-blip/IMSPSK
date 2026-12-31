@@ -76,5 +76,6 @@ bash scripts/audit/run_scans.sh          # همهٔ گیت‌ها + خروجی �
 ```
 
 * گزارش کامل اصلاحات: [`docs/AUDIT_REMEDIATION_2026-11-04.md`](docs/AUDIT_REMEDIATION_2026-11-04.md)
+* ممیزی عمیق ۲۰۲۶-۱۲-۲۹ (advisoryهای وابستگی + سخت‌سازی هرمس/لیتوس): [`docs/AUDIT_DEEP_2026-12-29.md`](docs/AUDIT_DEEP_2026-12-29.md)
 * سیاست گزارش آسیب‌پذیری: [`SECURITY.md`](SECURITY.md)
 * مجوز و متون شخص ثالث: [`LICENSE`](LICENSE)، [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md)

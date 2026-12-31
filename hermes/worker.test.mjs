@@ -1,9 +1,9 @@
 // node --test hermes/  (Node 20+, no dependencies)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import worker, { webhookSecret, appKey, setupKey, chunks, MODELS, CF_MODELS } from './worker.mjs';
+import worker, { webhookSecret, appKey, setupKey, secretEqual, chunks, MODELS, CF_MODELS } from './worker.mjs';
 import { imageRequest, sizeFor, IMAGE_MODEL } from './image.mjs';
-import { hashPassword } from './auth.mjs';
+import { hashPassword, verifyPassword } from './auth.mjs';
 import { USERS } from './users.mjs';
 import { loadLog, loadNotes, addNote, appendTurn, archiveAndClear, clearNotes } from './memory.mjs';
 
@@ -316,6 +316,55 @@ test('team login: wrong password is refused, then too many tries are throttled',
   assert.equal((await loginAs(env, 'ghost', 'nope')).status, 401);
   for (let i = 0; i < 8; i++) await loginAs(env, 'tester', 'nope');
   assert.equal((await loginAs(env, 'tester', 'pass-1234')).status, 429);
+});
+
+test('login is throttled per client, so one client cannot spray many usernames', async () => {
+  const env = baseEnv();
+  const attempt = (name, ip) => worker.fetch(new Request('https://x.workers.dev/api/login', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'cf-connecting-ip': ip },
+    body: JSON.stringify({ username: name, password: 'nope' }),
+  }), env, {});
+  for (let i = 0; i < 40; i += 1) assert.equal((await attempt(`spray-${i}`, '203.0.113.9')).status, 401);
+  const limited = await attempt('spray-final', '203.0.113.9');
+  assert.equal(limited.status, 429);
+  assert.ok(Number(limited.headers.get('retry-after')) > 0);
+  // The window is per client: a second address still reaches the per-account check.
+  assert.equal((await attempt('spray-final', '198.51.100.7')).status, 401);
+});
+
+test('every response carries framing, sniffing and transport headers', async () => {
+  const env = baseEnv();
+  for (const path of ['/', '/app', '/trip', '/manifest.webmanifest', '/icon.svg']) {
+    const res = await worker.fetch(new Request(`https://hermes.example.workers.dev${path}`), env, {});
+    assert.equal(res.headers.get('x-frame-options'), 'DENY', path);
+    assert.equal(res.headers.get('x-content-type-options'), 'nosniff', path);
+    assert.match(res.headers.get('content-security-policy') || '', /frame-ancestors 'none'/, path);
+    assert.equal(res.headers.get('referrer-policy'), 'no-referrer', path);
+  }
+  const forbidden = await post(env, message('hi'), 'wrong');
+  assert.equal(forbidden.headers.get('x-frame-options'), 'DENY');
+  assert.equal(forbidden.headers.get('x-content-type-options'), 'nosniff');
+});
+
+test('secretEqual accepts only an exact match and never short-circuits on a shared prefix', () => {
+  assert.equal(secretEqual('abc123', 'abc123'), true);
+  assert.equal(secretEqual('abc123', 'abc124'), false);
+  assert.equal(secretEqual('abc', 'abcd'), false);
+  assert.equal(secretEqual(undefined, ''), true); // both normalize to the empty string
+  assert.equal(secretEqual(undefined, 'x'), false);
+});
+
+test('an unknown username still pays the password derivation, so login is not a username oracle', async () => {
+  const calls = [];
+  const derive = async (password, salt) => { calls.push({ password, salt }); return await hashPassword(password, salt); };
+  const missing = await verifyPassword('nope', null, derive);
+  assert.equal(missing.ok, false);
+  assert.equal(calls.length, 1, 'PBKDF2 must run even for a username that does not exist');
+  assert.equal(typeof calls[0].salt, 'string');
+  const real = { salt: 's', hash: await hashPassword('right-pass', 's') };
+  assert.deepEqual((await verifyPassword('right-pass', real, derive)).ok, true);
+  assert.deepEqual((await verifyPassword('wrong-pass', real, derive)).ok, false);
 });
 
 test('team member chats with private memory and a personal system prompt', async () => {
