@@ -38,6 +38,20 @@ async function sign(env, data) {
   return hex(await crypto.subtle.sign('HMAC', key, enc.encode(data)));
 }
 
+// A salt used when the username does not exist, so the derivation below still costs one PBKDF2 round.
+const TIMING_SALT = 'hermes-timing-equalizer-v1';
+
+/**
+ * Verify a password against an account record. The derivation runs even when the account is
+ * missing: skipping PBKDF2 made "no such user" measurably faster than "wrong password", which
+ * turns the login form into a username oracle. `derive` is injectable so a test can prove the
+ * call happens without paying for 100k iterations.
+ */
+export async function verifyPassword(password, acc, derive = hashPassword) {
+  const hash = await derive(String(password || ''), acc && acc.salt ? acc.salt : TIMING_SALT);
+  return { hash, ok: Boolean(acc && acc.hash && sameText(hash, acc.hash)) };
+}
+
 // Returns { token, user } or { error, status }.
 export async function login(env, username, password) {
   username = String(username || '').trim().toLowerCase();
@@ -46,7 +60,7 @@ export async function login(env, username, password) {
   const fails = env.MEMORY ? Number(await env.MEMORY.get(failKey)) || 0 : 0;
   if (fails >= MAX_FAILS) return { error: 'تلاش زیاد بود. ۱۵ دقیقهٔ دیگر دوباره امتحان کن.', status: 429 };
   const acc = await account(env, username);
-  const ok = acc && sameText(await hashPassword(password, acc.salt), acc.hash);
+  const { ok } = await verifyPassword(password, acc);
   if (!ok) {
     if (env.MEMORY) await env.MEMORY.put(failKey, String(fails + 1), { expirationTtl: 900 });
     return { error: 'نام کاربری یا رمز اشتباه است.', status: 401 };
@@ -81,5 +95,16 @@ export async function changePassword(env, username, oldPassword, newPassword) {
   }
   const salt = hex(crypto.getRandomValues(new Uint8Array(16)));
   await env.MEMORY.put(`pw:${username}`, JSON.stringify({ salt, hash: await hashPassword(newPassword, salt) }));
-  return { ok: true };
+  // A self-service password change must sign every existing session out — the same
+  // promise resetPassword in accounts.mjs makes. Until 2026-11-04 only `pw:` was
+  // written here, so a token stolen before the rotation kept working for up to
+  // SESSION_DAYS after the password had already changed.
+  const rec = (await env.MEMORY.get(`acct:${username}`, 'json')) || {};
+  rec.validAfter = Date.now();
+  await env.MEMORY.put(`acct:${username}`, JSON.stringify(rec));
+  // The caller's own session keeps working: hand back a token issued after the cut-off
+  // (issuedAt >= validAfter, because exp is computed after the bump).
+  const exp = Date.now() + SESSION_DAYS * 864e5;
+  const data = `${username}.${exp}`;
+  return { ok: true, token: `${data}.${await sign(env, data)}` };
 }

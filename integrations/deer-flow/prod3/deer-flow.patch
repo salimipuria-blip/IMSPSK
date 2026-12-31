@@ -1,0 +1,118 @@
+diff --git a/backend/packages/harness/deerflow/sandbox/security.py b~
+index 478016a..894490c 100644
+--- a/backend/packages/harness/deerflow/sandbox/security.py
++++ b~
+@@ -1,5 +1,7 @@
+ """Security helpers for sandbox capability gating."""
+ 
++import os
++
+ from deerflow.config import get_app_config
+ 
+ _LOCAL_SANDBOX_PROVIDER_MARKERS = (
+@@ -10,7 +12,7 @@ _LOCAL_SANDBOX_PROVIDER_MARKERS = (
+ LOCAL_HOST_BASH_DISABLED_MESSAGE = (
+     "Host bash execution is disabled for LocalSandboxProvider because it is not a secure "
+     "sandbox boundary. Switch to AioSandboxProvider for isolated bash access, or set "
+-    "sandbox.allow_host_bash: true only in a fully trusted local environment."
++    "sandbox.allow_host_bash: true and DEER_FLOW_ALLOW_HOST_BASH=1 only in a fully trusted local environment."
+ )
+ 
+ LOCAL_BASH_SUBAGENT_DISABLED_MESSAGE = (
+@@ -32,8 +34,18 @@ def uses_local_sandbox_provider(config=None) -> bool:
+     return sandbox_use.endswith(":LocalSandboxProvider") and "deerflow.sandbox.local" in sandbox_use
+ 
+ 
++HOST_BASH_ENV_ACK = "DEER_FLOW_ALLOW_HOST_BASH"
++
++
+ def is_host_bash_allowed(config=None) -> bool:
+-    """Return whether host bash execution is explicitly allowed."""
++    """Return whether host bash execution is explicitly allowed.
++
++    Fail-closed double opt-in for LocalSandboxProvider (which is not a
++    security boundary): the config flag alone is not enough, because config
++    files can be agent- or repo-writable. The operator must also set
++    ``DEER_FLOW_ALLOW_HOST_BASH=1`` in the process environment, which only
++    whoever launches the gateway controls.
++    """
+     if config is None:
+         config = get_app_config()
+ 
+@@ -42,4 +54,6 @@ def is_host_bash_allowed(config=None) -> bool:
+         return False
+     if not uses_local_sandbox_provider(config):
+         return True
+-    return bool(getattr(sandbox_cfg, "allow_host_bash", False))
++    if not bool(getattr(sandbox_cfg, "allow_host_bash", False)):
++        return False
++    return os.environ.get(HOST_BASH_ENV_ACK) == "1"
+diff --git a/backend/pyproject.toml b~
+index 7268d5b..5055397 100644
+--- a/backend/pyproject.toml
++++ b~
+@@ -110,6 +110,18 @@ default-groups = ["dev", "extensions"]
+ # the `openai[realtime]` or `slack-sdk[optional]` extras would conflict (they
+ # also cap websockets<16).
+ override-dependencies = ["websockets==16.0"]
++# Security-upgrade guardrails (2026-12-29): upgrading the OSV-flagged
++# packages must not silently pull breaking majors of unrelated libraries.
++# mcp 2.x renames McpError -> MCPError (breaks deerflow imports), anthropic
++# 2.x / langsmith 0.18 / boxlite 0.18 / soupsieve 4 / bracex 3 are untested
++# majors. Cap them until each is migrated and tested on its own.
++constraint-dependencies = [
++    "mcp<2",
++    "anthropic<1",
++    "langsmith<0.9",
++    "langchain-core<1.5",
++    "uuid-utils<1",
++]
+ 
+ [tool.uv.workspace]
+ members = ["packages/harness", "packages/extension-api"]
+diff --git a/backend/tests/test_local_bash_tool_loading.py b~
+index 60c79a9..4253897 100644
+--- a/backend/tests/test_local_bash_tool_loading.py
++++ b~
+@@ -35,6 +35,8 @@ def test_get_available_tools_hides_bash_for_default_local_sandbox(monkeypatch):
+ 
+ 
+ def test_get_available_tools_keeps_bash_when_explicitly_enabled(monkeypatch):
++    # Double opt-in: config flag + operator environment acknowledgement.
++    monkeypatch.setenv("DEER_FLOW_ALLOW_HOST_BASH", "1")
+     monkeypatch.setattr("deerflow.tools.tools.get_app_config", lambda: _make_config(allow_host_bash=True))
+     monkeypatch.setattr(
+         "deerflow.tools.tools.resolve_variable",
+diff --git a~ b~
+new file mode 100644
+index 0000000..01f76ac
+--- /dev/null
++++ b~
+@@ -0,0 +1,27 @@
++"""Regression: config flag alone must not enable host bash (fail-closed)."""
++from types import SimpleNamespace
++
++from deerflow.sandbox.security import is_host_bash_allowed
++
++LOCAL = "deerflow.sandbox.local:LocalSandboxProvider"
++AIO = "deerflow.community.aio_sandbox:AioSandboxProvider"
++
++
++def _cfg(use, allow):
++    return SimpleNamespace(sandbox=SimpleNamespace(use=use, allow_host_bash=allow))
++
++
++def test_config_flag_alone_does_not_enable_host_bash(monkeypatch):
++    monkeypatch.delenv("DEER_FLOW_ALLOW_HOST_BASH", raising=False)
++    assert is_host_bash_allowed(_cfg(LOCAL, True)) is False
++
++
++def test_env_ack_plus_config_enables_host_bash(monkeypatch):
++    monkeypatch.setenv("DEER_FLOW_ALLOW_HOST_BASH", "1")
++    assert is_host_bash_allowed(_cfg(LOCAL, True)) is True
++    assert is_host_bash_allowed(_cfg(LOCAL, False)) is False
++
++
++def test_isolated_provider_unaffected(monkeypatch):
++    monkeypatch.delenv("DEER_FLOW_ALLOW_HOST_BASH", raising=False)
++    assert is_host_bash_allowed(_cfg(AIO, False)) is True
