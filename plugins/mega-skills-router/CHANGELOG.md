@@ -24,6 +24,27 @@ from could not see any commit history for `plugin.json` before `79f22db5` (2026-
 before 1.2.0 are therefore *not* reconstructed here — inventing entries would be worse than naming
 the gap. Each release below cites the document that evidences it.
 
+## [1.7.0] - 2026-12-30
+
+Eleven global-capability skills are now indexed and routable. Every query and flag from 1.6.0
+keeps working; the index simply carries more skills.
+
+### Added
+
+- Eleven curated skills under `library/skills/` (AREX 3.2/6.1/6.2, custom-connector setup and
+  website sign-in, garbled voice recovery, large item-by-item audit, motion design, OpenCode
+  Codespaces direct access, photo-grounded image editing and publish-space public link), joined
+  to `references/triggers.json`: **5,991 skills, 5,991 routable, 0 incomplete, 30,073 triggers**
+  across 15 domains, alongside 2,946 GitHub skills.
+
+### Changed
+
+- `scripts/report_skill_quality.py` regenerated for the 2,991-skill library (mean 71.9).
+- `mobile/build-index.py` regenerated to 5,991 routable skills and a new service-worker fingerprint.
+- The token-lean `--limit 5` routing workflow is unchanged; `scripts/sync_skill_library.py` still
+  prunes stale portable copies, and the 1.5.0 removal of `polis-protocol` and its `_licenses/`
+  notice stays in effect.
+
 ## [1.6.0] - 2026-12-08
 
 Sixteen curated design-system skills are now indexed and routable. Every query and flag from 1.5.0

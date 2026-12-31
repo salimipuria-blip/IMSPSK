@@ -1,0 +1,41 @@
+{
+  "id": "skillpack.cloudflare-security-audit-skill",
+  "name": "cloudflare-security-audit-skill",
+  "kind": "skillpack",
+  "scope": "global",
+  "owner": "imspsk-global",
+  "consumers": [
+    "*"
+  ],
+  "imspsk_target": "library/skills/cloudflare-security-audit-skill",
+  "status": "connected",
+  "version": "no declared version; pinned SHA ff8913ca900023b4b50b7d0db54fb9c321d7d29f",
+  "license": "MIT",
+  "connection": {
+    "adapter_path": "library/skills/cloudflare-security-audit-skill",
+    "adapter_present": true,
+    "registry_registered": true,
+    "branch": "feat/global-capability-registry-production",
+    "pull_request": "https://github.com/salimipuria-blip/IMSPSK/pull/199"
+  },
+  "production": {
+    "ready": false,
+    "gate": "PARTIAL",
+    "blockers_fa": [
+      "ممیزی کامل مدل‌محور هزینه‌دار است و با سقف هزینه صفر اجرا نمی‌شود.",
+      "۷ تست safe-git بالادستی VM یک‌بارمصرف بدون پوشش git سیستم می‌خواهد؛ گارد پیش‌بررسی تازه refusal را در همین محیط برقرار می‌کند ولی جای تست بالادستی را نمی‌گیرد."
+    ],
+    "security_controls": [
+      "فقط allowlist بازبینی‌شده و پین‌شده",
+      "بدون فعال‌سازی همگانی",
+      "بدون راز در IMSPSK عمومی"
+    ]
+  },
+  "evidence": {
+    "checked_at": "2026-12-29T03:45:00+03:30",
+    "result": "PARTIAL",
+    "summary_fa": "بخش قطعی رایگان پاس: advise/scan-deps در bwrap بدون شبکه و صفر فراخوان مدل، ۵۰۱/۵۰۱ تست قطعی و گارد پیش‌بررسی ۹ تست پاس",
+    "artifact": "integrations/global-registry/evidence/2026-12-29.json"
+  },
+  "notes_fa": "فقط allowlist بازبینی‌شده و پین‌شده مجاز است؛ فعال‌سازی همگانی ممنوع."
+}

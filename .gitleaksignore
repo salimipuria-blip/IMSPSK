@@ -1,0 +1,10 @@
+# Documented false positives in the PR #199 commit range (base..HEAD).
+# Both findings are 8-character fake test fixtures in
+# integrations/connectors/anymodel/prod3/test_connectors.py (a redact() input
+# and a mock chat-response secret_field), introduced in commit
+# 1421b1743cc6a2a352f8aed147ca04be3a77cfa7. They were never real credentials,
+# need no rotation, and at HEAD they are replaced with the allowlisted
+# test-example-token form. The generic-api-key rule stays ON; only these two
+# exact historical fingerprints are ignored. No new allowlist was added.
+1421b1743cc6a2a352f8aed147ca04be3a77cfa7:integrations/connectors/anymodel/prod3/test_connectors.py:generic-api-key:84
+1421b1743cc6a2a352f8aed147ca04be3a77cfa7:integrations/connectors/anymodel/prod3/test_connectors.py:generic-api-key:126

@@ -1,6 +1,6 @@
 # general
 
-Skills: 247
+Skills: 248
 
 - `academy-parser-pack` → `references/skills/academy-parser-pack/INSTRUCTIONS.md`
 - `access-review` → `references/skills/access-review/INSTRUCTIONS.md`
@@ -83,6 +83,7 @@ Skills: 247
 - `florist-purge-generator` → `references/skills/florist-purge-generator/INSTRUCTIONS.md`
 - `form-cro` → `references/skills/form-cro/INSTRUCTIONS.md`
 - `gamification-engine` → `references/skills/gamification-engine/INSTRUCTIONS.md`
+- `garbled-voice-message-recovery` → `references/skills/garbled-voice-message-recovery/INSTRUCTIONS.md`
 - `geo-citability` → `references/skills/geo-citability/INSTRUCTIONS.md`
 - `geo-crawlers` → `references/skills/geo-crawlers/INSTRUCTIONS.md`
 - `geo-proposal` → `references/skills/geo-proposal/INSTRUCTIONS.md`

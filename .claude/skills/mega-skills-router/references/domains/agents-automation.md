@@ -1,6 +1,6 @@
 # agents-automation
 
-Skills: 746
+Skills: 751
 
 - `13c-metabolic-flux` → `library/github-skills/13c-metabolic-flux/SKILL.md`
 - `academy-eval-analyzer` → `psk/data/skills/academy-eval-analyzer/SKILL.md`
@@ -55,6 +55,9 @@ Skills: 746
 - `api-integration-agent` → `psk/data/skills/api-integration-agent/SKILL.md`
 - `ara-rigor-reviewer` → `library/github-skills/ara-rigor-reviewer/SKILL.md`
 - `arbor` → `library/github-skills/arbor/SKILL.md`
+- `arex-3-2` → `library/skills/arex-3-2/SKILL.md`
+- `arex-6-1` → `library/skills/arex-6-1/SKILL.md`
+- `arex-6-2` → `library/skills/arex-6-2/SKILL.md`
 - `arize-evaluator` → `library/github-skills/arize-evaluator/SKILL.md`
 - `arize-prompt-optimization` → `library/github-skills/arize-prompt-optimization/SKILL.md`
 - `arize-trace` → `library/github-skills/arize-trace/SKILL.md`
@@ -174,6 +177,8 @@ Skills: 746
 - `cro-advisor` → `library/github-skills/cro-advisor/SKILL.md`
 - `crossframe-suite` → `library/github-skills/crossframe-suite/SKILL.md`
 - `cursor-delegate` → `library/github-skills/cursor-delegate/SKILL.md`
+- `custom-connector-setup` → `library/skills/custom-connector-setup/SKILL.md`
+- `custom-connector-website-signin` → `library/skills/custom-connector-website-signin/SKILL.md`
 - `customer-billing-ops` → `library/github-skills/customer-billing-ops/SKILL.md`
 - `customer-support-agent-fa` → `psk/data/skills/customer-support-agent-fa/SKILL.md`
 - `daily-focus-board` → `library/github-skills/daily-focus-board/SKILL.md`
