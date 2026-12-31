@@ -1,0 +1,41 @@
+{
+  "id": "project.nextchat",
+  "name": "NextChat",
+  "kind": "project",
+  "scope": "global",
+  "owner": "imspsk-global",
+  "consumers": [
+    "*"
+  ],
+  "imspsk_target": "integrations/nextchat",
+  "status": "connected",
+  "version": "commit:1d3dc3315129",
+  "license": "MIT",
+  "connection": {
+    "adapter_path": "integrations/nextchat",
+    "adapter_present": true,
+    "registry_registered": true,
+    "branch": "feat/global-capability-registry-production",
+    "pull_request": "https://github.com/salimipuria-blip/IMSPSK/pull/199"
+  },
+  "production": {
+    "ready": false,
+    "gate": "PARTIAL",
+    "blockers_fa": [
+      "۲۶ رکورد OSV خود next 14.2.35 باقی است؛ اصلاح در Next 15.5.28/16.4.1 و مهاجرت major جدا می‌خواهد؛ تا آن زمان فقط loopback یا پشت احراز.",
+      "سهمیه مدل رایگان Kilo و حریم پرامپت نزد provider؛ داده حساس ارسال نشود."
+    ],
+    "security_controls": [
+      "فقط loopback یا پشت احراز",
+      "داده حساس به provider رایگان ارسال نشود",
+      "بدون هزینه/حذف/مرج/دیپلوی بدون تأیید جدا"
+    ]
+  },
+  "evidence": {
+    "checked_at": "2026-12-29T03:45:00+03:30",
+    "result": "PARTIAL",
+    "summary_fa": "overrideهای پین‌شده رکوردهای OSV را از ۲۲۳ به ۲۶ رساند و build standalone کپی ایزوله خروج ۰ گرفت؛ چت رایگان و احراز محلی اثبات شد",
+    "artifact": "integrations/global-registry/evidence/2026-12-29.json"
+  },
+  "notes_fa": "نصب/اجرای ایزوله محلی؛ هنوز به رجیستری سراسری IMSPSK وصل نشده و مصرف‌کننده خاصی مالکش نیست."
+}

@@ -1,0 +1,15 @@
+{
+  "tool": "tool.context-mode",
+  "pinned_version": "2.2.24",
+  "proxy": "mcp-allowlist-proxy.mjs",
+  "allowlist": ["ctx_index", "ctx_search", "ctx_stats", "ctx_resume", "ctx_doctor"],
+  "locked": {
+    "ctx_execute": "arbitrary code execution on host; not a security sandbox",
+    "ctx_batch": "arbitrary command execution on host",
+    "ctx_upgrade": "self-modification; explicit human approval outside MCP only",
+    "ctx_purge": "data deletion; explicit human approval outside MCP only"
+  },
+  "ctx_index_constraints": ["no url fetch", "path must stay under CTX_ALLOWED_ROOT"],
+  "env": { "CONTEXT_MODE_REQUIRE_SECURITY": "1", "CONTEXT_MODE_DATA_DIR": "<isolated per-project dir>" },
+  "license_note_fa": "Elastic License 2.0؛ استفاده داخلی با بازبینی مجوز؛ عرضه hosted رقیب ممنوع؛ فعال‌سازی همگانی ممنوع"
+}

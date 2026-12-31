@@ -1,0 +1,41 @@
+{
+  "id": "skill.opencode-codespaces-direct-access",
+  "name": "opencode_codespaces_direct_access",
+  "kind": "skill",
+  "scope": "global",
+  "owner": "imspsk-global",
+  "consumers": [
+    "*"
+  ],
+  "imspsk_target": "library/skills/opencode-codespaces-direct-access",
+  "status": "connected",
+  "version": "1.0.0",
+  "license": "Owner-controlled (IMSPSK global capability; no third-party redistribution grant)",
+  "connection": {
+    "adapter_path": "library/skills/opencode-codespaces-direct-access",
+    "adapter_present": true,
+    "registry_registered": true,
+    "branch": "feat/global-capability-registry-production",
+    "pull_request": "https://github.com/salimipuria-blip/IMSPSK/pull/199"
+  },
+  "production": {
+    "ready": false,
+    "gate": "PARTIAL",
+    "blockers_fa": [
+      "چرخه واقعی خواب/بیداری Codespace، اعمال postStartCommand در ریپو و ورود مستقیم کاربر با پاسخ مدل در رابط خودش هنوز اثبات نشده و اجازه جدا می‌خواهد؛ شبیه‌سازی محلی جای آن را نمی‌گیرد."
+    ],
+    "security_controls": [
+      "allowlist پین‌شده",
+      "بدون راز در رجیستری عمومی",
+      "مصرف‌کننده فقط با شناسه و نسخه ارجاع می‌دهد"
+    ]
+  },
+  "evidence": {
+    "checked_at": "2026-12-29T03:45:00+03:30",
+    "result": "PARTIAL",
+    "summary_fa": "اسکریپت بازیابی سخت‌سازی شد: ۲۵ بررسی پاس، ۱۶ گارد خروج ۲، دو بیداری هم‌زمان دقیقاً یک started؛ چرخه واقعی Codespace اثبات نشده",
+    "artifact": "integrations/global-registry/evidence/2026-12-29.json"
+  },
+  "notes_fa": "در Muse سراسری فعال است؛ هنوز در IMSPSK ثبت نشده.",
+  "doc_sha256": "4374e50e0a69ebae75603229c2927dfef699c6e4dfcb742880cc8b042d0b6b1b"
+}

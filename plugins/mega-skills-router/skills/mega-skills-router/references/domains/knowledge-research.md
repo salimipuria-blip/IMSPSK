@@ -1,6 +1,6 @@
 # knowledge-research
 
-Skills: 329
+Skills: 330
 
 - `academy-audio-auditor` → `references/skills/academy-audio-auditor/INSTRUCTIONS.md`
 - `academy-audio-library` → `references/skills/academy-audio-library/INSTRUCTIONS.md`
@@ -168,6 +168,7 @@ Skills: 329
 - `joplin-notebook-importer` → `references/skills/joplin-notebook-importer/INSTRUCTIONS.md`
 - `json-schema-catalog-contract` → `references/skills/json-schema-catalog-contract/INSTRUCTIONS.md`
 - `kill-argument` → `references/skills/kill-argument/INSTRUCTIONS.md`
+- `large-item-by-item-audit` → `references/skills/large-item-by-item-audit/INSTRUCTIONS.md`
 - `latex-paper-conversion` → `references/skills/latex-paper-conversion/INSTRUCTIONS.md`
 - `latex-posters` → `references/skills/latex-posters/INSTRUCTIONS.md`
 - `linktree-link-hub` → `references/skills/linktree-link-hub/INSTRUCTIONS.md`

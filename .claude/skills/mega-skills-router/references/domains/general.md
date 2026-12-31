@@ -1,6 +1,6 @@
 # general
 
-Skills: 247
+Skills: 248
 
 - `academy-parser-pack` → `psk/data/skills/academy-parser-pack/SKILL.md`
 - `access-review` → `library/github-skills/access-review/SKILL.md`
@@ -83,6 +83,7 @@ Skills: 247
 - `florist-purge-generator` → `psk/data/skills/florist-purge-generator/SKILL.md`
 - `form-cro` → `library/github-skills/form-cro/SKILL.md`
 - `gamification-engine` → `library/github-skills/gamification-engine/SKILL.md`
+- `garbled-voice-message-recovery` → `library/skills/garbled-voice-message-recovery/SKILL.md`
 - `geo-citability` → `library/github-skills/geo-citability/SKILL.md`
 - `geo-crawlers` → `library/github-skills/geo-crawlers/SKILL.md`
 - `geo-proposal` → `library/github-skills/geo-proposal/SKILL.md`

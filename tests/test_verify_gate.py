@@ -64,6 +64,15 @@ class VerifyGateTests(unittest.TestCase):
             with self.subTest(job=job):
                 self.assertTrue((ROOT / scope).is_dir(), f"{job}: scope {scope} is not a folder")
 
+    def test_the_gate_uses_the_local_audit_venv_when_it_exists(self):
+        # CI installs semgrep/bandit/detect-secrets/zizmor/shellcheck globally; locally they live in
+        # .venv. Without this the gate reported "not installed" for tools it could have run, which
+        # is exactly the skip the gate refuses to treat as a pass.
+        gate = (ROOT / "scripts" / "verify.mjs").read_text(encoding="utf-8")
+        self.assertIn(".venv", gate)
+        self.assertIn("GATE_PATH", gate)
+        self.assertRegex(gate, r"PATH: GATE_PATH")
+
 
 if __name__ == "__main__":
     unittest.main()
