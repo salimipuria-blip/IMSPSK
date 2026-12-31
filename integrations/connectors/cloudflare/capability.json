@@ -1,0 +1,39 @@
+{
+  "id": "connector.cloudflare",
+  "name": "cloudflare",
+  "kind": "connector",
+  "scope": "global",
+  "owner": "imspsk-global",
+  "consumers": [
+    "*"
+  ],
+  "imspsk_target": "integrations/connectors/cloudflare",
+  "status": "connected",
+  "version": "managed-runtime@ec57abacaf9e",
+  "license": "Managed runtime connector; IMSPSK holds adapter only, no redistribution of base text",
+  "connection": {
+    "adapter_path": "integrations/connectors/cloudflare",
+    "adapter_present": true,
+    "registry_registered": true,
+    "branch": "feat/global-capability-registry-production",
+    "pull_request": "https://github.com/salimipuria-blip/IMSPSK/pull/199"
+  },
+  "production": {
+    "ready": true,
+    "gate": "PASS",
+    "blockers_fa": [],
+    "security_controls": [
+      "اعتبارنامه فقط در خزانه امن",
+      "بدون راز در IMSPSK عمومی",
+      "هزینه و تغییر حساب نیازمند تأیید صریح جدا"
+    ]
+  },
+  "evidence": {
+    "checked_at": "2026-12-29T01:15:00+03:30",
+    "result": "PASS",
+    "summary_fa": "status: ok=true, status=connected؛ whoami پاسخ داد (هویت در گزارش چاپ نشد)؛ reviewed_revision اصلاحیه با هش فعلی سند پایه یکی است. اسکوپ نوشتن Pages/Workers اثبات نشده و ادعا نمی‌شود.",
+    "artifact": "integrations/global-registry/evidence/2026-12-28.json"
+  },
+  "notes_fa": "کانکتور پایه اصلاحیه‌های سراسری؛ آداپتور IMSPSK و شاهد فقط‌خواندنی 2026-12-29T01:15:00+03:30.",
+  "doc_sha256": "2d586bea33fdea7cbf6e68f78efcc380881efa2cd91d468544c4f65ef7129ee9"
+}

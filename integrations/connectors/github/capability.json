@@ -1,0 +1,39 @@
+{
+  "id": "connector.github",
+  "name": "github",
+  "kind": "connector",
+  "scope": "global",
+  "owner": "imspsk-global",
+  "consumers": [
+    "*"
+  ],
+  "imspsk_target": "integrations/connectors/github",
+  "status": "connected",
+  "version": "managed-runtime@f4ccf5234b83",
+  "license": "Managed runtime connector; IMSPSK holds adapter only, no redistribution of base text",
+  "connection": {
+    "adapter_path": "integrations/connectors/github",
+    "adapter_present": true,
+    "registry_registered": true,
+    "branch": "feat/global-capability-registry-production",
+    "pull_request": "https://github.com/salimipuria-blip/IMSPSK/pull/199"
+  },
+  "production": {
+    "ready": true,
+    "gate": "PASS",
+    "blockers_fa": [],
+    "security_controls": [
+      "اعتبارنامه فقط در خزانه امن",
+      "بدون راز در IMSPSK عمومی",
+      "هزینه و تغییر حساب نیازمند تأیید صریح جدا"
+    ]
+  },
+  "evidence": {
+    "checked_at": "2026-12-29T01:15:00+03:30",
+    "result": "PASS",
+    "summary_fa": "status: auth_status=connected, authenticated=true؛ جست‌وجوی فقط‌خواندنی IMSPSK یک نتیجه عمومی برگرداند؛ reviewed_revision اصلاحیه با هش فعلی سند پایه یکی است.",
+    "artifact": "integrations/global-registry/evidence/2026-12-28.json"
+  },
+  "notes_fa": "کانکتور پایه اصلاحیه‌های سراسری؛ آداپتور IMSPSK و شاهد فقط‌خواندنی 2026-12-29T01:15:00+03:30.",
+  "doc_sha256": "ca450ae0a557ff5f7eedf9f2666844a67c346b7d55f67eb749340d7287aac2d8"
+}

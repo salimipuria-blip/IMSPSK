@@ -36,10 +36,39 @@ import { diagnose, formatDiagnosis } from './diagnose.mjs';
 import { recordRequest, snapshot as metricsSnapshot, prometheusText } from './metrics.mjs';
 export { liveness, readiness, fullHealth } from './health.mjs';
 import { fetchWithTimeout } from './resilience.mjs';
+import { consumeFixedWindow } from './rate-limit.mjs';
 import { parseReminder, addReminder, listReminders, deleteReminder, formatReminder, allReminders, dueReminders, markSent, morningDigest, dayKey } from './reminders.mjs';
 export { parseReminder } from './reminders.mjs';
 
 const TG_LIMIT = 4000;
+// Every response leaves with these: a Telegram-derived owner key travels in a header, so the browser
+// must not leak it through a Referer, sniff a type it was not given, or let another origin frame the
+// app and click the owner's buttons. The pages keep inline scripts and Google Fonts, so no
+// script-src/style-src rule is set here - only the framing and transport rules that cannot break them.
+const SECURITY_HEADERS = Object.freeze({
+  'x-content-type-options': 'nosniff',
+  'referrer-policy': 'no-referrer',
+  'x-frame-options': 'DENY',
+  'content-security-policy': "frame-ancestors 'none'; base-uri 'none'; object-src 'none'; form-action 'self'",
+  'strict-transport-security': 'max-age=63072000; includeSubDomains',
+});
+// Login is throttled per account inside auth.mjs; that alone lets one client spray many usernames.
+// This is the per-client brake in front of it (Cloudflare sets cf-connecting-ip; best-effort KV).
+const LOGIN_IP_LIMIT = Object.freeze({ limit: 40, windowSeconds: 600 });
+
+/**
+ * Compare two derived keys without leaving a timing side channel. `===` stops at the first
+ * differing character, so a caller who can time the response learns the shared prefix.
+ * Lengths are public (every key here has a fixed length), so the early length check leaks nothing.
+ */
+export function secretEqual(a, b) {
+  const left = String(a ?? '');
+  const right = String(b ?? '');
+  if (left.length !== right.length) return false;
+  let diff = 0;
+  for (let i = 0; i < left.length; i += 1) diff |= left.charCodeAt(i) ^ right.charCodeAt(i);
+  return diff === 0;
+}
 /** The app offers at most this many versions to pick from (the studio set is three). */
 const MAX_PICKS = 4;
 const ASK_FOR_TEXT = 'چه متنی بنویسم؟ مثال:\n«روی عکس بنویس: کمپ وایکینگ»\n«متن بذار پایین عکس «تور آفرود دو روزه» با فونت طلایی»\n' +
@@ -181,7 +210,7 @@ export default {
     // Live provider checks cost real (tiny) requests, so they stay behind a key: 404 until HEALTH_KEY is set.
     if (request.method === 'GET' && url.pathname === '/health/deep') {
       if (!env.HEALTH_KEY) return text('not found', 404);
-      if (request.headers.get('authorization') !== `Bearer ${String(env.HEALTH_KEY).trim()}`) return text('forbidden', 403);
+      if (!secretEqual(request.headers.get('authorization'), `Bearer ${String(env.HEALTH_KEY).trim()}`)) return text('forbidden', 403);
       const d = await diagnose(env);
       return jsonProbe(d, d.text ? 200 : 503);
     }
@@ -193,7 +222,7 @@ export default {
     if (url.pathname === '/setup') {
       if (request.method !== 'POST') return new Response('method not allowed', { status: 405, headers: { allow: 'POST' } });
       if (!env.TELEGRAM_BOT_TOKEN || !String(env.ALLOWED_USER_ID || '').trim()) return text('not configured', 503);
-      if (request.headers.get('authorization') !== `Bearer ${await setupKey(env)}`) return text('forbidden', 403);
+      if (!secretEqual(request.headers.get('authorization'), `Bearer ${await setupKey(env)}`)) return text('forbidden', 403);
       return setup(url, env);
     }
     // Public liveness probes must not query Telegram or mutate its webhook.
@@ -205,10 +234,10 @@ export default {
     if (url.pathname.startsWith('/api/')) return api(request, url, env);
     if (request.method === 'GET' && url.pathname === '/connect/google') return googleStart(url, env);
     if (request.method === 'GET' && url.pathname === '/connect/google/callback') return googleCallback(url, env);
-    if (request.method !== 'POST' || url.pathname !== '/telegram') return new Response('Hermes Lite is running.');
+    if (request.method !== 'POST' || url.pathname !== '/telegram') return text('Hermes Lite is running.');
     if (!env.TELEGRAM_BOT_TOKEN ||
-        request.headers.get('X-Telegram-Bot-Api-Secret-Token') !== await webhookSecret(env)) {
-      return new Response('forbidden', { status: 403 });
+        !secretEqual(request.headers.get('X-Telegram-Bot-Api-Secret-Token'), await webhookSecret(env))) {
+      return new Response('forbidden', { status: 403, headers: SECURITY_HEADERS });
     }
     const update = await request.json().catch(() => null);
     const msg = update && update.message;
@@ -239,13 +268,13 @@ async function caller(request, env) {
   const auth = request.headers.get('authorization') || '';
   if (!auth.startsWith('Bearer ')) return null;
   const token = auth.slice(7);
-  if (token === await appKey(env)) return { username: 'owner', name: 'Owner', role: 'owner', locks: [] };
+  if (secretEqual(token, await appKey(env))) return { username: 'owner', name: 'Owner', role: 'owner', locks: [] };
   return sessionUser(env, token);
 }
 
 async function api(request, url, env) {
   const json = (body, status = 200, extraHeaders = {}) => { recordRequest(status >= 500); return new Response(JSON.stringify(body), {
-    status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...extraHeaders },
+    status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...SECURITY_HEADERS, ...extraHeaders },
   }); };
   if (request.method === 'POST' && url.pathname === '/api/booking') {
     if (!env.TELEGRAM_BOT_TOKEN) return json({ error: 'رزرو موقتاً در دسترس نیست.' }, 503);
@@ -254,6 +283,17 @@ async function api(request, url, env) {
   }
   if (request.method === 'POST' && url.pathname === '/api/login') {
     if (!env.TELEGRAM_BOT_TOKEN) return json({ error: 'not configured' }, 503);
+    // Per-account throttling in auth.mjs cannot see a client spraying one password across many
+    // usernames; this per-client window can. It fails open when KV is unavailable, because a
+    // storage outage must not lock the owner out of their own app.
+    const ip = request.headers.get('cf-connecting-ip') || '';
+    if (ip && env.MEMORY) {
+      const rate = await consumeFixedWindow(env.MEMORY, 'login', ip, LOGIN_IP_LIMIT);
+      if (rate.status === 'limited') {
+        return json({ error: 'تلاش ورود از این دستگاه زیاد بود؛ کمی بعد دوباره امتحان کن.' }, 429,
+          { 'retry-after': String(rate.retryAfterSeconds) });
+      }
+    }
     const body = await request.json().catch(() => ({}));
     const res = await login(env, body.username, body.password);
     return res.error ? json({ error: res.error }, res.status) : json(res);
@@ -526,13 +566,13 @@ async function googleCallback(url, env) {
 function jsonProbe(body, status) {
   recordRequest(status >= 500);
   return new Response(JSON.stringify(body), {
-    status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
+    status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...SECURITY_HEADERS },
   });
 }
 
 function page(body, type) {
   recordRequest(false);
-  return new Response(body, { headers: { 'content-type': `${type}; charset=utf-8`, 'cache-control': 'no-cache' } });
+  return new Response(body, { headers: { 'content-type': `${type}; charset=utf-8`, 'cache-control': 'no-cache', ...SECURITY_HEADERS } });
 }
 
 async function setup(url, env) {
@@ -929,5 +969,5 @@ async function tg(env, method, payload) {
 
 function text(body, status = 200) {
   recordRequest(status >= 500);
-  return new Response(body, { status, headers: { 'content-type': 'text/plain; charset=utf-8' } });
+  return new Response(body, { status, headers: { 'content-type': 'text/plain; charset=utf-8', ...SECURITY_HEADERS } });
 }

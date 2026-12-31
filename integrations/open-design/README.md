@@ -1,23 +1,31 @@
-# Open Design for Infinity Mega Skill
-Upstream: https://github.com/nexu-io/open-design
-License: Apache-2.0; check third-party media and model licenses separately.
-Pinned revision: 59e4f2ae85de7e7318a5e6bdcf3a34584c4b7582.
+# Open Design — قابلیت سراسری IMSPSK
 
-## Objective
-Use Open Design as an independent design-agent workspace supporting HTML portfolio production, scene prototyping and 3D/motion art direction. The integration is isolated: NO vendor code is copied to the IMS repo and NO API secret is committed.
+- شناسه: `runtime.open-design`
+- نوع: `runtime`
+- دامنه: سراسری (`global`)؛ مالک: `imspsk-global`؛ مصرف‌کننده: همه پروژه‌ها (`*`)
+- نسخه پین‌شده: `0.27.2+59e4f2ae85de`
+- مجوز: Apache-2.0
+- وضعیت اتصال: `connected`
+- گیت پروداکشن: `PARTIAL`؛ آماده پروداکشن: `نه`
 
-## Install / start
-On a trusted Linux/macOS/WSL2 environment with Docker Compose v2, Git, OpenSSL, Python3 and curl:
+این قابلیت انحصاری هیچ پروژه‌ای نیست. هر پروژه فقط با شناسه و نسخه به آن ارجاع می‌دهد و داده و پروفایل خودش نزد خودش می‌ماند. هیچ راز یا داده مصرف‌کننده‌ای در IMSPSK عمومی نیست.
 
-    bash integrations/open-design/install.sh
+## شاهد تست (2026-12-29T03:45:00+03:30)
 
-This script clones the exact pinned commit, creates an unprinted random auth token, starts the official Docker deployment and validates HTTP health. The app is bound to the host and must NOT be exposed publicly without a secured proxy, authentication and TLS. For iPhone access, use a private SSH tunnel or authenticated reverse proxy.
+احراز loopback اثبات شد (۴۰۱/۴۰۱/۲۰۰ نسخه 0.27.2)؛ ارتقای وابستگی فقط در کپی ایزوله و اسکن کاهش آسیب‌پذیری UNKNOWN
 
-## Connect to IMS
-- IDE CLI runtimes: OpenCode, Codex and Claude Code are supported upstream; the daemon discovers binaries in its own PATH.
-- Models: configure a supported BYOK provider in the Open Design UI or daemon. Arena API compatibility must be verified before enabling; do NOT put tokens in front-end HTML, Git or build logs.
-- Design: Figma editable concept https://www.figma.com/design/UZroGnYAvl8KkOrj8uDoQO
-- Site source is maintained separately under brands/puria-salimi-portfolio/.
+شاهد کامل: `integrations/global-registry/evidence/2026-12-29.json`
 
-## Proof requirements
-A committed setup script is NOT evidence that a daemon is running. Confirm by inspecting `docker compose ps`, an authenticated `/api/health` check, render a real design and export an HTML artifact. The authorized Desktop Commander target was offline and the sandbox used for drafting lacked Docker at authoring time, so runtime execution was not verified.
+## موانع پروداکشن
+
+- لینک Pinggy موقت است و دسترسی پایدار بدون تونل اثبات نشده است.
+- ۷ ایجنت حساب‌دار، ۱۷۵ کانکتور و ۲۵ پرووایدر رسانه حساب/کلید/ورود کاربر می‌خواهند.
+- ارتقای ۶۳ وابستگی آسیب‌پذیر روی نصب زنده شاخه و اجازه جدا می‌خواهد؛ در کپی ایزوله lockfile به‌روز شد ولی کاهش آسیب‌پذیری UNKNOWN ماند.
+- مدل رایگان بالادستی ممکن است پرامپت را لاگ کند و برای داده حساس مناسب نیست.
+
+## کنترل‌های امنیتی
+
+- فقط loopback یا پشت احراز
+- بدون عمومی‌کردن بدون احراز
+- بدون راز در IMSPSK عمومی
+- توقف امن و پشتیبان پیش از ارتقا

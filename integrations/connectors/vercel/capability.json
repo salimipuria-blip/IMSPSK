@@ -1,0 +1,41 @@
+{
+  "id": "connector.vercel",
+  "name": "vercel",
+  "kind": "connector",
+  "scope": "global",
+  "owner": "imspsk-global",
+  "consumers": [
+    "*"
+  ],
+  "imspsk_target": "integrations/connectors/vercel",
+  "status": "connected",
+  "version": "managed-runtime@3c4033406cfb",
+  "license": "Managed runtime connector; IMSPSK holds adapter only, no redistribution of base text",
+  "connection": {
+    "adapter_path": "integrations/connectors/vercel",
+    "adapter_present": true,
+    "registry_registered": true,
+    "branch": "feat/global-capability-registry-production",
+    "pull_request": "https://github.com/salimipuria-blip/IMSPSK/pull/199"
+  },
+  "production": {
+    "ready": false,
+    "gate": "PARTIAL",
+    "blockers_fa": [
+      "اتصال برقرار است اما list_teams فهرست خالی برگرداند (count=0)؛ اسکوپ تیم/پروژه برای انتشار اثبات نشده است و قطع‌ووصل دوباره راه‌حل نیست."
+    ],
+    "security_controls": [
+      "اعتبارنامه فقط در خزانه امن",
+      "بدون راز در IMSPSK عمومی",
+      "هزینه و تغییر حساب نیازمند تأیید صریح جدا"
+    ]
+  },
+  "evidence": {
+    "checked_at": "2026-12-29T01:15:00+03:30",
+    "result": "PARTIAL",
+    "summary_fa": "status: ok=true, status=connected؛ list_teams فقط‌خواندنی teams=[] و count=0 برگرداند؛ reviewed_revision اصلاحیه با هش فعلی سند پایه یکی است.",
+    "artifact": "integrations/global-registry/evidence/2026-12-28.json"
+  },
+  "notes_fa": "کانکتور پایه اصلاحیه‌های سراسری؛ آداپتور IMSPSK و شاهد فقط‌خواندنی 2026-12-29T01:15:00+03:30.",
+  "doc_sha256": "acb10c905eba1159cf9d2181f7ca06858b5e58e9f8024abf589b3d8fb19242dc"
+}

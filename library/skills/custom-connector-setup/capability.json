@@ -1,0 +1,39 @@
+{
+  "id": "skill.custom-connector-setup",
+  "name": "custom_connector_setup",
+  "kind": "skill",
+  "scope": "global",
+  "owner": "imspsk-global",
+  "consumers": [
+    "*"
+  ],
+  "imspsk_target": "library/skills/custom-connector-setup",
+  "status": "connected",
+  "version": "managed-runtime@b0c54815a340",
+  "license": "Managed runtime system skill; IMSPSK holds adapter only, no redistribution of base text",
+  "connection": {
+    "adapter_path": "library/skills/custom-connector-setup",
+    "adapter_present": true,
+    "registry_registered": true,
+    "branch": "feat/global-capability-registry-production",
+    "pull_request": "https://github.com/salimipuria-blip/IMSPSK/pull/199"
+  },
+  "production": {
+    "ready": true,
+    "gate": "PASS",
+    "blockers_fa": [],
+    "security_controls": [
+      "allowlist پین‌شده",
+      "بدون راز در رجیستری عمومی",
+      "مصرف‌کننده فقط با شناسه و نسخه ارجاع می‌دهد"
+    ]
+  },
+  "evidence": {
+    "checked_at": "2026-12-29T01:15:00+03:30",
+    "result": "PASS",
+    "summary_fa": "آداپتور سراسری ساخته شد؛ reviewed_revision اصلاحیه signin با هش فعلی اسکیل پایه یکی است (b0c54815a340…)؛ متن پایه بازنشر نشده و فقط قرارداد وابستگی ثبت شده است.",
+    "artifact": "integrations/global-registry/evidence/2026-12-28.json"
+  },
+  "notes_fa": "اسکیل پایه اصلاحیه website-signin؛ در ران‌تایم مدیریت‌شده فعال است و IMSPSK آداپتور/ثبت سراسری آن را نگه می‌دارد.",
+  "doc_sha256": "3e9ed00da11783bf594d4a67d148ac26a0b4009fa83ad016756807ec12db08f4"
+}

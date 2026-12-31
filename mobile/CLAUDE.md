@@ -7,7 +7,7 @@ project:
   name: mega-mobile-console
   purpose: >
     PWA فارسی و آفلاین برای آیفون: بازکردن همین مخزن در vscode.dev/github.dev،
-    جست‌وجوی ۵٬۹۸۰ مهارت قابل‌مسیریابی روی دستگاه، کپی پرامپت آماده و دستور تست هر پروژه.
+    جست‌وجوی ۵٬۹۹۱ مهارت قابل‌مسیریابی روی دستگاه، کپی پرامپت آماده و دستور تست هر پروژه.
   stack: [HTML, CSS, "ES modules (no build step)", "Service Worker", "Python 3 generator"]
   backend: none            # هیچ API، کلید، کوکی یا دادهٔ کاربر به سرور نمی‌رود
   entrypoints:
@@ -39,7 +39,7 @@ project:
 ## نقشهٔ کد
 | فایل | مسئولیت | نکتهٔ حساس |
 |---|---|---|
-| `index.html` | پوستهٔ RTL، ۴ تب، متادیتای iOS (`apple-mobile-web-app-*`, `viewport-fit=cover`) | شمارنده‌ها (۵٬۹۸۰ روت‌شدنی از ۵٬۹۸۰) با تست به منبع canonical قفل‌اند |
+| `index.html` | پوستهٔ RTL، ۴ تب، متادیتای iOS (`apple-mobile-web-app-*`, `viewport-fit=cover`) | شمارنده‌ها (۵٬۹۹۱ روت‌شدنی از ۵٬۹۹۱) با تست به منبع canonical قفل‌اند |
 | `app.js` | `PROJECTS` (۱۳ کارت)، تب‌ها، کپی/toast، چیپ حوزه، شیت مهارت (Esc می‌بندد) | هر رشتهٔ داده‌ای فقط با `escapeHtml` وارد HTML شود |
 | `search.mjs` | `normalizeText` → `tokenize` → `buildSearchIndex` (یک‌بار) → `searchSkills` | مرتب‌سازی: `hits` ↓، `score` ↓، `position` ↑ |
 | `sw.js` | precache کامل، cache-first، پاک‌کردن فقط `mega-mobile-*` قدیمی | فقط GET هم‌origin داخل scope؛ fallback پوسته فقط برای navigate |

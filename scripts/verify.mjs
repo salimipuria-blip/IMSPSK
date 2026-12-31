@@ -212,7 +212,14 @@ export function buildPlan({ jobs, files, jobsChanged, opts }) {
 
 // ---------------------------------------------------------------- execution
 
-const onPath = (bin) => spawnSync('bash', ['-c', `command -v ${JSON.stringify(bin)}`], { stdio: 'ignore' }).status === 0;
+// `scripts/audit/run_scans.sh` installs semgrep/bandit/detect-secrets/zizmor/shellcheck into
+// <root>/.venv. CI has those on PATH; locally they are only in the venv, and a step that a present
+// tool could run must not be reported as "not installed".
+const VENV_BIN = path.join(ROOT, '.venv', 'bin');
+const GATE_PATH = existsSync(VENV_BIN) ? `${VENV_BIN}:${process.env.PATH || ''}` : (process.env.PATH || '');
+const onPath = (bin) => spawnSync('bash', ['-c', `command -v ${JSON.stringify(bin)}`], {
+  stdio: 'ignore', env: { ...process.env, PATH: GATE_PATH },
+}).status === 0;
 const SHELL_WORDS = new Set(['for', 'if', 'set', 'export', 'cd', 'echo', 'test', '!', '(', '{', 'while', 'printf', 'timeout']);
 
 function firstTool(script) {
@@ -230,7 +237,7 @@ function runStep(job, step, ctx) {
   if (!evaluateIf(step.if)) return { status: 'skip', why: `if: ${step.if} (not true on a pull_request)` };
   const sub = substitute(step.run, ctx);
   if (sub.missing) return { status: 'skip', why: `needs ${sub.missing}, which is only available in CI` };
-  const env = { ...process.env };
+  const env = { ...process.env, PATH: GATE_PATH };
   for (const [k, v] of Object.entries(step.env)) {
     const ev = substitute(v, ctx);
     if (ev.missing) return { status: 'skip', why: `env ${k} needs ${ev.missing}` };
