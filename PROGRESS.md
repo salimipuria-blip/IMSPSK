@@ -20,6 +20,7 @@
 - **گاردهای تازه در `tests/test_audit_contract.py`:** کلاسِ `RandomnessHygiene` (۵ تست) شاملِ اسکنِ `Math.random` در همهٔ فایل‌های اجرایی و اسنادِ الزامِ `jsdom` در doctor ⇒ ریشه **۲۰۷ ⇒ ۲۱۲**.
 - **رانشِ شمارنده‌ها:** متنِ `why` در `doctor` و اسنادِ `docs/directives/` با اعدادِ اندازه‌گیری‌شده هم‌گام شدند (psk ۶۶، hermes ۲۷۷، infinity ۱۱۰ و ۴ پروکسی، lithos ۱۹، fjcod ۴۸)؛ `SECURITY.md` سه کامپوننتِ جاافتاده و دو ضعفِ شناخته‌شده گرفت؛ ریشهٔ `.env.example` سه متغیرِ Lithos.
 - **وضعیتِ گیت:** `doctor` ⇒ ۱۴/۱۴ دامنه، ۰ شکست (۱ skipِ مستند: deno نصب نیست)، جمعِ ردیف‌های تست ۸۴۲ ⇒ **۸۵۴**؛ `npm audit` روی شش lockfile ⇒ ۰ آسیب‌پذیری؛ `detect-secrets` پاک (دو مثبتِ کاذبِ تازه با قراردادِ خودِ مخزن برچسب خورد).
+- **بازِ مستند (F10):** GitHub ۴۷۸ هشدارِ Dependabot روی `main` نشان می‌دهد، ولی منبعش دارایی‌های وارداتیِ `library/github-skills/**` (و آینهٔ آن در `plugins/`) است، نه شش اپ اول‌طرف — نمونه: `whatsapp-cloud-api` boilerplate ۶ مورد (۱ بحرانی)، `archify` ۲ مورد. سه گزینه (ignoreِ مستند / حذفِ lockfileِ وارداتی / پذیرشِ آگاهانه) در `docs/AUDIT_2027-01-01.md` F10 آمده و تصمیمش با مالک است.
 
 **۲۰۲۶-۱۰-۳۱ — سبزکردن CI روی `main` پس از squash-merge، و پاک‌سازی باقی‌ماندهٔ apex.**
 - **علت قرمزی `main`:** کامیت squashِ PR #143 (`f35c4a74`) تریلرِ `Co-authored-by: Claude <noreply@anthropic.com>` را از UIِ squashِ گیت‌هاب گرفته بود. سه job (`repo-health`، `router`، `commit-identity`) آن را رد می‌کردند، چون همگی `check_commit_identity.py` را روی `origin/main...HEAD` اجرا می‌کنند و روی خودِ main این بازه خالی است.
