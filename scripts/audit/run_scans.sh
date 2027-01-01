@@ -27,19 +27,25 @@ need() { command -v "$1" >/dev/null 2>&1; }
 
 cd "$ROOT"
 
-note "1/7 Repository contract (python, no dependencies)"
+note "1/8 Repository contract (python, no dependencies)"
 if python3 -m unittest tests.test_audit_contract 2>&1 | tail -3; then ok "audit contract"; else bad "audit contract"; fi
 
-note "2/7 Secret scan: reviewed findings vs .secrets.baseline"
+note "2/8 Secret scan: reviewed findings vs .secrets.baseline"
 if need detect-secrets; then
-  if detect-secrets-hook --baseline .secrets.baseline $(git ls-files '*.js' '*.mjs' '*.ts' '*.py' '*.sh' '*.json' '*.yml' '*.yaml' | head -4000) 2>&1 | tail -5; then
+  # `integrations/global-registry/{registry.json,evidence/*}` are machine-generated and every
+  # entry carries a `pinned_commit` (40-hex SHA-1 of the upstream repo) and a `doc_sha256`.
+  # Verified 2027-01-01: all 45 hits in that tree are those two structured fields plus three
+  # code-side pins that now carry an inline pragma — no credential shapes at all. The exclusion is
+  # a regex on the *line*, not on the file, so a real secret next to a pin is still reported.
+  SHA_FIELDS='"(?:pinned_commit|doc_sha256)":\s*"[0-9a-f]{40,64}"'
+  if detect-secrets-hook --baseline .secrets.baseline --exclude-lines "$SHA_FIELDS" $(git ls-files '*.js' '*.mjs' '*.ts' '*.py' '*.sh' '*.json' '*.yml' '*.yaml' | head -4000) 2>&1 | tail -5; then
     ok "no new secrets against the baseline"
   else
     bad "new secret-shaped string found"
   fi
 else miss detect-secrets; fi
 
-note "3/7 Static analysis (Semgrep, project rules)"
+note "3/8 Static analysis (Semgrep, project rules)"
 if need semgrep; then
   if SEMGREP_SEND_METRICS=off SEMGREP_ENABLE_VERSION_CHECK=0 \
      semgrep scan --config .semgrep/rules.yml --json --output "$OUT/semgrep.json" --quiet \
@@ -50,7 +56,7 @@ if need semgrep; then
   fi
 else miss semgrep; fi
 
-note "4/7 Python security (Bandit)"
+note "4/8 Python security (Bandit)"
 if need bandit; then
   if bandit -r scripts orchestrator/scripts orchestrator/supabase -s B404 -f json -o "$OUT/bandit.json" -q; then
     ok "bandit: 0 findings"
@@ -59,7 +65,7 @@ if need bandit; then
   fi
 else miss bandit; fi
 
-note "5/7 GitHub Actions hardening (zizmor)"
+note "5/8 GitHub Actions hardening (zizmor)"
 if need zizmor; then
   # --offline keeps this script true to its header ("every gate that works
   # offline"): without it the artipacked audit needs the GitHub API and the whole
@@ -72,10 +78,10 @@ if need zizmor; then
   fi
 else miss zizmor; fi
 
-note "6/7 Dependency audit (npm, committed lockfiles only)"
+note "6/8 Dependency audit (npm, committed lockfiles only)"
 # viking-team/motion is included: it ships a committed lockfile and its remotion
 # stack had 10 high advisories until 2026-11-04 — leaving it out of this loop hid them.
-for app in fjcod bison-brand-book hermes lithos viking-team/motion; do
+for app in fjcod bison-brand-book hermes lithos viking-team/motion infinity-mega-skill; do
   # Nested paths (viking-team/motion) must not leak a slash into the artifact name.
   slug=$(printf '%s' "$app" | tr '/' '-')
   if [ -f "$app/package-lock.json" ]; then
@@ -89,8 +95,14 @@ for app in fjcod bison-brand-book hermes lithos viking-team/motion; do
   fi
 done
 
-note "7/7 Supply chain: SBOM + skill provenance"
+note "7/8 Supply chain: SBOM + vendored inventory + skill provenance"
 if node scripts/audit/make_sbom.mjs >/dev/null 2>&1; then ok "SBOM regenerated"; else bad "SBOM generation failed"; fi
+# The ~478 Dependabot alerts live in the vendored skill trees; this proves nothing installs them.
+if python3 scripts/audit/vendored_manifest_inventory.py --check >/dev/null 2>&1; then
+  ok "vendored manifests: inventoried, none installed by a pipeline"
+else
+  bad "a pipeline or first-party manifest now installs a vendored skill tree"
+fi
 if python3 scripts/audit/skill_provenance.py --check >/dev/null 2>&1; then
   ok "skill provenance: 0 drift"
 else

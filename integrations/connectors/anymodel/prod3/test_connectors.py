@@ -123,7 +123,7 @@ check("preflight fail blocks chat POST",
       code == 2 and all(m == "GET" for m, _ in op.calls))
 
 # chat(): approved + preflight ok -> one POST, whitelisted output
-chat_resp = {"model": "cc/claude-opus-5-6", "secret_field": "sk-test-example-token-12345678",
+chat_resp = {"model": "cc/claude-opus-5-6", "secret_field": "sk-test-example-token-12345678",  # pragma: allowlist secret — a fake token the connector must strip, not a credential
              "choices": [{"finish_reason": "stop",
                           "message": {"content": "OK"}}],
              "usage": {"prompt_tokens": 5, "completion_tokens": 1,

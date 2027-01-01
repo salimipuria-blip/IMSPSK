@@ -6,7 +6,7 @@
 // داده حساس هرگز به ارائه‌دهنده رایگان نمی‌رود؛ سهمیه/SLA بالادستی تضمین نمی‌شود.
 import fs from 'node:fs/promises';
 
-export const OPENKILO_PIN = 'c665a59cdd57bab0187a5093484ae35ed5849912';
+export const OPENKILO_PIN = 'c665a59cdd57bab0187a5093484ae35ed5849912'; // pragma: allowlist secret // gitleaks:allow — upstream commit pin, not a secret
 
 const SECRET_PATTERNS = [
   /-----BEGIN [A-Z ]*PRIVATE KEY-----/,

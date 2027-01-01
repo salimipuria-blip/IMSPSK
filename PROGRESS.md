@@ -6,10 +6,19 @@
 - ۱۳ پروژه/زیرپروژهٔ مدیریت‌شده (به‌علاوهٔ خود مخزن)؛ دفتر هرکدام در جدول `README.md` و دستور توسعهٔ هرکدام در [`docs/directives/`](docs/directives/README.md) است.
 - `node scripts/doctor.mjs <id>` مرجع فرمان‌های دقیق هر پروژه است؛ `--list` فهرست کامل را نشان می‌دهد. اکنون **۴۴ گام در ۱۴ دامنه** (۳۸ تا پیش از ۲۰۲۶-۱۰-۱۴).
 - Router canonical: **۵٬۹۹۱** مهارت = ۳٬۰۰۰ core + ۴۵ پروژه + ۲٬۹۴۶ GitHub؛ **۵٬۹۹۱ routable**، **۰ incomplete** و **۳۰٬۰۷۳ trigger**.
-- تست‌های ریشه: **۲۱۲ تست ریشه** (پایتون) با `python3 -m unittest discover -s tests -p "test_*.py"`. نگهبانِ همین اعداد `tests/test_status_counters.py` است: شمارنده‌های بخش «وضعیت مشترک» را به `triggers.json`، `library/github-skills/INDEX.json`، `scripts/doctor.mjs` و `mobile/skills-index.json` قفل می‌کند، ارجاع‌های `doctor.mjs <id>` و لینک/پوشه‌های `docs/directives/README.md` را resolve می‌کند، و اعداد داخل بخش‌های تاریخ‌دار را به‌عنوان snapshot دست نمی‌زند. قاعدهٔ انسانی‌اش بند ۷ «قواعد مشترک» در [`docs/directives/README.md`](docs/directives/README.md) است.
+- تست‌های ریشه: **۲۱۶ تست ریشه** (پایتون) با `python3 -m unittest discover -s tests -p "test_*.py"`. نگهبانِ همین اعداد `tests/test_status_counters.py` است: شمارنده‌های بخش «وضعیت مشترک» را به `triggers.json`، `library/github-skills/INDEX.json`، `scripts/doctor.mjs` و `mobile/skills-index.json` قفل می‌کند، ارجاع‌های `doctor.mjs <id>` و لینک/پوشه‌های `docs/directives/README.md` را resolve می‌کند، و اعداد داخل بخش‌های تاریخ‌دار را به‌عنوان snapshot دست نمی‌زند. قاعدهٔ انسانی‌اش بند ۷ «قواعد مشترک» در [`docs/directives/README.md`](docs/directives/README.md) است.
 - CI شامل typecheck/build/test، health، skill sync، PWA، دارایی‌های برند و typecheck زیرپروژهٔ Motion است.
 
 ## ۲) اصلاحات بین‌پروژه‌ای
+
+**۲۰۲۷-۰۱-۰۱ (دور دوم) — راستی‌آزمایی مستقل: دو دروازهٔ قرمز که در دور اول اجرا نشده بودند.** گزارش: [`docs/AUDIT_2027-01-01.md`](docs/AUDIT_2027-01-01.md) بخش‌های ۹ و ۱۰.
+- **محیط از صفر بازسازی شد:** همهٔ `node_modules`/`dist` حذف و فقط با فرمان‌های مستندِ مخزن دوباره نصب شد؛ `pgserver` (PostgreSQL واقعی)، `pytest`، `deno 2.9.10` (از npm)، `detect-secrets`، `semgrep`، `bandit` و `zizmor` هم نصب و اجرا شدند.
+- **`doctor --strict` ⇒ ۱۴ دامنه، ۴۴/۴۴ pass، ۰ fail، ۰ skip.** سه skipِ قبلی بسته شد: `deno check` روی گیت‌وی orchestrator واقعاً اجرا شد و پاس شد؛ ۸ تستِ RLSِ وایکینگ روی PostgreSQL واقعی **۸/۸** پاس شد (قبلاً `pgserver` نبود)؛ `pytest` هم نصب شد.
+- **F11 (رفع شد):** `bash scripts/audit/run_scans.sh` روی خودِ `main` قرمز بود — `detect-secrets` ۴۵ مورد در `integrations/` می‌دید (۴۰ مورد `pinned_commit`/`doc_sha256`، یک توکنِ جعلیِ تست، دو PINِ کامیتِ بالادست). سه فایل pragma گرفتند و برای JSONها یک **regex روی خط** در `run_scans.sh` اضافه شد (نه allowlist کردنِ فایل): اکنون `detect-secrets-hook` روی همهٔ فایل‌های تعهدشده **exit 0**.
+- **F12 (رفع شد):** `infinity-mega-skill` با وجودِ lockfileِ تعهدشده در هیچ مصفوفهٔ `npm audit` نبود (نه CI، نه `run_scans.sh`). به هر دو اضافه شد (`npm audit` روی آن: ۰ آسیب‌پذیری) و تستِ `test_every_lockfile_is_actually_audited_by_ci` دو فهرست را با lockfileهای روی دیسک قفل می‌کند.
+- **F10 اندازه‌گیری شد:** `scripts/audit/vendored_manifest_inventory.py` (۹۴ manifestِ وارداتی در ۷۸ پوشه، ۶ lockfile، **۰ مسیرِ نصب**) + ۲ تست نگهبان؛ `run_scans.sh` حالا این گیت را هم اجرا می‌کند.
+- **ارزیابیِ Argon2id (اندازه‌گیری‌شده، `hash-wasm`):** OWASP حداقل `m=19MiB,t=2` ⇒ ۶۵ ms/هش ⇒ **۵۲۱ ms** برای یک ورودِ ۸-حسابی؛ OWASP پیشنهادی `m=64MiB,t=3` ⇒ ۲۷۴ ms ⇒ **۲.۲ ثانیه**. یعنی گلوگاه طراحیِ ورود است نه KDF؛ مسیرِ سه‌مرحله‌ای در بخش ۹-۴ گزارش ثبت شد و ضعف تا آن روز با یک تستِ تازه در `SECURITY.md` قفل شده است.
+- **جمع:** `bash scripts/audit/run_scans.sh --strict` ⇒ **۸/۸ سبز، ۰ fail، ۰ ابزارِ نصب‌نشده**؛ ریشهٔ پایتون ۲۰۷ ⇒ **۲۱۶**.
 
 **۲۰۲۷-۰۱-۰۱ — ممیزی کامل: سه سقوطِ خاموش به `Math.random()` و یک سبزِ کاذب در خودِ doctor.** گزارش کامل: [`docs/AUDIT_2027-01-01.md`](docs/AUDIT_2027-01-01.md).
 - **نمکِ رمز (`fjcod/src/lib/crypto.ts`):** fallbackِ `Math.random()` حذف شد؛ نبودِ CSPRNG حالا `throw` است. سه تست: پر شدن با `getRandomValues` (و صفر فراخوانیِ `Math.random`)، خطا در نبودِ CSPRNG، یکتاییِ ۲۰۰ نمک/شناسه. `fjcod` ⇒ **۴۸/۴۸**.

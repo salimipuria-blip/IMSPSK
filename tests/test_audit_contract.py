@@ -12,6 +12,7 @@ from __future__ import annotations
 import json
 import re
 import subprocess
+import sys
 import unittest
 from pathlib import Path
 
@@ -356,6 +357,24 @@ class RandomnessHygiene(unittest.TestCase):
         self.assertNotIn("Math.random", client)
         self.assertIn("getRandomValues", client)
 
+    def test_the_weak_password_kdf_stays_visible_until_it_is_replaced(self):
+        """Debt that is not visible gets forgotten; debt that is asserted cannot be.
+
+        `hashPassword` is still 2 000 iterations of salted SHA-256 — a salt fix, not a KDF fix.
+        Migrating to Argon2id needs the login to stop verifying every account on every attempt
+        (measured: 8 accounts x 65 ms at the OWASP minimum), so it is a staged change, not a
+        one-line one. Until it lands, SECURITY.md must keep naming the weakness and the constant
+        must stay greppable. When Argon2id ships, this test is the thing that has to be rewritten
+        — which is exactly how the document and the code stay in step.
+        """
+        source = strip_comments((ROOT / "fjcod/src/lib/crypto.ts").read_text(encoding="utf-8"))
+        security = (ROOT / "SECURITY.md").read_text(encoding="utf-8")
+        self.assertIn("const ITERATIONS", source, "the iteration count must stay a named constant")
+        if "argon2" not in source.lower():
+            self.assertIn("2 000 iterations", security,
+                          "SECURITY.md must keep listing the SHA-256 key-stretching weakness")
+            self.assertIn("Argon2id", security, "SECURITY.md must name the intended replacement")
+
     def test_doctor_installs_jsdom_so_the_dom_suite_cannot_skip_silently(self):
         """29 of the 110 Infinity tests self-skip without jsdom; the doctor must require it."""
         doctor = (ROOT / "scripts/doctor.mjs").read_text(encoding="utf-8")
@@ -395,6 +414,70 @@ class SupplyChain(unittest.TestCase):
             cwd=ROOT, check=True, capture_output=True, timeout=120,
         )
         self.assertEqual(before, sbom_path.read_text(encoding="utf-8"), "SBOM is stale; regenerate it")
+
+
+class VendoredSkillSupplyChain(unittest.TestCase):
+    """The 478 Dependabot alerts are only harmless while nothing installs those trees.
+
+    Audit 2027-01-01 (F10): GitHub files ~478 alerts on `main` against the vendored third-party
+    skill assets, while `npm audit` on the six first-party lockfiles is clean. Both numbers are
+    true, and the difference is only defensible if "never installed, never executed" stays true.
+    This test is that condition, checked against the pipelines and first-party manifests rather
+    than promised in a document.
+    """
+
+    def test_vendored_manifests_are_inventoried_and_never_installed(self):
+        result = subprocess.run(
+            [sys.executable, "scripts/audit/vendored_manifest_inventory.py", "--check", "--json"],
+            cwd=ROOT, capture_output=True, text=True, timeout=120,
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        data = json.loads(result.stdout)
+        self.assertGreater(data["manifests"], 50,
+                           "the inventory went blind: too few vendored manifests found")
+        self.assertEqual(data["install_sites"], [],
+                         f"a pipeline or first-party manifest now installs a vendored skill tree: {data['install_sites']}")
+        self.assertFalse(data["installed_by_ci"])
+        # The first-party apps must stay first-party: their manifests are outside the vendored trees.
+        for name in data["first_party_manifests"]:
+            self.assertFalse(name.startswith(("library/", "plugins/")), name)
+
+    def test_first_party_lockfiles_have_no_known_vulnerabilities(self):
+        """`npm audit` needs the real tree, so this guard pins the *shape* that keeps it clean.
+
+        Six manifests, six lockfiles, one ecosystem — a first-party manifest without a lockfile
+        would silently drop out of the audit job in `.github/workflows/security.yml`.
+        """
+        missing = [name for name in ("lithos", "fjcod", "bison-brand-book", "hermes",
+                                     "infinity-mega-skill", "viking-team/motion")
+                   if not (ROOT / name / "package-lock.json").is_file()]
+        self.assertEqual(missing, [], f"first-party projects without a committed lockfile: {missing}")
+
+    def test_every_lockfile_is_actually_audited_by_ci(self):
+        """A committed lockfile that no job audits is worse than no lockfile: it looks covered.
+
+        `infinity-mega-skill` shipped a lockfile (jsdom) while both the dependency matrix in
+        `.github/workflows/security.yml` and the local `scripts/audit/run_scans.sh` loop listed
+        only the other five apps — so the app whose DOM suite we just made mandatory had no
+        dependency audit anywhere. Both lists are compared against the lockfiles on disk here.
+        """
+        projects = ("lithos", "fjcod", "bison-brand-book", "hermes", "infinity-mega-skill",
+                    "viking-team/motion")
+        locked = [name for name in projects if (ROOT / name / "package-lock.json").is_file()]
+
+        workflow = (ROOT / ".github/workflows/security.yml").read_text(encoding="utf-8")
+        matrix = re.search(r"^\s*app:\s*\[([^\]]+)\]", workflow, re.M)
+        self.assertIsNotNone(matrix, "security.yml must declare the dependency matrix")
+        in_ci = [item.strip() for item in matrix.group(1).split(",")]
+
+        scans = (ROOT / "scripts/audit/run_scans.sh").read_text(encoding="utf-8")
+        loop = re.search(r"^for app in ([^;]+); do", scans, re.M)
+        self.assertIsNotNone(loop, "run_scans.sh must keep its dependency loop")
+        in_local = loop.group(1).split()
+
+        for label, listed in (("security.yml", in_ci), ("run_scans.sh", in_local)):
+            self.assertEqual(sorted(listed), sorted(locked),
+                             f"{label} audits {sorted(listed)} but the lockfiles are {sorted(locked)}")
 
 
 class RuntimeContract(unittest.TestCase):

@@ -9,7 +9,8 @@ import os
 import sys
 
 LICENSE_PATH = os.path.expanduser("~/managed-runtime")
-PIN = "b785c09e3e5d1623eaba7fa2bd70e4423e0b5892"
+PIN = "b785c09e3e5d1623eaba7fa2bd70e4423e0b5892"  # pragma: allowlist secret — upstream commit pin, published on GitHub
+
 SHELL_ALLOWLIST = {"ls", "cat", "grep", "git status", "git diff", "node --version", "python3 --version"}
 
 
