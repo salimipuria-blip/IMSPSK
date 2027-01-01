@@ -1,0 +1,124 @@
+diff --git a/app/api/auth.ts b~
+index 8c78c70..60895f2 100644
+--- a/app/api/auth.ts
++++ b~
+@@ -33,11 +33,16 @@ export function auth(req: NextRequest, modelProvider: ModelProvider) {
+   const hashedCode = md5.hash(accessCode ?? "").trim();
+ 
+   const serverConfig = getServerSideConfig();
+-  console.log("[Auth] allowed hashed codes: ", [...serverConfig.codes]);
+-  console.log("[Auth] got access code:", accessCode);
+-  console.log("[Auth] hashed access code:", hashedCode);
+-  console.log("[User IP] ", getIP(req));
+-  console.log("[Time] ", new Date().toLocaleString());
++  // Never log access codes, their hashes, or the allowed-code set: logs are
++  // routinely shipped to third parties and a hash of a low-entropy code is
++  // brute-forceable offline. Log only non-sensitive outcome metadata.
++  console.log("[Auth] attempt", {
++    needCode: serverConfig.needCode,
++    hasAccessCode: !!accessCode,
++    hasApiKey: !!apiKey,
++    ip: getIP(req),
++    time: new Date().toISOString(),
++  });
+ 
+   if (serverConfig.needCode && !serverConfig.codes.has(hashedCode) && !apiKey) {
+     return {
+diff --git a/jest.config.ts b~
+index 5f095df..040f226 100644
+--- a/jest.config.ts
++++ b~
+@@ -16,6 +16,8 @@ const config: Config = {
+     "^@/(.*)$": "<rootDir>/$1",
+   },
+   extensionsToTreatAsEsm: [".ts", ".tsx"],
++  // nanoid >=5.1 is ESM-only; let Jest transform it instead of ignoring it.
++  transformIgnorePatterns: ["/node_modules/(?!(nanoid)/)"],
+   injectGlobals: true,
+ };
+ 
+diff --git a/package.json b~
+index ceb92d7..8b486a4 100644
+--- a/package.json
++++ b~
+@@ -24,11 +24,11 @@
+     "@fortaine/fetch-event-source": "^3.0.6",
+     "@hello-pangea/dnd": "^16.5.0",
+     "@modelcontextprotocol/sdk": "^1.0.4",
+-    "@next/third-parties": "^14.1.0",
++    "@next/third-parties": "14.2.35",
+     "@svgr/webpack": "^6.5.1",
+     "@vercel/analytics": "^0.1.11",
+     "@vercel/speed-insights": "^1.0.2",
+-    "axios": "^1.7.5",
++    "axios": "1.23.0",
+     "clsx": "^2.1.1",
+     "emoji-picker-react": "^4.9.2",
+     "fuse.js": "^7.0.0",
+@@ -39,7 +39,7 @@
+     "markdown-to-txt": "^2.0.1",
+     "mermaid": "^10.6.1",
+     "nanoid": "^5.0.3",
+-    "next": "^14.1.1",
++    "next": "14.2.35",
+     "node-fetch": "^3.3.1",
+     "openapi-client-axios": "^7.5.5",
+     "react": "^18.2.0",
+@@ -93,5 +93,12 @@
+   "resolutions": {
+     "lint-staged/yaml": "^2.2.2"
+   },
+-  "packageManager": "yarn@1.22.19"
++  "packageManager": "yarn@1.22.19",
++  "overrides": {
++    "dompurify": "3.5.2",
++    "postcss": "^8.5.10",
++    "yaml": "^2.8.0",
++    "minimatch": "^10.0.0",
++    "micromatch": "^4.0.8"
++  }
+ }
+diff --git a/app/api/upstash/[action]/[...key]/route.ts b~
+index fcfef47..8f2df91 100644
+--- a/app/api/upstash/[action]/[...key]/route.ts
++++ b~
+@@ -55,10 +55,12 @@ async function handle(
+     duplex: "half",
+   };
+ 
+-  console.log("[Upstash Proxy]", targetUrl, fetchOptions);
++  // Do not log targetUrl/fetchOptions: they carry the storage key and the
++  // Authorization header. Method + action are enough for diagnostics.
++  console.log("[Upstash Proxy]", { method, action: params.action });
+   const fetchResult = await fetch(targetUrl, fetchOptions);
+ 
+-  console.log("[Any Proxy]", targetUrl, {
++  console.log("[Any Proxy]", {
+     status: fetchResult.status,
+     statusText: fetchResult.statusText,
+   });
+diff --git a~ b~
+new file mode 100644
+index 0000000..f805c45
+--- /dev/null
++++ b~
+@@ -0,0 +1,19 @@
++import * as fs from "fs";
++import * as path from "path";
++// Regression: server logs must never contain access codes, code hashes,
++// allowed-code sets, storage keys, or Authorization-bearing fetch options.
++const read = (p: string) => fs.readFileSync(path.join(process.cwd(), p), "utf8");
++describe("log redaction", () => {
++  it("auth.ts does not log codes or hashes", () => {
++    const src = read("app/api/auth.ts");
++    for (const line of src.split("\n").filter((l) => l.includes("console."))) {
++      expect(line).not.toMatch(/accessCode|hashedCode|serverConfig\.codes/);
++    }
++  });
++  it("upstash route does not log targetUrl or fetchOptions", () => {
++    const src = read("app/api/upstash/[action]/[...key]/route.ts");
++    for (const line of src.split("\n").filter((l) => l.includes("console."))) {
++      expect(line).not.toMatch(/targetUrl|fetchOptions/);
++    }
++  });
++});

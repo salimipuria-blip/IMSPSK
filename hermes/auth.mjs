@@ -38,6 +38,20 @@ async function sign(env, data) {
   return hex(await crypto.subtle.sign('HMAC', key, enc.encode(data)));
 }
 
+// A salt used when the username does not exist, so the derivation below still costs one PBKDF2 round.
+const TIMING_SALT = 'hermes-timing-equalizer-v1';
+
+/**
+ * Verify a password against an account record. The derivation runs even when the account is
+ * missing: skipping PBKDF2 made "no such user" measurably faster than "wrong password", which
+ * turns the login form into a username oracle. `derive` is injectable so a test can prove the
+ * call happens without paying for 100k iterations.
+ */
+export async function verifyPassword(password, acc, derive = hashPassword) {
+  const hash = await derive(String(password || ''), acc && acc.salt ? acc.salt : TIMING_SALT);
+  return { hash, ok: Boolean(acc && acc.hash && sameText(hash, acc.hash)) };
+}
+
 // Returns { token, user } or { error, status }.
 export async function login(env, username, password) {
   username = String(username || '').trim().toLowerCase();
@@ -46,7 +60,7 @@ export async function login(env, username, password) {
   const fails = env.MEMORY ? Number(await env.MEMORY.get(failKey)) || 0 : 0;
   if (fails >= MAX_FAILS) return { error: 'تلاش زیاد بود. ۱۵ دقیقهٔ دیگر دوباره امتحان کن.', status: 429 };
   const acc = await account(env, username);
-  const ok = acc && sameText(await hashPassword(password, acc.salt), acc.hash);
+  const { ok } = await verifyPassword(password, acc);
   if (!ok) {
     if (env.MEMORY) await env.MEMORY.put(failKey, String(fails + 1), { expirationTtl: 900 });
     return { error: 'نام کاربری یا رمز اشتباه است.', status: 401 };

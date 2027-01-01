@@ -5,11 +5,18 @@ node_modules/
 # Local secrets; sanitized examples remain versioned.
 .env
 .env.*
+# hermes/sync-secrets.mjs writes this for the duration of one `wrangler secret bulk` call.
+.secrets.tmp.json
 !.env.example
 !**/.env.example
 !**/.env.*.example
 
+# Audit toolchain venv (scripts/audit/run_scans.sh), recreated per machine
+.venv/
+
 # Build outputs
+build.log
+infinity-mega-skill/release/
 dist/
 build/
 .vite/

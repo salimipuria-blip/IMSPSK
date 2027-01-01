@@ -1,0 +1,42 @@
+{
+  "id": "project.n8n",
+  "name": "n8n",
+  "kind": "project",
+  "scope": "global",
+  "owner": "imspsk-global",
+  "consumers": [
+    "*"
+  ],
+  "imspsk_target": "integrations/n8n",
+  "status": "connected",
+  "version": "2.50.20 (npm pin; tag n8n@2.50.20, SHA 74a3726134025f8bdb3af008483b08b5b1b6e852)",
+  "license": "Sustainable Use License 1.0 (source-available؛ فایل‌های .ee. نیازمند مجوز Enterprise)",
+  "connection": {
+    "adapter_path": "integrations/n8n",
+    "adapter_present": true,
+    "registry_registered": true,
+    "branch": "feat/global-capability-registry-production",
+    "pull_request": "https://github.com/salimipuria-blip/IMSPSK/pull/199"
+  },
+  "production": {
+    "ready": false,
+    "gate": "PARTIAL",
+    "blockers_fa": [
+      "میزبان همیشه‌روشن رایگان بدون کارت برای ایران اثبات نشده است.",
+      "مجوز Sustainable Use برای عرضه hosted/تجاری و قابلیت‌های .ee. بازبینی حقوقی/مجوز Enterprise می‌خواهد.",
+      "overrideهای گسترده جهش نسخه اصلی با legacy-peer-deps هستند و سازگاری بلندمدت همه نودها اثبات نشده است."
+    ],
+    "security_controls": [
+      "فقط loopback یا پشت احراز",
+      "داده حساس به provider رایگان ارسال نشود",
+      "بدون هزینه/حذف/مرج/دیپلوی بدون تأیید جدا"
+    ]
+  },
+  "evidence": {
+    "checked_at": "2026-12-29T03:45:00+03:30",
+    "result": "PARTIAL",
+    "summary_fa": "wrapper ایزوله با override هر ۲۵ بسته آسیب‌پذیر: OSV از ۱۴۹ رکورد به صفر (۱۷۰۱ بسته)، نصب کامل خروج ۰ و تست سخت‌سازی/پشتیبان/بازیابی خروج ۰",
+    "artifact": "integrations/global-registry/evidence/2026-12-29.json"
+  },
+  "notes_fa": "نصب/اجرای ایزوله محلی؛ هنوز به رجیستری سراسری IMSPSK وصل نشده و مصرف‌کننده خاصی مالکش نیست."
+}

@@ -1,0 +1,41 @@
+{
+  "id": "skill.arex-3-2",
+  "name": "infinity_mega_skill_arex_3_2",
+  "kind": "skill",
+  "scope": "global",
+  "owner": "imspsk-global",
+  "consumers": [
+    "*"
+  ],
+  "imspsk_target": "library/skills/arex-3-2",
+  "status": "connected",
+  "version": "3.2",
+  "license": "Owner-controlled (IMSPSK global capability; no third-party redistribution grant)",
+  "connection": {
+    "adapter_path": "library/skills/arex-3-2",
+    "adapter_present": true,
+    "registry_registered": true,
+    "branch": "feat/global-capability-registry-production",
+    "pull_request": "https://github.com/salimipuria-blip/IMSPSK/pull/199"
+  },
+  "production": {
+    "ready": false,
+    "gate": "PARTIAL",
+    "blockers_fa": [
+      "اجرای واقعی هم‌شرایط دست‌کم ۲۰ وظیفه واقعی در دو بازوی AREX 3.2 و 6.2 با مدل/ابزار/بودجه یکسان و ثبت هزینه/زمان واقعی، تمرین بازگشت روی وظیفه واقعی و تصمیم صریح مالک پس از جدول کامل هنوز انجام نشده؛ مدل محلی ۱٫۵B نماینده پروداکشن نیست و خودارزیابی راستی‌آزمایی مستقل نیست."
+    ],
+    "security_controls": [
+      "allowlist پین‌شده",
+      "بدون راز در رجیستری عمومی",
+      "مصرف‌کننده فقط با شناسه و نسخه ارجاع می‌دهد"
+    ]
+  },
+  "evidence": {
+    "checked_at": "2026-12-29T03:45:00+03:30",
+    "result": "PARTIAL",
+    "summary_fa": "هارنس بنچمارک سخت‌سازی شد: نقض بحرانی گیت را می‌بندد، ۲۷ بررسی تست پاس، CLI روی فیکسچر مصنوعی PARTIAL؛ بنچمارک واقعی هنوز نیست",
+    "artifact": "integrations/global-registry/evidence/2026-12-29.json"
+  },
+  "notes_fa": "روش AREX قابل استفاده سراسری است؛ مأموریت فعلی IMS یک مصرف‌کننده است.",
+  "doc_sha256": "34bf41a1e982c60126940b5ed1ec0645f847847acefd3b394e03a1fd6feaa158"
+}
