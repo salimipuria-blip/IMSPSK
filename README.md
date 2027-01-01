@@ -2,6 +2,8 @@
 
 همهٔ پروژه‌های پوریا در یک مخزن قرار دارند؛ پروژه‌ها پوشه، تست، مالکیت داده و چرخهٔ انتشار جدا دارند. جدول زیر **مرز محصول و دفتر جریان هر پروژه** را مشخص می‌کند. جزئیات وضعیت/باگ‌ها/کارهای بعدی در `PROGRESS.md` همان پوشه است؛ تغییرات CI و cross-project در [دفتر جریان ریشه](PROGRESS.md) ثبت می‌شود و دستور فنی دقیق در [فهرست دستورالعمل‌های پروژه](docs/directives/README.md) نگهداری می‌شود.
 
+**[اتصال سریع Arena برای Codex، OpenCode و عامل‌ها](https://github.com/salimipuria-blip/Puria-Salimi-INFINITY-MEGA-SKILL-/blob/claude/p0-core-slice/docs/ARENA-QUICKSTART.fa.md)**
+
 ## پروژه‌ها
 
 | پروژه | پوشه / مرز | دستور بررسی کوتاه | دفتر جریان | دستور توسعه |
@@ -18,10 +20,15 @@
 | **کنسول آیفون مگااسکیل** — PWA جست‌وجوی مهارت/دستور تست | `mobile/` | `node scripts/doctor.mjs mobile` | [PROGRESS](mobile/PROGRESS.md) · [README](mobile/README.md) | [11](docs/directives/11-mobile-console.md) |
 | **استیکرهای وایکینگ آفرود** — ۱۲ پک PNG و سورس | `brands/viking-offroad/` | `node scripts/doctor.mjs brand-stickers` | [PROGRESS](brands/viking-offroad/PROGRESS.md) · [README](brands/viking-offroad/stickers/README.md) | [09](docs/directives/09-viking-brand-assets.md) |
 | **قالب پست/استوری وایکینگ** — HTML به PNG با Playwright | `brand/viking/` | `node scripts/doctor.mjs brand-viking` | [PROGRESS](brand/viking/PROGRESS.md) · [README](brand/viking/README.md) | [10](docs/directives/10-viking-content-renderer.md) |
+| **مِتاکد / Infinity Mega Skill** — ایجنت کدنویسِ خودتکامل، آمادهٔ Netlify | `infinity-mega-skill/` | `node scripts/doctor.mjs infinity` | [PROGRESS](infinity-mega-skill/PROGRESS.md) · [README](infinity-mega-skill/README.md) | [13](docs/directives/13-infinity-mega-skill.md) |
 
 ## بررسی و دیباگ پروژه‌ها
 
 `node scripts/doctor.mjs` ترتیب گیت‌های همهٔ پروژه‌ها را اجرا می‌کند؛ با شناسه فقط همان پروژه را بررسی کن:
+
+اتصال Codex به روتر Arena در کنار اشتراک ChatGPT Plus: [راهنمای Codex و Arena](docs/CODEX_ARENA.md).
+بررسی منابع Arena و ایده‌های اجرایی روی پروژه‌ها: [Arena و ایده‌ها](docs/ARENA_IDEAS.md).
+مدل‌های Arena (از جمله خانوادهٔ کلاد و Fable 5.2) و روش بررسی دسترسی کلید: [مدل‌ها](docs/ARENA_MODELS.md).
 
 ```bash
 node scripts/doctor.mjs                         # همهٔ پروژه‌ها
@@ -48,3 +55,27 @@ CI واحد در `.github/workflows/ci.yml` گیت‌های کد، تست، type
 ## انتشار سایت‌های قدیمی
 
 `fjcod/`، `viking-team/` و `bison-brand-book/` هنوز از مخازن/اتصال‌های قدیمی منتشر می‌شوند؛ تغییر اینجا لزوماً روی سایت زنده نمی‌رود. پیش از Archive مخزن قدیمی، اتصال Vercel را با Root Directory پوشهٔ پروژه به همین مخزن منتقل و یک deployment واقعی را جداگانه تأیید کن. دستورهای دقیق در [ROADMAP.md](ROADMAP.md) هستند.
+
+## امنیت و ممیزی (نسخهٔ ۲۰۲۶.۱۱.۰)
+
+هر یافتهٔ ممیزی به یک گیتِ اجراشدنی تبدیل شده است، نه یک ادعا در سند:
+
+| گیت | ابزار | کجا اجرا می‌شود |
+| --- | --- | --- |
+| قرارداد ممیزی (پین اکشن‌ها، هدرها، پرووننس، ممنوعیت `curl` به شل) | `python3 -m unittest tests.test_audit_contract` | pre-commit، `repo_health_check.sh`، CI |
+| اسکن راز | gitleaks (تاریخ کامل) + `detect-secrets` با `.secrets.baseline` | `security.yml`، pre-commit |
+| تحلیل ایستا | Semgrep با قواعد پروژه در `.semgrep/rules.yml` + قواعد رجیستری | `security.yml` |
+| سخت‌سازی ورک‌فلوها | `zizmor` (persona: auditor) | `security.yml`، محلی |
+| آسیب‌پذیری وابستگی‌ها | `npm audit` روی lockfileهای متعهدشده | `security.yml` |
+| SBOM + پرووننس مهارت‌ها | `scripts/audit/make_sbom.mjs`، `scripts/audit/skill_provenance.py` | CI + هلث‌چک |
+
+```bash
+python3 -m venv .venv && . .venv/bin/activate
+pip install semgrep bandit detect-secrets zizmor
+bash scripts/audit/run_scans.sh          # همهٔ گیت‌ها + خروجی در docs/audit/
+```
+
+* گزارش کامل اصلاحات: [`docs/AUDIT_REMEDIATION_2026-11-04.md`](docs/AUDIT_REMEDIATION_2026-11-04.md)
+* ممیزی عمیق ۲۰۲۶-۱۲-۲۹ (advisoryهای وابستگی + سخت‌سازی هرمس/لیتوس): [`docs/AUDIT_DEEP_2026-12-29.md`](docs/AUDIT_DEEP_2026-12-29.md)
+* سیاست گزارش آسیب‌پذیری: [`SECURITY.md`](SECURITY.md)
+* مجوز و متون شخص ثالث: [`LICENSE`](LICENSE)، [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md)

@@ -1,28 +1,28 @@
 {
  "schema_version": 1,
  "counts": {
-  "skills": 5964,
-  "triggers": 29878,
+  "skills": 5991,
+  "triggers": 30073,
   "colliding_triggers": 0,
   "incomplete_skills": 0,
-  "routable_skills": 5964
+  "routable_skills": 5991
  },
  "domains": {
-  "agents-automation": 746,
+  "agents-automation": 751,
   "business-sales": 485,
   "content-writing": 161,
   "data-spreadsheets": 296,
-  "general": 247,
+  "general": 248,
   "graphic-design": 230,
-  "image-ai": 117,
-  "knowledge-research": 329,
-  "product-design": 145,
+  "image-ai": 118,
+  "knowledge-research": 330,
+  "product-design": 161,
   "prompt-requirements": 338,
   "skill-development": 249,
   "social-media": 259,
   "travel-outdoors": 439,
-  "video-ai": 123,
-  "web-development": 1800
+  "video-ai": 124,
+  "web-development": 1802
  },
  "collisions": [],
  "skills": [
@@ -10918,6 +10918,214 @@
     "image ai drone photography legal prompts",
     "پرامپت/راهنمای عکس هوایی (با رعایت قوانین)",
     "sakht va virayesh aks drone photography legal prompts"
+   ]
+  },
+  {
+   "name": "ds-accessibility-a11y",
+   "domain": "product-design",
+   "source_path": "library/skills/ds-accessibility-a11y/SKILL.md",
+   "triggers": [
+    "ds-accessibility-a11y",
+    "ds accessibility a11y",
+    "design system ds accessibility a11y",
+    "ds-accessibility-a11y css",
+    "ds-accessibility-a11y component",
+    "دسترسی‌پذیری و WCAG، فوکوس و کنتراست (ds-accessibility-a11y)"
+   ]
+  },
+  {
+   "name": "ds-button-system",
+   "domain": "product-design",
+   "source_path": "library/skills/ds-button-system/SKILL.md",
+   "triggers": [
+    "ds-button-system",
+    "ds button system",
+    "design system ds button system",
+    "ds-button-system css",
+    "ds-button-system component",
+    "سیستم دکمه و حالت‌های تعاملی (ds-button-system)"
+   ]
+  },
+  {
+   "name": "ds-card-layout-system",
+   "domain": "product-design",
+   "source_path": "library/skills/ds-card-layout-system/SKILL.md",
+   "triggers": [
+    "ds-card-layout-system",
+    "ds card layout system",
+    "design system ds card layout system",
+    "ds-card-layout-system css",
+    "ds-card-layout-system component",
+    "کارت، شبکه و چیدمان محتوا (ds-card-layout-system)"
+   ]
+  },
+  {
+   "name": "ds-component-preview",
+   "domain": "product-design",
+   "source_path": "library/skills/ds-component-preview/SKILL.md",
+   "triggers": [
+    "ds-component-preview",
+    "ds component preview",
+    "design system ds component preview",
+    "ds-component-preview css",
+    "ds-component-preview component",
+    "پیش‌نمایش یک‌صفحه‌ای کامپوننت (ds-component-preview)"
+   ]
+  },
+  {
+   "name": "ds-construction-directives",
+   "domain": "product-design",
+   "source_path": "library/skills/ds-construction-directives/SKILL.md",
+   "triggers": [
+    "ds-construction-directives",
+    "ds construction directives",
+    "design system ds construction directives",
+    "ds-construction-directives css",
+    "ds-construction-directives component",
+    "دستورالعمل ساخت فاز‌به‌فاز سیستم طراحی (ds-construction-directives)"
+   ]
+  },
+  {
+   "name": "ds-data-display-system",
+   "domain": "product-design",
+   "source_path": "library/skills/ds-data-display-system/SKILL.md",
+   "triggers": [
+    "ds-data-display-system",
+    "ds data display system",
+    "design system ds data display system",
+    "ds-data-display-system css",
+    "ds-data-display-system component",
+    "نمایش داده، جدول و کارت آماری (ds-data-display-system)"
+   ]
+  },
+  {
+   "name": "ds-design-system-master",
+   "domain": "product-design",
+   "source_path": "library/skills/ds-design-system-master/SKILL.md",
+   "triggers": [
+    "ds-design-system-master",
+    "ds design system master",
+    "design system ds design system master",
+    "ds-design-system-master css",
+    "ds-design-system-master component",
+    "مستند مستر و حاکمیت سیستم طراحی (ds-design-system-master)"
+   ]
+  },
+  {
+   "name": "ds-design-tokens",
+   "domain": "product-design",
+   "source_path": "library/skills/ds-design-tokens/SKILL.md",
+   "triggers": [
+    "ds-design-tokens",
+    "ds design tokens",
+    "design system ds design tokens",
+    "ds-design-tokens css",
+    "ds-design-tokens component",
+    "توکن‌های رنگ، فاصله و تایپوگرافی (ds-design-tokens)"
+   ]
+  },
+  {
+   "name": "ds-feedback-system",
+   "domain": "product-design",
+   "source_path": "library/skills/ds-feedback-system/SKILL.md",
+   "triggers": [
+    "ds-feedback-system",
+    "ds feedback system",
+    "design system ds feedback system",
+    "ds-feedback-system css",
+    "ds-feedback-system component",
+    "بازخورد، هشدار، توست و مودال (ds-feedback-system)"
+   ]
+  },
+  {
+   "name": "ds-form-input-system",
+   "domain": "product-design",
+   "source_path": "library/skills/ds-form-input-system/SKILL.md",
+   "triggers": [
+    "ds-form-input-system",
+    "ds form input system",
+    "design system ds form input system",
+    "ds-form-input-system css",
+    "ds-form-input-system component",
+    "فرم، ورودی، انتخابگر و اعتبارسنجی (ds-form-input-system)"
+   ]
+  },
+  {
+   "name": "ds-icon-system",
+   "domain": "product-design",
+   "source_path": "library/skills/ds-icon-system/SKILL.md",
+   "triggers": [
+    "ds-icon-system",
+    "ds icon system",
+    "design system ds icon system",
+    "ds-icon-system css",
+    "ds-icon-system component",
+    "سیستم آیکون SVG و نام‌گذاری (ds-icon-system)"
+   ]
+  },
+  {
+   "name": "ds-motion-animation",
+   "domain": "product-design",
+   "source_path": "library/skills/ds-motion-animation/SKILL.md",
+   "triggers": [
+    "ds-motion-animation",
+    "ds motion animation",
+    "design system ds motion animation",
+    "ds-motion-animation css",
+    "ds-motion-animation component",
+    "انیمیشن، ترنزیشن و حرکت (ds-motion-animation)"
+   ]
+  },
+  {
+   "name": "ds-navigation-system",
+   "domain": "product-design",
+   "source_path": "library/skills/ds-navigation-system/SKILL.md",
+   "triggers": [
+    "ds-navigation-system",
+    "ds navigation system",
+    "design system ds navigation system",
+    "ds-navigation-system css",
+    "ds-navigation-system component",
+    "ناوبری، منو، تب و صفحه‌بندی (ds-navigation-system)"
+   ]
+  },
+  {
+   "name": "ds-professional-references",
+   "domain": "product-design",
+   "source_path": "library/skills/ds-professional-references/SKILL.md",
+   "triggers": [
+    "ds-professional-references",
+    "ds professional references",
+    "design system ds professional references",
+    "ds-professional-references css",
+    "ds-professional-references component",
+    "مراجع حرفه‌ای سیستم طراحی (ds-professional-references)"
+   ]
+  },
+  {
+   "name": "ds-responsive-grid",
+   "domain": "product-design",
+   "source_path": "library/skills/ds-responsive-grid/SKILL.md",
+   "triggers": [
+    "ds-responsive-grid",
+    "ds responsive grid",
+    "design system ds responsive grid",
+    "ds-responsive-grid css",
+    "ds-responsive-grid component",
+    "گرید ریسپانسیو ۱۲ ستونی (ds-responsive-grid)"
+   ]
+  },
+  {
+   "name": "ds-theme-dark-light",
+   "domain": "product-design",
+   "source_path": "library/skills/ds-theme-dark-light/SKILL.md",
+   "triggers": [
+    "ds-theme-dark-light",
+    "ds theme dark light",
+    "design system ds theme dark light",
+    "ds-theme-dark-light css",
+    "ds-theme-dark-light component",
+    "تم تاریک و روشن و تغییر آن (ds-theme-dark-light)"
    ]
   },
   {
@@ -77604,6 +77812,182 @@
     "کامیت",
     "حل تعارض",
     "انتشار نسخه"
+   ]
+  },
+  {
+   "name": "arex-3-2",
+   "domain": "agents-automation",
+   "source_path": "library/skills/arex-3-2/SKILL.md",
+   "triggers": [
+    "arex-3-2",
+    "arex 3 2",
+    "agents-automation arex 3 2",
+    "موتور مهندسی بازگشتی تطبیقی AREX 3.2 برای IMS (نامزد معماری، در انتظار اعتبارسنجی تجربی)",
+    "موتور مهندسی بازگشتی تطبیقی AREX 3.2 برای IMS (نامزد معماری، در انتظار اعتبارسنجی تجربی) — وقتی کاربر بهینه‌سازی پرامپت و اجرای شاهد‌محور با AREX 3.2 می‌خواهد",
+    "arex 3.2",
+    "adaptive recursive engineering",
+    "مهندسی بازگشتی تطبیقی",
+    "بهینه‌سازی پرامپت AREX"
+   ]
+  },
+  {
+   "name": "arex-6-1",
+   "domain": "agents-automation",
+   "source_path": "library/skills/arex-6-1/SKILL.md",
+   "triggers": [
+    "arex-6-1",
+    "arex 6 1",
+    "agents-automation arex 6 1",
+    "AREX 6.1 نسخه بازگشت مطمئن Infinity Mega Skill (rollback)",
+    "AREX 6.1 نسخه بازگشت مطمئن Infinity Mega Skill (rollback) — وقتی کاربر بازگشت به نسخه پایدار 6.1 یا مقایسه با 6.2 می‌خواهد",
+    "arex 6.1",
+    "arex rollback",
+    "بازگشت AREX",
+    "نسخه پایدار AREX"
+   ]
+  },
+  {
+   "name": "arex-6-2",
+   "domain": "agents-automation",
+   "source_path": "library/skills/arex-6-2/SKILL.md",
+   "triggers": [
+    "arex-6-2",
+    "arex 6 2",
+    "agents-automation arex 6 2",
+    "AREX 6.2 پیش‌فرض عملیاتی Infinity Mega Skill با کامپایل مأموریت و راستی‌آزمایی مستقل",
+    "AREX 6.2 پیش‌فرض عملیاتی Infinity Mega Skill با کامپایل مأموریت و راستی‌آزمایی مستقل — وقتی کاربر اجرای مهندسی خودکار شاهد‌محور روی IMS می‌خواهد",
+    "arex 6.2",
+    "infinity mega skill arex",
+    "مهندسی خودکار IMS",
+    "کامپایل مأموریت AREX"
+   ]
+  },
+  {
+   "name": "custom-connector-setup",
+   "domain": "agents-automation",
+   "source_path": "library/skills/custom-connector-setup/SKILL.md",
+   "triggers": [
+    "custom-connector-setup",
+    "custom connector setup",
+    "agents-automation custom connector setup",
+    "اتصال سرویس بدون کانکتور آماده از راه API یا MCP با اعتبارنامه در مسیر امن",
+    "اتصال سرویس بدون کانکتور آماده از راه API یا MCP با اعتبارنامه در مسیر امن — وقتی کاربر وصل‌کردن سرویس تازه به Muse می‌خواهد",
+    "custom connector",
+    "اتصال سرویس تازه",
+    "کانکتور سفارشی",
+    "mcp connector setup"
+   ]
+  },
+  {
+   "name": "custom-connector-website-signin",
+   "domain": "agents-automation",
+   "source_path": "library/skills/custom-connector-website-signin/SKILL.md",
+   "triggers": [
+    "custom-connector-website-signin",
+    "custom connector website signin",
+    "agents-automation custom connector website signin",
+    "بررسی مسیر ورود وب‌سایت و ثبت‌نام اول‌بار پیش از قول‌دادن ورود با گوگل",
+    "بررسی مسیر ورود وب‌سایت و ثبت‌نام اول‌بار پیش از قول‌دادن ورود با گوگل — وقتی سرویس فقط ورود ایمیل و رمز دارد یا ثبت‌نام اول‌بار لازم است",
+    "website sign in check",
+    "بررسی ورود سایت",
+    "ثبت‌نام اول‌بار سرویس",
+    "ورود بدون گوگل"
+   ]
+  },
+  {
+   "name": "garbled-voice-message-recovery",
+   "domain": "general",
+   "source_path": "library/skills/garbled-voice-message-recovery/SKILL.md",
+   "triggers": [
+    "garbled-voice-message-recovery",
+    "garbled voice message recovery",
+    "general garbled voice message recovery",
+    "بازیابی معنای پیام صوتی خراب‌شده از بافت و عکس بدون پرسیدن دوباره از کاربر",
+    "بازیابی معنای پیام صوتی خراب‌شده از بافت و عکس بدون پرسیدن دوباره از کاربر — وقتی متن تبدیل گفتار خراب یا به زبان دیگری آمده است",
+    "garbled voice message",
+    "پیام صوتی خراب",
+    "بازیابی ویس خراب",
+    "تبدیل گفتار اشتباه"
+   ]
+  },
+  {
+   "name": "large-item-by-item-audit",
+   "domain": "knowledge-research",
+   "source_path": "library/skills/large-item-by-item-audit/SKILL.md",
+   "triggers": [
+    "large-item-by-item-audit",
+    "large item by item audit",
+    "knowledge-research large item by item audit",
+    "ممیزی بزرگ تک‌به‌تک با فهرست کامل و برش پارتو در زبان ساده",
+    "ممیزی بزرگ تک‌به‌تک با فهرست کامل و برش پارتو در زبان ساده — وقتی کاربر ممیزی کامل همه ریپوها یا گزینه‌ها را تک‌به‌تک می‌خواهد",
+    "item by item audit",
+    "ممیزی تک‌به‌تک",
+    "قانون پارتو ممیزی",
+    "فهرست کامل ممیزی"
+   ]
+  },
+  {
+   "name": "motion-design",
+   "domain": "video-ai",
+   "source_path": "library/skills/motion-design/SKILL.md",
+   "triggers": [
+    "motion-design",
+    "motion design",
+    "video-ai motion design",
+    "موشن حرفه‌ای فارسی با تایپوگرافی جنبشی و ریتم هم‌گام با بیت برای فروشگاه و ریل",
+    "موشن حرفه‌ای فارسی با تایپوگرافی جنبشی و ریتم هم‌گام با بیت برای فروشگاه و ریل — وقتی کاربر موشن، تیزر یا ریل حرفه‌ای فارسی می‌خواهد",
+    "motion design farmod",
+    "موشن فروشگاه",
+    "تایپوگرافی جنبشی فارسی",
+    "kinetic typography fa"
+   ]
+  },
+  {
+   "name": "opencode-codespaces-direct-access",
+   "domain": "web-development",
+   "source_path": "library/skills/opencode-codespaces-direct-access/SKILL.md",
+   "triggers": [
+    "opencode-codespaces-direct-access",
+    "opencode codespaces direct access",
+    "web-development opencode codespaces direct access",
+    "دسترسی مستقیم و تست‌شده به OpenCode در GitHub Codespaces از گوشی",
+    "دسترسی مستقیم و تست‌شده به OpenCode در GitHub Codespaces از گوشی — وقتی کاربر لینک مستقیم OpenCode خودش را می‌خواهد",
+    "opencode codespaces",
+    "لینک مستقیم اوپن‌کد",
+    "opencode direct access",
+    "کداسپیس اوپن‌کد"
+   ]
+  },
+  {
+   "name": "photo-grounded-image-editing",
+   "domain": "image-ai",
+   "source_path": "library/skills/photo-grounded-image-editing/SKILL.md",
+   "triggers": [
+    "photo-grounded-image-editing",
+    "photo grounded image editing",
+    "image-ai photo grounded image editing",
+    "ویرایش عکس کاربر با متن دقیق و جای درست المان‌ها بر اساس خود عکس",
+    "ویرایش عکس کاربر با متن دقیق و جای درست المان‌ها بر اساس خود عکس — وقتی کاربر پوستر یا پس‌زمینه با متن دقیق برند روی عکس خودش می‌خواهد",
+    "photo grounded editing",
+    "ویرایش عکس با متن دقیق",
+    "عکس گرافیتی برند",
+    "exact text image edit"
+   ]
+  },
+  {
+   "name": "publish-space-public-link",
+   "domain": "web-development",
+   "source_path": "library/skills/publish-space-public-link/SKILL.md",
+   "triggers": [
+    "publish-space-public-link",
+    "publish space public link",
+    "web-development publish space public link",
+    "انتشار فضای ساخته‌شده با لینک عمومی تست‌شده برای بازشدن بیرون از Muse",
+    "انتشار فضای ساخته‌شده با لینک عمومی تست‌شده برای بازشدن بیرون از Muse — وقتی کاربر لینک عمومی برای دسکتاپ یا گوشی دیگر می‌خواهد",
+    "public link space",
+    "لینک عمومی فضا",
+    "انتشار لینک عمومی",
+    "publish space link"
    ]
   }
  ]

@@ -1,9 +1,9 @@
 // node --test hermes/  (Node 20+, no dependencies)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import worker, { webhookSecret, appKey, setupKey, chunks, MODELS, CF_MODELS } from './worker.mjs';
+import worker, { webhookSecret, appKey, setupKey, secretEqual, chunks, MODELS, CF_MODELS } from './worker.mjs';
 import { imageRequest, sizeFor, IMAGE_MODEL } from './image.mjs';
-import { hashPassword } from './auth.mjs';
+import { hashPassword, verifyPassword } from './auth.mjs';
 import { USERS } from './users.mjs';
 import { loadLog, loadNotes, addNote, appendTurn, archiveAndClear, clearNotes } from './memory.mjs';
 
@@ -318,6 +318,55 @@ test('team login: wrong password is refused, then too many tries are throttled',
   assert.equal((await loginAs(env, 'tester', 'pass-1234')).status, 429);
 });
 
+test('login is throttled per client, so one client cannot spray many usernames', async () => {
+  const env = baseEnv();
+  const attempt = (name, ip) => worker.fetch(new Request('https://x.workers.dev/api/login', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'cf-connecting-ip': ip },
+    body: JSON.stringify({ username: name, password: 'nope' }),
+  }), env, {});
+  for (let i = 0; i < 40; i += 1) assert.equal((await attempt(`spray-${i}`, '203.0.113.9')).status, 401);
+  const limited = await attempt('spray-final', '203.0.113.9');
+  assert.equal(limited.status, 429);
+  assert.ok(Number(limited.headers.get('retry-after')) > 0);
+  // The window is per client: a second address still reaches the per-account check.
+  assert.equal((await attempt('spray-final', '198.51.100.7')).status, 401);
+});
+
+test('every response carries framing, sniffing and transport headers', async () => {
+  const env = baseEnv();
+  for (const path of ['/', '/app', '/trip', '/manifest.webmanifest', '/icon.svg']) {
+    const res = await worker.fetch(new Request(`https://hermes.example.workers.dev${path}`), env, {});
+    assert.equal(res.headers.get('x-frame-options'), 'DENY', path);
+    assert.equal(res.headers.get('x-content-type-options'), 'nosniff', path);
+    assert.match(res.headers.get('content-security-policy') || '', /frame-ancestors 'none'/, path);
+    assert.equal(res.headers.get('referrer-policy'), 'no-referrer', path);
+  }
+  const forbidden = await post(env, message('hi'), 'wrong');
+  assert.equal(forbidden.headers.get('x-frame-options'), 'DENY');
+  assert.equal(forbidden.headers.get('x-content-type-options'), 'nosniff');
+});
+
+test('secretEqual accepts only an exact match and never short-circuits on a shared prefix', () => {
+  assert.equal(secretEqual('abc123', 'abc123'), true);
+  assert.equal(secretEqual('abc123', 'abc124'), false);
+  assert.equal(secretEqual('abc', 'abcd'), false);
+  assert.equal(secretEqual(undefined, ''), true); // both normalize to the empty string
+  assert.equal(secretEqual(undefined, 'x'), false);
+});
+
+test('an unknown username still pays the password derivation, so login is not a username oracle', async () => {
+  const calls = [];
+  const derive = async (password, salt) => { calls.push({ password, salt }); return await hashPassword(password, salt); };
+  const missing = await verifyPassword('nope', null, derive);
+  assert.equal(missing.ok, false);
+  assert.equal(calls.length, 1, 'PBKDF2 must run even for a username that does not exist');
+  assert.equal(typeof calls[0].salt, 'string');
+  const real = { salt: 's', hash: await hashPassword('right-pass', 's') };
+  assert.deepEqual((await verifyPassword('right-pass', real, derive)).ok, true);
+  assert.deepEqual((await verifyPassword('wrong-pass', real, derive)).ok, false);
+});
+
 test('team member chats with private memory and a personal system prompt', async () => {
   const env = baseEnv();
   const calls = mockFetch();
@@ -351,7 +400,14 @@ test('admin sees the team; members can change their password', async () => {
   const token = (await loginAs(env, 'tester', 'pass-1234')).body.token;
   assert.equal((await callApi(env, '/api/password', { old: 'wrong', new: 'new-pass-99' }, token)).status, 401);
   assert.equal((await callApi(env, '/api/password', { old: 'pass-1234', new: 'short' }, token)).status, 400);
-  assert.equal((await callApi(env, '/api/password', { old: 'pass-1234', new: 'new-pass-99' }, token)).status, 200);
+  const rotated = await callApi(env, '/api/password', { old: 'pass-1234', new: 'new-pass-99' }, token);
+  assert.equal(rotated.status, 200);
+  // Session rotation on password change: the token presented above is now dead,
+  // and the fresh token in the response is the only way to keep working.
+  assert.equal((await callApi(env, '/api/me', undefined, token)).status, 401,
+    'the pre-rotation session must be signed out');
+  assert.ok(rotated.body.token && rotated.body.token !== token, 'a fresh session is issued');
+  assert.equal((await callApi(env, '/api/me', undefined, rotated.body.token)).status, 200);
   assert.equal((await loginAs(env, 'tester', 'pass-1234')).status, 401);
   assert.equal((await loginAs(env, 'tester', 'new-pass-99')).status, 200);
 });
@@ -776,12 +832,30 @@ test('Telegram photo is shown to Gemini with its caption and kept in memory as t
 
 test('photo without Gemini: Workers AI describes it, then the text brain answers', async () => {
   const env = { ...baseEnv(), GEMINI_API_KEY: undefined, AI: { calls: [], async run(model, input) {
-    this.calls.push({ model, input }); return model.includes('llava') ? { description: 'a jeep in a forest' } : { response: 'جیپ در جنگل' }; } } };
+    this.calls.push({ model, input }); return model.includes('moondream') ? { answer: 'a jeep in a forest' } : { response: 'جیپ در جنگل' }; } } };
   const calls = mediaFetch();
   await post(env, { message: { chat: { id: Number(OWNER), type: 'private' }, from: { id: Number(OWNER) }, photo: [{ file_id: 'p1' }] } });
-  assert.equal(env.AI.calls[0].model, '@cf/llava-hf/llava-1.5-7b-hf');
+  assert.equal(env.AI.calls[0].model, '@cf/moondream/moondream3.1-9B-A2B');
+  assert.equal(env.AI.calls[0].input.task, 'query');
+  assert.equal(env.AI.calls[0].input.stream, false);
+  assert.match(env.AI.calls[0].input.image, /^data:image\/jpeg;base64,/);
   assert.match(env.AI.calls[1].input.messages.at(-1).content, /a jeep in a forest/);
   assert.deepEqual(sent(calls), ['جیپ در جنگل']);
+});
+
+test('vision failure gives an honest response and the next text turn still succeeds', async () => {
+  const env = { ...baseEnv(), GEMINI_API_KEY: undefined, AI: { async run(model) {
+    if (model.includes('moondream')) throw new Error('410 Gone');
+    return { response: 'متن سالم است' };
+  } } };
+  const calls = mediaFetch();
+  await post(env, { message: { chat: { id: Number(OWNER), type: 'private' }, from: { id: Number(OWNER) },
+    photo: [{ file_id: 'p1' }] } });
+  await post(env, message('سلام'));
+  assert.deepEqual(sent(calls), [
+    'فعلاً نتوانستم عکس را بررسی کنم. دوباره بفرست یا جزئیاتش را در پیام بنویس.',
+    'متن سالم است',
+  ]);
 });
 
 test('Gemini answers with Google Search and lists sources', async () => {

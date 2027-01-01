@@ -1,0 +1,43 @@
+{
+  "id": "skillpack.mksglu-context-mode",
+  "name": "mksglu-context-mode",
+  "kind": "skillpack",
+  "scope": "global",
+  "owner": "imspsk-global",
+  "consumers": [
+    "*"
+  ],
+  "imspsk_target": "library/skills/mksglu-context-mode",
+  "status": "connected",
+  "version": "2.2.24 (pinned source SHA d1c6a98a988a8601d1140358ad02ae83493b5052)",
+  "license": "Elastic License 2.0 (source-available؛ عرضه hosted رقیب محدود)",
+  "connection": {
+    "adapter_path": "library/skills/mksglu-context-mode",
+    "adapter_present": true,
+    "registry_registered": true,
+    "branch": "feat/global-capability-registry-production",
+    "pull_request": "https://github.com/salimipuria-blip/IMSPSK/pull/199"
+  },
+  "production": {
+    "ready": true,
+    "gate": "PASS",
+    "blockers_fa": [],
+    "security_controls": [
+      "فقط allowlist بازبینی‌شده و پین‌شده",
+      "بدون فعال‌سازی همگانی",
+      "بدون راز در IMSPSK عمومی",
+      "اسکوپ PASS: استفاده داخلی سراسری فقط از راه آداپتور allowlist پین‌شده (۵ ابزار مجاز)",
+      "ctx_execute فقط در سندباکس bwrap بدون شبکه؛ ctx_upgrade و ctx_purge فقط با تأیید صریح",
+      "نگهداری ایندکس با TTL و پاک‌سازی محصور dry-run پیش‌فرض",
+      "عرضه سرویس میزبانی‌شده رقیب زیر Elastic License 2.0 ممنوع و خارج از اسکوپ",
+      "فعال‌سازی همگانی و hook سراسری ممنوع"
+    ]
+  },
+  "evidence": {
+    "checked_at": "2026-12-29T03:45:00+03:30",
+    "result": "PASS",
+    "summary_fa": "پروکسی allowlist فقط ۵ ابزار امن، منفی‌های ctx_execute/upgrade/purge/URL/فرار سیم‌لینکی رد، ایندکس و جست‌وجو پاس، گیت مجوز داخلی ok و hosted NO-GO، سندباکس bwrap و نگهداری TTL پاس؛ PASS فقط در اسکوپ داخلی با کنترل‌های اجباری",
+    "artifact": "integrations/global-registry/evidence/2026-12-29.json"
+  },
+  "notes_fa": "فقط allowlist بازبینی‌شده و پین‌شده مجاز است؛ فعال‌سازی همگانی ممنوع."
+}
