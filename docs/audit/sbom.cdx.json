@@ -1,7 +1,7 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:9cfc7907-98fb-520b-5bdc-28a554ce47e4",
+  "serialNumber": "urn:uuid:96118755-5963-16a0-516a-5d3a4abd24ea",
   "version": 1,
   "metadata": {
     "timestamp": "1970-01-01T00:00:00.000Z",
@@ -1357,10 +1357,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "bison-brand-book:pkg:npm/gsap@3.15.0",
+      "bom-ref": "bison-brand-book:pkg:npm/gsap@3.15.1",
       "name": "gsap",
-      "version": "3.15.0",
-      "purl": "pkg:npm/gsap@3.15.0",
+      "version": "3.15.1",
+      "purl": "pkg:npm/gsap@3.15.1",
       "scope": "required",
       "properties": [
         {
@@ -1373,7 +1373,7 @@
         },
         {
           "name": "sbom:integrity",
-          "value": "sha512-dMW4CWBTUK1AEEDeZc1g4xpPGIrSf9fJF960qbTZmN/QwZIWY5wgliS6JWl9/25fpTGJrMRtSjGtOmPnfjZB+A=="
+          "value": "sha512-63yjWRFWj3QRP1UOuD8kcidCcy3nxb1mMRpwHr/xJRvPfm9GtWOXFAYUiL0ro1fgPq2nY53LR+98pAgy9BumBg=="
         }
       ]
     },
