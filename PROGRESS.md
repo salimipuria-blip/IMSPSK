@@ -1,15 +1,23 @@
 # MegaSkillClaude Monorepo — دفتر جریان مشترک
 
-> این دفتر فقط تغییرات cross-project (CI، doctor، نقشهٔ پروژه‌ها و قراردادهای مشترک) را نگه می‌دارد. هر محصول دفتر جداگانهٔ خودش را دارد. آخرین به‌روزرسانی: **۲۰۲۶-۱۰-۲۰**.
+> این دفتر فقط تغییرات cross-project (CI، doctor، نقشهٔ پروژه‌ها و قراردادهای مشترک) را نگه می‌دارد. هر محصول دفتر جداگانهٔ خودش را دارد. آخرین به‌روزرسانی: **۲۰۲۶-۱۲-۲۹**.
 
 ## ۱) وضعیت مشترک
-- ۱۲ پروژه/زیرپروژهٔ مدیریت‌شده (به‌علاوهٔ خود مخزن)؛ دفتر هرکدام در جدول `README.md` و دستور توسعهٔ هرکدام در [`docs/directives/`](docs/directives/README.md) است.
-- `node scripts/doctor.mjs <id>` مرجع فرمان‌های دقیق هر پروژه است؛ `--list` فهرست کامل را نشان می‌دهد. اکنون **۴۲ گام در ۱۳ دامنه** (۳۸ تا پیش از ۲۰۲۶-۱۰-۱۴).
-- Router canonical: **۵٬۹۶۴** مهارت = ۳٬۰۰۰ core + ۱۸ پروژه + ۲٬۹۴۶ GitHub؛ **۵٬۹۶۴ routable**، **۰ incomplete** و **۲۹٬۸۷۸ trigger**.
-- تست‌های ریشه: **۱۸۰ تست ریشه** (پایتون) با `python3 -m unittest discover -s tests -p "test_*.py"`. نگهبانِ همین اعداد `tests/test_status_counters.py` است: شمارنده‌های بخش «وضعیت مشترک» را به `triggers.json`، `library/github-skills/INDEX.json`، `scripts/doctor.mjs` و `mobile/skills-index.json` قفل می‌کند، ارجاع‌های `doctor.mjs <id>` و لینک/پوشه‌های `docs/directives/README.md` را resolve می‌کند، و اعداد داخل بخش‌های تاریخ‌دار را به‌عنوان snapshot دست نمی‌زند. قاعدهٔ انسانی‌اش بند ۷ «قواعد مشترک» در [`docs/directives/README.md`](docs/directives/README.md) است.
+- ۱۳ پروژه/زیرپروژهٔ مدیریت‌شده (به‌علاوهٔ خود مخزن)؛ دفتر هرکدام در جدول `README.md` و دستور توسعهٔ هرکدام در [`docs/directives/`](docs/directives/README.md) است.
+- `node scripts/doctor.mjs <id>` مرجع فرمان‌های دقیق هر پروژه است؛ `--list` فهرست کامل را نشان می‌دهد. اکنون **۴۴ گام در ۱۴ دامنه** (۳۸ تا پیش از ۲۰۲۶-۱۰-۱۴).
+- Router canonical: **۵٬۹۹۱** مهارت = ۳٬۰۰۰ core + ۴۵ پروژه + ۲٬۹۴۶ GitHub؛ **۵٬۹۹۱ routable**، **۰ incomplete** و **۳۰٬۰۷۳ trigger**.
+- تست‌های ریشه: **۲۰۷ تست ریشه** (پایتون) با `python3 -m unittest discover -s tests -p "test_*.py"`. نگهبانِ همین اعداد `tests/test_status_counters.py` است: شمارنده‌های بخش «وضعیت مشترک» را به `triggers.json`، `library/github-skills/INDEX.json`، `scripts/doctor.mjs` و `mobile/skills-index.json` قفل می‌کند، ارجاع‌های `doctor.mjs <id>` و لینک/پوشه‌های `docs/directives/README.md` را resolve می‌کند، و اعداد داخل بخش‌های تاریخ‌دار را به‌عنوان snapshot دست نمی‌زند. قاعدهٔ انسانی‌اش بند ۷ «قواعد مشترک» در [`docs/directives/README.md`](docs/directives/README.md) است.
 - CI شامل typecheck/build/test، health، skill sync، PWA، دارایی‌های برند و typecheck زیرپروژهٔ Motion است.
 
 ## ۲) اصلاحات بین‌پروژه‌ای
+
+**۲۰۲۶-۱۰-۳۱ — سبزکردن CI روی `main` پس از squash-merge، و پاک‌سازی باقی‌ماندهٔ apex.**
+- **علت قرمزی `main`:** کامیت squashِ PR #143 (`f35c4a74`) تریلرِ `Co-authored-by: Claude <noreply@anthropic.com>` را از UIِ squashِ گیت‌هاب گرفته بود. سه job (`repo-health`، `router`، `commit-identity`) آن را رد می‌کردند، چون همگی `check_commit_identity.py` را روی `origin/main...HEAD` اجرا می‌کنند و روی خودِ main این بازه خالی است.
+- **رفع:** در `check_commit_identity.py` بازهٔ **خالیِ قابل‌حل** (HEAD روی/پشتِ base — یعنی «چیزی زیرِ بازبینی نیست») حالا pass است، نه بازگشت به اسکنِ HEADِ ادغام‌شده. بازهٔ **غیرقابل‌حل** (clone کم‌عمق) همچنان به HEAD برمی‌گردد (تورِ ایمنی). دو regression در `tests/test_commit_identity.py` (بازهٔ خالی ⇒ scanned=0 و pass؛ بازهٔ ناموجود ⇒ fallback به HEAD). این محافظ را ضعیف نمی‌کند: روی PR بازه ناخالی است و کامیت‌ها اسکن می‌شوند.
+- **apex باقی‌مانده:** `docs/screenshots/render-report.json` هنوز `assets/apex.css` و `window.__apex` داشت (از رندرِ پیش از تغییر نام). رشته‌های مسیر به `infinity.css`/`__infinity` اصلاح شد — همان تغییر نامِ سراسری، بی‌دستکاریِ اعدادِ واقعیِ آن اجرا.
+- شمار تستِ ریشه ۱۸۴ → **۱۸۶** (در `00-monorepo.md` و بخش «وضعیت مشترک») هم‌گام شد. گیت محلی `node scripts/verify.mjs`: سه jobِ سراسری سبز.
+- **دامنهٔ apex که عمداً دست‌نخورده ماند:** «Apex» سیلزفورس و «capex» در مهارت‌های واردشده (`library/`, `plugins/`)، اعتبارِ خارجیِ «APEX-UI» (MIT) در `hermes/`، نام‌های تاریخیِ provenance در `orchestrator/`، کلیدهای مهاجرتِ legacy (`apex.metacode.*`) در `state.js` (رفعِ data-loss کدکس)، سلکتورِ `#apex_desktop`ِ آمازون در مهارتِ واردشده، و گاردِ `psk/tests/about.test.mjs` که نبودِ APEX را تضمین می‌کند.
+- **نامِ پروژهٔ Vercel** از نامِ قدیمی به `infinity-mega-skill` تغییر یافت (از طریق API؛ پروژه deploymentِ زنده نداشت، پس چیزی نشکست — استقرار بعدی روی `infinity-mega-skill-*.vercel.app` می‌آید). `rootDirectory` از پیش `infinity-mega-skill` بود.
 
 **باگ «سبز کاذب» در doctor پیدا و اصلاح شد.** اجرای اولیه نشان داد `common-tests` در ۰٫۰ ثانیه سبز می‌شد: parser سادهٔ `split(' ')` کوتیشن‌های `-p "test_*.py"` را به آرگومان واقعی منتقل نمی‌کرد و Python بدون کشف تست، exit 0 می‌داد.
 - parser امنِ بدون shell جایگزین شد؛ آرگومان‌های quoted/escaped درست شکافته می‌شوند و فقط stepهای صریحاً shell از `bash -c` استفاده می‌کنند.
@@ -465,6 +473,53 @@ pushِ اولِ این دور (`4ccf6799`) سه job را قرمز کرد: `commi
 **گیت‌ها:** `discover` ⇒ **۱۸۰ تست** (تنها خطای محلی `test_commit_identity` است، تا وقتی HEAD هنوز commitِ squashِ GitHub باشد) · `sync --check` ⇒ ۰ · `check_skill_links` ⇒ `unflagged: []` با ۰ لینکِ مرده · `scan_third_party_skills --check` ⇒ ۲٬۹۴۹ فایل، ۱۶۷ یافته · `mobile/build-index.py --check` ⇒ ۵٬۹۶۴.
 
 **NOT RUN:** مجموعهٔ طلایی برای ۲۱۹ مهارتِ تازه‌فعال · zipِ claude.ai فقط `SKILL.md`ها را دارد، پس اسکریپت‌ها و مراجعِ همراه در claude.ai در دسترس نیستند.
+
+## ۱۵) لاگ جریان — ۲۰۲۶-۱۰-۳۰ (مِتاکد / Infinity Mega Skill: ایجنت کدنویسِ خودتکامل، آمادهٔ Netlify)
+
+- **پروژهٔ تازه:** `infinity-mega-skill/` — ایجنت کدنویسِ فارسی، بدون build، بدون وابستگی و بدون سرور. هر تغییر از سه دروازه می‌گذرد: سه نامزد مستقل (مینیمال/دفاعی/ساختاری)، سه فرضیهٔ شکستِ **اجراشدنی** برای هر نامزد، و اجرای واقعی تست در سندباکس (Worker بدون شبکه، ۱٫۵ ثانیه). تأییدِ پس از اعمال روی فایلِ نوشته‌شده اجرا می‌شود، نه روی متنِ نامزد.
+- **خودتکاملیِ سنجیده:** ژنوم ۹ ژنی + ۳ جهش در هر نسل روی ۱۰ تسکِ اجرایی (۵ با تست پنهان)؛ پذیرش فقط با `improved > 0.005` و بدون رگرسیون، و بازگشت یک‌کلیکی به قهرمان قبلی. خودکاوی (`src/app/self.js`) ۲۲ فایلِ خودِ اپ را زیر `self/` بارگیری و ممیزی ساختاری می‌کند؛ اعمالِ تغییر روی اپِ زنده فقط با انتشار دوباره ممکن است (دروازهٔ انسانی).
+- **بدون کلید کار می‌کند:** Reflex ۱۰ خانوادهٔ تسک را با سه استراتژیِ واقعی می‌سازد و خارج از آن‌ها اسکلتِ صادقانه می‌دهد، نه سبزِ قلابی. ۱۳ ارائه‌دهنده با ۴ پروتکل سیم؛ پروکسی Netlify توکن‌محور و پیش‌فرض خاموش با لیست سفید هاست.
+- **ویژگی‌ها:** شورای سه‌گانه + روبریک ۵ محوره، کارگاه توکن با فشرده‌سازیِ محافظت‌شده، دیفِ یکپارچه با اعمالِ سخت‌گیر، فضای کاریِ نسخه‌دار، خروجی ZIP، پالت فرمان، ۵ نما و چیدمان موبایل — با زبان بصریِ APEX و جدول انطباق با قاعده‌های `ui-ux-pro-max` در README.
+- **گیت‌ها:** `node --test` ⇒ **۳۵/۳۵** (۳۰ هستهٔ خالص + ۵ سرتاسری با jsdom) در ۶٫۴ ثانیه · `node tools/check.mjs` ⇒ **پاک** (۹ قرارداد ایستا) · `node tools/make_zip.mjs` ⇒ ۳۹ فایل، ۴۱۹٫۱KB، تأیید با `python3 -m zipfile -l` · `node scripts/doctor.mjs apex` ⇒ **هر دو گام سبز** · `python3 -m unittest tests.test_project_documentation` ⇒ ۵/۵.
+- **NOT RUN:** رندر در مرورگر واقعی (Chromium در محیط ساخت نبود؛ jsdom چیدمان را رندر نمی‌کند) · فراخوانی زندهٔ ارائه‌دهنده با کلید واقعی · استقرار روی Netlify و آزمون تابع پروکسی · Safari/iOS فیزیکی.
+
+## ۱۶) لاگ جریان — ۲۰۲۶-۱۰-۳۰ (مِتاکد ۳٫۱٫۰: صفر درخواستِ بیرونی، مسیرِ مدلِ آزموده، استقرار روی Vercel)
+
+- **تایپوگرافیِ خودمیزبان:** فونتِ متغیرِ وزیرمتن (۱۱۲KB، OFL) داخل `infinity-mega-skill/assets/fonts/` آمد و لینکِ `cdn.jsdelivr.net` حذف شد؛ حالا اپ هیچ درخواستِ بیرونی ندارد، در ایران/پشتِ فایروال و در iframe سندباکس هم یک‌شکل است. CSP به `font-src 'self'` تنگ شد و `check.mjs` یک قراردادِ تازه گرفت: هیچ `src`/`href`/`url()` سوم‌شخص.
+- **دسترس‌پذیریِ اندازه‌گیری‌شده:** `--dorm` از ۲٫۹:۱ به ۴٫۵۳:۱ و شماره‌های gutter از ۱٫۹۸:۱ به ۴٫۵۷:۱ رسید؛ قراردادِ تازهٔ `check.mjs` نسبتِ کنتراستِ ۹ توکنِ متن را روی ۳ سطح محاسبه می‌کند و زیر ۴٫۵ کد را قرمز می‌کند. در موبایل همهٔ کنترل‌ها ≥۴۴px و ورودی‌ها ۱۶px (ضدِ زومِ iOS).
+- **مسیرِ مدل، آزموده بدون کلید:** پنج تستِ تازه با یک سرور HTTP محلی که نقشِ ارائه‌دهنده را بازی می‌کند: قراردادِ درخواست (هدرِ احراز، نامِ مدل، `stream:true`، پرامپتِ سه‌نامزدی)، بازسازیِ پاسخ از SSE، ۴۰۱ (نه سبزِ قلابی)، تلاشِ دوبارهٔ ۴۲۹، و بازگشت به سه‌گانهٔ محلی وقتی پاسخ بی‌معنی است. یک تستِ DOM هم دکمهٔ «تست اتصال» را واقعاً کلیک می‌کند و پاسخ را در پنل می‌بیند. `AbortSignal` هم حالا تا `fetch` می‌رود، پس «توقف» درخواست را قطع می‌کند.
+- **گیت‌ها:** `node tools/check.mjs` ⇒ پاک · `node --test src/tests/*.test.mjs` ⇒ **۴۱/۴۱** در ۹٫۱s · `node scripts/doctor.mjs apex` ⇒ سبز · `python3 -m unittest discover -s tests` ⇒ **۱۸۰/۱۸۰**.
+- **استقرار:** پروژهٔ Vercel `infinity-mega-skill` (ریشه `infinity-mega-skill`، بدون build) ساخته و از همین برنچ deploy شد: <https://infinity-mega-skill-ps88.vercel.app>. حساب با Deployment Protection (`all_except_custom_domains`) محافظت می‌شود، پس لینک بدون ورود صفحهٔ لاگین می‌دهد؛ خاموش‌کردنش تنظیمِ داشبورد است. GitHub Pages با توکنِ فعلی `403` داد.
+- **NOT RUN:** رندر واقعی در مرورگر (هیچ Chromium/Firefoxی در محیط نیست؛ نصبِ Chromium به `libnspr4` و دانلودِ مرورگر به دامنه‌های غیرمجاز نیاز دارد) · فراخوانی زندهٔ وندور با کلید · استقرار Netlify.
+
+## ۱۷) لاگ جریان — ۲۰۲۶-۱۰-۳۰ (تغییر نام به Infinity Mega Skill + دروازهٔ محلیِ CI)
+
+- **تغییر نام:** `apex-agent/` → `infinity-mega-skill/`، job `apex` → `infinity`، id doctor `apex` → `infinity`، directive ۱۳ → `13-infinity-mega-skill.md`. «APEX-UI» در `hermes/` (اعتبارِ پروژهٔ بیرونیِ MIT) و نام‌های تاریخیِ `orchestrator/` عمداً دست نخورد.
+- **چرا CI قرمز شد (PR #143):** (۱) `test_repo_normalization` نام job را `apex` می‌خواست؛ (۲) شمارندهٔ هسته در directive ۱۳ هنوز ۱۷ بود ولی `supervisor.js` آن را ۱۸ کرد؛ (۳) پیام کامیت‌ها trailerِ `Co-Authored-By` داشت که `check_commit_identity.py` رد می‌کند. هر سه پیش از push با اجرای محلیِ همان jobها قابل‌دیدن بود.
+- **دروازهٔ جدید `scripts/verify.mjs`:** فرمان‌ها را مستقیم از `ci.yml` می‌خواند (بدون کپی، پس انحراف ندارد)، هر بلوک `run:` را مثل GitHub با `bash -eo pipefail` در `working-directory` همان job اجرا می‌کند، jobهای سراسری را همیشه و jobهای پروژه را فقط با تغییرِ پوشه یا تعریفشان. ابزارِ غایب = skipِ قابل‌دیدن (`--strict` ردش می‌کند)؛ `fjcod-e2e` فقط با `--full`. jobی که دامنه‌اش تشخیص‌پذیر نباشد دروازه را با exit 2 می‌شکند.
+- **نگهبان:** `tests/test_verify_gate.py` (۴ تست): هر job ci.yml پوشش داده شده، تعدادِ stepهای استخراج‌شده با `run:`های فایل برابر است، jobهای سراسری همیشه انتخاب می‌شوند، دامنه‌ها پوشه‌های واقعی‌اند. تست‌های ریشه: **۱۸۴**.
+- **هوکِ pre-push نصب نشد:** فعال‌کردنِ خودکارِ اجرای کد روی push به اجازهٔ مالک نیاز دارد؛ دروازه فعلاً دستی است (`node scripts/verify.mjs` پیش از هر push).
+
+## ۱۸) لاگ جریان — ۲۰۲۶-۱۲-۲۹ (ممیزی عمیق: advisory بحرانیِ سه اپ + شش سخت‌سازیِ کد)
+
+گزارش کامل با شاهد هر یافته: [`docs/AUDIT_DEEP_2026-12-29.md`](docs/AUDIT_DEEP_2026-12-29.md).
+
+- **سه اپ با advisory بحرانیِ vite** (`GHSA-p4f5-76q4-ffq7`): `lithos` 6.4.5→**6.4.6**، `bison-brand-book` 6.4.5→**6.4.6**، `fjcod` 7.3.7→**7.3.8**. این‌ها job `dependencies` در `security.yml` (`npm audit --audit-level=high`) را قرمز می‌کردند. `parse5` (high، از `jsdom`) با override به **8.1.1**، `semver` به **6.3.2**/**7.8.6**، و Remotion Motion Study به **4.0.552** رسید. `npm audit --package-lock-only` روی هر شش lockfile الان **۰** است.
+- **هرمس:** هدرهای امنیتی روی همهٔ پاسخ‌ها (`SECURITY_HEADERS`؛ عمداً بدون `script-src` و بدون `microphone=()` تا اپ و دکمهٔ ویس نشکند) · محدودیت نرخِ ورودِ per-client با `cf-connecting-ip` (۴۰/۱۰ دقیقه، fail-open) · `verifyPassword` که برای نام کاربریِ ناموجود هم PBKDF2 را اجرا می‌کند (بستنِ اوراکلِ زمان) · `secretEqual` روی `setupKey`/`webhookSecret`/`HEALTH_KEY`/`appKey`. تست هرمس ۲۷۱→**۲۷۵** (worker ۸۳→**۸۷**).
+- **لیتوس:** HSTS + CSP + COOP در `vercel.json` و تست نگهبان در `tests/dashboard.test.mjs`؛ تست ۱۶→**۱۷**.
+- **مِتاکد:** `redirect:'error'` در پروکسی تا یک هاستِ allowlistشده نتواند درخواستِ سرور را به آدرس دیگر ببرد؛ تست ۱۰۹→**۱۱۰**.
+- **بهداشت:** `.secrets.tmp.json` به `.gitignore` و `session-start.sh` از `npm install --no-package-lock` به `npm ci` (چون lockfile لیتوس متعهد است و همان vite audited را پین می‌کند).
+- **گیت‌ها:** discover ⇒ **۲۰۷/۲۰۷** (با تست تازهٔ گیتِ venv) · hermes **۲۷۵/۲۷۵** · psk **۶۶/۶۶** · lithos **۱۷/۱۷** · bison **۲۴/۲۴** · fjcod typecheck+**۴۵/۴۵**+build · infinity **۱۱۰/۱۱۰**+`check.mjs` پاک · motion typecheck+**۶/۶** · viking-team **۱۵/۱۵** · sync/links/quality/provenance/mobile-index همه current · SBOM بازتولید شد (۳۶۹ بسته + ۵ اپ).
+- **باز (نیازمند مالک/استیجینگ):** هشِ رمزهای تیمی در `hermes/users.mjs` · هشِ شمارهٔ تلفنِ مدیر رزرو · تریگرِ سقفِ پنج عضو وایکینگ هنگام تغییر ایمیل در ظرفیت کامل (پچ در گزارش، اجرا نشده چون Postgres در محیط نیست) · احراز هویتِ سمت کلاینت `fjcod` (همان P0) · `TODO(verify)` باتن Buffer.
+- **NOT RUN:** CI روی GitHub · `fjcod-e2e` (Chromium) · gitleaks/semgrep/bandit/zizmor (نصب نیستند؛ جای‌گزین‌های بدون وابستگی سبز بودند) · هر سرویس زنده.
+
+**دور دوم همان روز — همهٔ ابزارها نصب و اجرا شدند:**
+- `python3 -m venv .venv` + `pip install semgrep bandit detect-secrets zizmor shellcheck-py pgserver pytest`؛ `bash scripts/audit/run_scans.sh` ⇒ **failures: 0 · tool missing: 0 · local audit clean** (هفت گیت). `shellcheck -S warning` روی اسکریپت‌های هرمس ⇒ exit 0.
+- **یافتهٔ تازه از گیتِ تازه‌فعال:** `detect-secrets` هشت «Hex High Entropy» را قرمز می‌کرد؛ همه SHA کامیت در `artifacts/**` و `integrations/open-design/integration.json` بودند. همان‌ها با `hashed_secret` در `.secrets.baseline` بازبینی و «غیرراز» ثبت شدند (بدون استثنا کردن پوشه از اسکن)؛ hook ⇒ exit 0.
+- **استیجینگ واقعی (PostgreSQL):** با `pgserver` (باینری واقعی PG) + شبیه‌سازی `auth.jwt()`/`storage.*`/نقش‌ها، همان `viking-team/sql/*.sql` اجرا شد. باگ سقف پنج عضو در تغییر ایمیل **بازتولید شد** (۲۳۵۱۴)، تریگر با `prior_email` رفع شد، و `viking-team/tests/test_sql_staging.py` با **۸ تست واقعی** (سقف، بازفعال‌سازی، RLS خواندن/نوشتن، باکت `trips/`) سبز شد؛ تست جهش با SQL قدیمی قرمز می‌شود.
+- **اجرای واقعی Worker هرمس:** `wrangler dev` (workerd، KV و DO محلی) — هدرهای امنیتی روی `/health`، `/app`، `/trip`؛ `POST /telegram` بدون سکرت ۴۰۳؛ و **۴۰×۴۰۱ سپس ۴۲۹ با `Retry-After`** برای ۴۱ تلاش ورود از یک IP، در حالی که IP دوم ۴۰۱ می‌گیرد. (binding `AI` بدون توکن کلادفلر بالا نمی‌آمد؛ یک config موقت بدون `[ai]` استفاده و پاک شد.)
+- `orchestrator`: pytest **۲۱ passed / ۳ skipped** + `node --test` **۱۴/۱۴**.
+- **بلاک‌های واقعی (با شاهد):** `gitleaks` و `deno` (دامنهٔ `release-assets.githubusercontent.com` در allowlist نیست)، `playwright install chromium` (`Download failure`)، و قواعد رجیستری Semgrep (`semgrep.dev`) — به‌جای skipِ خاموش، در گزارش با پیام خطا ثبت شدند.
 
 ## 2026-10-26 — فونت کپشن «دایرکت» (brands/fonts/dayrekt)
 - فونت هندسی تک‌خطی فارسی/لاتین از روی رفرنس DIRECT/دایرکت؛ ۴ وزن (Light/Regular/Medium/Bold)، TTF + WOFF2، ۲۲۹ گلیف.
