@@ -333,9 +333,37 @@ test('login is throttled per client, so one client cannot spray many usernames',
   assert.equal((await attempt('spray-final', '198.51.100.7')).status, 401);
 });
 
+test('login without a client-address header is still throttled, not exempt', async () => {
+  // Regression: `if (ip && env.MEMORY)` skipped the counter entirely when the header was
+  // absent, so password spraying was unbounded on any request that did not carry it.
+  const env = baseEnv();
+  const attempt = (name) => worker.fetch(new Request('https://x.workers.dev/api/login', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ username: name, password: 'nope' }),
+  }), env, {});
+  for (let i = 0; i < 40; i += 1) assert.equal((await attempt(`anon-${i}`)).status, 401);
+  const limited = await attempt('anon-final');
+  assert.equal(limited.status, 429);
+  assert.ok(Number(limited.headers.get('retry-after')) > 0);
+});
+
+test('a 405 still leaves with the security headers', async () => {
+  // Regression: the method-not-allowed response on /setup was built by hand and skipped
+  // SECURITY_HEADERS, so one route answered without framing/sniffing/transport rules.
+  const res = await worker.fetch(new Request('https://hermes.example.workers.dev/setup'), baseEnv(), {});
+  assert.equal(res.status, 405);
+  assert.equal(res.headers.get('allow'), 'POST');
+  assert.equal(res.headers.get('x-frame-options'), 'DENY');
+  assert.equal(res.headers.get('x-content-type-options'), 'nosniff');
+  assert.equal(res.headers.get('referrer-policy'), 'no-referrer');
+  assert.match(res.headers.get('content-security-policy') || '', /frame-ancestors 'none'/);
+  assert.match(res.headers.get('strict-transport-security') || '', /max-age=/);
+});
+
 test('every response carries framing, sniffing and transport headers', async () => {
   const env = baseEnv();
-  for (const path of ['/', '/app', '/trip', '/manifest.webmanifest', '/icon.svg']) {
+  for (const path of ['/', '/app', '/trip', '/manifest.webmanifest', '/icon.svg', '/metrics', '/metrics?format=json']) {
     const res = await worker.fetch(new Request(`https://hermes.example.workers.dev${path}`), env, {});
     assert.equal(res.headers.get('x-frame-options'), 'DENY', path);
     assert.equal(res.headers.get('x-content-type-options'), 'nosniff', path);

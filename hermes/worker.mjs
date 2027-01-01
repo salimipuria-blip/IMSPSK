@@ -215,12 +215,14 @@ export default {
       return jsonProbe(d, d.text ? 200 : 503);
     }
     if (request.method === 'GET' && url.pathname === '/metrics') {
+      // Same contract as every other route: /metrics used to answer without the framing,
+      // sniffing and transport headers, so it was the one response a browser could frame.
       return url.searchParams.get('format') === 'json'
         ? jsonProbe(metricsSnapshot(), 200)
-        : new Response(prometheusText(), { headers: { 'content-type': 'text/plain; version=0.0.4; charset=utf-8', 'cache-control': 'no-store' } });
+        : new Response(prometheusText(), { headers: { 'content-type': 'text/plain; version=0.0.4; charset=utf-8', 'cache-control': 'no-store', ...SECURITY_HEADERS } });
     }
     if (url.pathname === '/setup') {
-      if (request.method !== 'POST') return new Response('method not allowed', { status: 405, headers: { allow: 'POST' } });
+      if (request.method !== 'POST') return new Response('method not allowed', { status: 405, headers: { allow: 'POST', ...SECURITY_HEADERS } });
       if (!env.TELEGRAM_BOT_TOKEN || !String(env.ALLOWED_USER_ID || '').trim()) return text('not configured', 503);
       if (!secretEqual(request.headers.get('authorization'), `Bearer ${await setupKey(env)}`)) return text('forbidden', 403);
       return setup(url, env);
@@ -286,8 +288,12 @@ async function api(request, url, env) {
     // Per-account throttling in auth.mjs cannot see a client spraying one password across many
     // usernames; this per-client window can. It fails open when KV is unavailable, because a
     // storage outage must not lock the owner out of their own app.
-    const ip = request.headers.get('cf-connecting-ip') || '';
-    if (ip && env.MEMORY) {
+    // A missing cf-connecting-ip used to disable this counter entirely (`if (ip && ...)`), which
+    // left password spraying unbounded on any request without that header. booking.mjs already
+    // fell back to 'unknown'; login now does the same, so an unidentified client shares one
+    // aggregate bucket instead of skipping the limit.
+    const ip = request.headers.get('cf-connecting-ip') || 'unknown';
+    if (env.MEMORY) {
       const rate = await consumeFixedWindow(env.MEMORY, 'login', ip, LOGIN_IP_LIMIT);
       if (rate.status === 'limited') {
         return json({ error: 'تلاش ورود از این دستگاه زیاد بود؛ کمی بعد دوباره امتحان کن.' }, 429,

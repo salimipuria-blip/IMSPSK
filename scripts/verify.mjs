@@ -233,6 +233,25 @@ function firstTool(script) {
   return null;
 }
 
+// `deno`, `gitleaks` and `act` are installed by their own CI actions, never by this repo, and the
+// release-assets host that serves their binaries is not reachable from every sandbox. A step whose
+// *first* word is the tool is already skipped above; a multi-line step that calls the tool further
+// down (the Deno deployability loop) used to run anyway and fail with exit 127, which looked like a
+// broken gate instead of an absent tool. Only an invocation in command position counts, so a
+// mention inside an echo or a comment still runs the step.
+const CI_ONLY_TOOLS = ['deno', 'gitleaks', 'act'];
+
+function missingCiOnlyTool(script) {
+  for (const raw of script.split('\n')) {
+    const line = raw.trim();
+    if (!line || line.startsWith('#')) continue;
+    for (const tool of CI_ONLY_TOOLS) {
+      if (new RegExp(`(^|&&|\\|\\||;|\\()\\s*${tool}\\b`).test(line) && !onPath(tool)) return tool;
+    }
+  }
+  return null;
+}
+
 function runStep(job, step, ctx) {
   if (!evaluateIf(step.if)) return { status: 'skip', why: `if: ${step.if} (not true on a pull_request)` };
   const sub = substitute(step.run, ctx);
@@ -245,6 +264,8 @@ function runStep(job, step, ctx) {
   }
   const tool = firstTool(sub.text);
   if (tool && !onPath(tool)) return { status: 'skip', why: `\`${tool}\` is not installed here` };
+  const ciOnly = missingCiOnlyTool(sub.text);
+  if (ciOnly) return { status: 'skip', why: `\`${ciOnly}\` is not installed here` };
   const cwd = path.join(ROOT, step.wd || job.workingDirectory);
   if (!existsSync(cwd)) return { status: 'fail', why: `working directory ${path.relative(ROOT, cwd) || '.'} does not exist`, output: '' };
   const t0 = Date.now();

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import re
+import shutil
 import subprocess
 import unittest
 from pathlib import Path
@@ -72,6 +73,22 @@ class VerifyGateTests(unittest.TestCase):
         self.assertIn(".venv", gate)
         self.assertIn("GATE_PATH", gate)
         self.assertRegex(gate, r"PATH: GATE_PATH")
+
+    def test_ci_only_tool_steps_are_skipped_not_failed(self):
+        # `deno` (used by the Deno deployability loop) ships through its own CI action and its
+        # binaries are not downloadable from every sandbox. When it is absent the gate must say so
+        # and skip, not run the block and report `exit 127` — a red gate for an absent tool hides
+        # the real signal and invites weakening the gate instead of fixing it.
+        if shutil.which("deno"):
+            self.skipTest("deno is present; the CI-only guard has nothing to skip")
+        result = subprocess.run(
+            ["node", "scripts/verify.mjs", "--jobs=orchestrator"],
+            cwd=ROOT, capture_output=True, text=True, timeout=300,
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("`deno` is not installed here", result.stdout)
+        self.assertNotIn("exit 127", result.stdout)
+        self.assertNotIn("command not found", result.stdout)
 
 
 if __name__ == "__main__":
