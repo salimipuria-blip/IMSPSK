@@ -33,6 +33,22 @@ export function run(fn: () => void, success?: string): boolean {
   }
 }
 
+/**
+ * Async sibling of `run` for actions that await a KDF (Argon2id is asynchronous). Same contract:
+ * ActionError becomes a toast, anything else is logged and reported generically.
+ */
+export async function runAsync(fn: () => Promise<void>, success?: string): Promise<boolean> {
+  try {
+    await fn();
+    if (success) toast(success);
+    return true;
+  } catch (e) {
+    toast(e instanceof ActionError ? e.message : 'خطای غیرمنتظره رخ داد. دوباره تلاش کنید.', 'error');
+    if (!(e instanceof ActionError)) console.error(e);
+    return false;
+  }
+}
+
 export function Toasts() {
   const list = useSyncExternalStore(
     (l) => {

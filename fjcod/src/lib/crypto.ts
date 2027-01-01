@@ -1,6 +1,15 @@
 /*
- * Pure-JS SHA-256 so password hashing works everywhere — including plain-HTTP
- * LAN deployments where WebCrypto (crypto.subtle) is unavailable.
+ * Password hashing.
+ *
+ * Two schemes live here on purpose:
+ *   * Argon2id (hash-wasm, a ~40 KB WASM module) for anything created from now on;
+ *   * the original 2000 × pure-JS SHA-256, kept **only** to verify hashes that already exist,
+ *     so an existing shop can sign in and be upgraded on the spot instead of being locked out.
+ *
+ * The old scheme is not a fallback for anything created today — `hashPassword` is unused by the
+ * sign-in and account paths, and `docs/AUTH_HARDENING_ARGO2ID.md` records the plan to delete it
+ * once no legacy hash remains. WebAssembly does not need a secure context, so the plain-HTTP LAN
+ * deployments that motivated the pure-JS SHA-256 keep working.
  */
 
 const K = new Uint32Array([
@@ -106,4 +115,87 @@ export function verifyPassword(password: string, salt: string, hash: string): bo
 
 export function uid(prefix = ''): string {
   return prefix + randomSalt().slice(0, 12);
+}
+
+/* ------------------------------------------------------------------ */
+/* Argon2id (PHC string)                                              */
+/* ------------------------------------------------------------------ */
+
+/** Measured on the audit machine: 274 ms per hash (median of 5 runs, hash-wasm WASM). */
+export const ARGON2_PARAMS = { memorySize: 65536, iterations: 3, parallelism: 1 } as const;
+
+/**
+ * The weakest parameters this build will accept when *verifying* an existing hash. A hash that
+ * claims `m=8, t=1` — an edited backup, or a future typo — fails closed instead of quietly
+ * verifying under a trivial work factor.
+ */
+const ARGON2_FLOOR = { memorySize: 19456, iterations: 2 };
+
+export type Phc = { memorySize: number; iterations: number; parallelism: number };
+
+/** Accepts exactly what hash-wasm emits: `$argon2id$v=19$m=…,t=…,p=…$<salt-b64>$<hash-b64>`. */
+export function parsePhc(encoded: string): Phc | null {
+  const parts = encoded.split('$');
+  if (parts.length !== 6 || parts[0] !== '' || parts[1] !== 'argon2id' || parts[2] !== 'v=19') return null;
+  const params = Object.fromEntries(parts[3].split(',').map((chunk) => chunk.split('=')));
+  const memorySize = Number(params.m);
+  const iterations = Number(params.t);
+  const parallelism = Number(params.p);
+  if (![memorySize, iterations, parallelism].every(Number.isFinite)) return null;
+  return { memorySize, iterations, parallelism };
+}
+
+export const isArgon2id = (encoded: string): boolean => encoded.startsWith('$argon2id$');
+
+export function assertAcceptableParams(params: Phc): void {
+  if (params.memorySize < ARGON2_FLOOR.memorySize || params.iterations < ARGON2_FLOOR.iterations) {
+    throw new Error('Refusing an Argon2id hash below the minimum work factor.');
+  }
+}
+
+/**
+ * Hashes a password with Argon2id and returns the PHC string, which carries its own parameters —
+ * so raising them later needs no schema migration, only a rehash.
+ *
+ * The salt is the existing 16-byte hex salt. It is stored inside the PHC string, and the hex text
+ * is what gets hashed as bytes, so the encoding can never drift from the stored value.
+ */
+export async function hashPasswordStrong(password: string, saltHex: string): Promise<string> {
+  const { argon2id } = await import('hash-wasm');
+  return argon2id({
+    password,
+    salt: saltHex,
+    parallelism: ARGON2_PARAMS.parallelism,
+    iterations: ARGON2_PARAMS.iterations,
+    memorySize: ARGON2_PARAMS.memorySize,
+    hashLength: 32,
+    outputType: 'encoded',
+  });
+}
+
+export type VerifyResult = { ok: boolean; needsRehash: boolean };
+
+/**
+ * Verifies a password against either scheme.
+ *
+ * `needsRehash` is true for a legacy SHA-256 hash that verified: the caller must immediately
+ * replace it with an Argon2id hash for the same password — that is what turns the migration into
+ * an invisible upgrade instead of a forced reset for every existing user.
+ */
+export async function verifyPasswordAny(password: string, salt: string, stored: string): Promise<VerifyResult> {
+  if (!isArgon2id(stored)) return { ok: verifyPassword(password, salt, stored), needsRehash: true };
+  const params = parsePhc(stored);
+  if (!params) return { ok: false, needsRehash: false };
+  assertAcceptableParams(params); // throws: a downgraded hash must not verify at all
+  const { argon2Verify } = await import('hash-wasm');
+  return { ok: await argon2Verify({ password, hash: stored }), needsRehash: false };
+}
+
+/**
+ * Spends one full Argon2id verification for an unknown username, so "no such account" and "wrong
+ * password" cost the same. `fjcod/tests/auth-hardening.test.ts` measures the two paths instead of
+ * trusting this comment.
+ */
+export async function burnVerificationTime(): Promise<void> {
+  await hashPasswordStrong('timing-equalizer', '00000000000000000000000000000000');
 }

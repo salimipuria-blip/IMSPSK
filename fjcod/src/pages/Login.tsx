@@ -7,9 +7,16 @@ import { toast } from '../components/ui';
 import { LocalOnlyNotice } from '../components/LocalOnlyNotice';
 import { LoginBackdrop } from '../components/LoginBackdrop';
 
-/** Password-only entry: the password identifies the user, and the user's position opens its panel. */
+/**
+ * Username-first entry.
+ *
+ * The password used to identify the account, which meant one key-stretch per active account and
+ * no way to throttle or count attempts per person. The account is now named up front; the error
+ * for an unknown username is the same one a wrong password gets, and it costs the same work.
+ */
 export function Login({ onSuccess }: { onSuccess: (password: string, mustChange: boolean) => void }) {
   const { db } = useStore();
+  const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [show, setShow] = useState(false);
   const [error, setError] = useState('');
@@ -18,11 +25,11 @@ export function Login({ onSuccess }: { onSuccess: (password: string, mustChange:
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
-    if (!password || busy) return;
+    if (!username || !password || busy) return;
     setBusy(true);
-    // let the button state paint before the synchronous key-stretching runs
-    setTimeout(() => {
-      const res = login(password);
+    setError('');
+    // Argon2id is asynchronous (WASM), so the button state paints on its own; no setTimeout needed.
+    void login(username, password).then((res) => {
       setBusy(false);
       if (res.ok) {
         toast(`${ROLES[res.user.role].title} · ${res.user.name}`, 'info');
@@ -31,7 +38,7 @@ export function Login({ onSuccess }: { onSuccess: (password: string, mustChange:
         setError(res.error);
         setPassword('');
       }
-    }, 10);
+    });
   };
 
   return (
@@ -63,6 +70,22 @@ export function Login({ onSuccess }: { onSuccess: (password: string, mustChange:
         )}
         <form onSubmit={submit}>
           <h1 className="sr-only">ورود به سامانهٔ {db.settings.storeName}</h1>
+          <input
+            className="input login-username"
+            type="text"
+            value={username}
+            onChange={(e) => {
+              setUsername(e.target.value);
+              setError('');
+            }}
+            placeholder="نام کاربری"
+            aria-label="نام کاربری"
+            autoComplete="username"
+            dir="ltr"
+            name="username"
+            style={{ marginBottom: 10 }}
+            autoFocus
+          />
           <div style={{ position: 'relative' }}>
             <input
               className="input"
@@ -74,7 +97,6 @@ export function Login({ onSuccess }: { onSuccess: (password: string, mustChange:
               }}
               placeholder="رمز ورود"
               aria-label="رمز ورود"
-              autoFocus
               autoComplete="current-password"
               dir="ltr"
               name="password"

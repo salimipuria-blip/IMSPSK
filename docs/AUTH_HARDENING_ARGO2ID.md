@@ -1,9 +1,10 @@
 # fjcod sign-in: measured weaknesses and the Argon2id migration design
 
-Status: **design accepted, not implemented.** The current code still runs 2000 iterations of
-SHA-256. `tests/test_audit_contract.py::RandomnessHygiene::test_the_weak_password_kdf_stays_visible_until_it_is_replaced`
-fails if `SECURITY.md` ever stops naming it before the migration lands, and the adversarial
-behaviour that must survive the migration is pinned in `fjcod/tests/auth-hardening.test.ts`.
+Status: **implemented 2027-01-01 (round four).** New and changed passwords are Argon2id with the
+parameters below; sign-in is username-first; a legacy SHA-256 hash is upgraded on the first
+successful sign-in. `tests/test_audit_contract.py::RandomnessHygiene` now asserts the as-built
+properties and `fjcod/tests/auth-hardening.test.ts` (9 tests) covers every attack listed in §5.
+What remains is the *deletion* of the legacy verification path once no legacy hash is left.
 
 ## 1. What is measured (not assumed)
 
@@ -109,3 +110,27 @@ argon2id$v=19$m=65536,t=3,p=1$<salt-b64>$<hash-b64>
    migration — including the tampered-backup case, reworded for username-first login.
 6. `migrate()` backfills usernames for a v1/v2 database and refuses to guess on a collision.
 7. A hash string with altered parameters fails closed (no downgrade to `t=1`).
+
+## 6. As built (round four)
+
+| Design item | What landed | Test |
+|---|---|---|
+| Username-first sign-in | `login(username, password)`; `username` on `User`, unique, backfilled by `migrate()`, deduplicated on import | `keeps usernames unique when a tampered backup repeats one` |
+| One KDF per attempt | unknown → `burnVerificationTime()`, known → one Argon2id verification | `spends the same work for an unknown username as for a real one` (measured: both > 40 ms, ratio < 3) |
+| No enumeration | one message for unknown/wrong; the only distinct message is a lock the attacker caused | `answers an unknown username exactly like a wrong password` |
+| Per-account budget | 5 failures → that account locked 5 min, others unaffected | `locks the attacked account without locking everybody else` |
+| Global budget | 20 failures → 60 s (was 5, which let a stranger lock the whole shop) | `still throttles globally, well above the per-account budget` |
+| Argon2id + PHC | `m=65536, t=3, p=1`, `$argon2id$v=19$…`, parameters asserted after sign-in | `upgrades a legacy SHA-256 hash to Argon2id…` |
+| No downgrade | `ARGON2_FLOOR` refuses a hash edited to `m=8,t=1` | `refuses a hash whose parameters were edited below the floor` |
+| Migration without lockout | legacy hash verifies, then is replaced in place; the password keeps working | `upgrades…` (session, salt and params checked) |
+| Password reuse after migration | `assertPasswordUsable` had to become async — it was checking other accounts with the legacy verifier only, so reuse was silently allowed once an account was upgraded | `retires the previous password the moment it is changed` |
+
+**Per-IP limiting is not implemented, and cannot be here.** fjcod is a local-first browser app with
+no server: there is no client address to count. The per-account and global budgets are what can be
+enforced on the device. A Supabase-hosted deployment would add rate limiting at the edge; that is
+the same deployment where the RLS probes in `scripts/audit/rls_probe.sql` have to be run.
+
+**KDF-cost DoS.** Each unknown-username attempt now burns one real Argon2id verification (274 ms).
+That is the price of equal timing, and the budgets bound it: 20 attempts ⇒ ~5.5 s of CPU and then a
+one-minute lock. A caller cannot make the app do unbounded work, because every attempt is counted
+before the next verification starts.

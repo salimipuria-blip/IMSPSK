@@ -16,16 +16,16 @@ function sell(qty: number, discount = 0) {
 }
 
 describe('refund accounting (manager)', () => {
-  beforeEach(() => {
+  beforeEach(async () => {
     // resetToDemo() needs system.backup and then clears the session, so: sign in as owner,
     // re-seed, sign in again as the manager who owns sales.refund.
-    store.login('fx-owner-0');
+    await store.login('owner', 'fx-owner-0');
     store.resetToDemo();
-    store.login('fx-manager-0'); // manager: sales.refund
+    await store.login('manager', 'fx-manager-0'); // manager: sales.refund
     if (!store.openShiftOf(getDB(), store.currentUser()!.id)) store.openShift(1_000_000);
   });
 
-  it('refunds the price actually paid, not the list price, and returns the units to stock', () => {
+  it('refunds the price actually paid, not the list price, and returns the units to stock', async () => {
     const { product, sale } = sell(3, 0);
     const stockAfterSale = getDB().products.find((p) => p.id === product.id)!.stock;
     const perUnit = unitPaid(sale, sale.items[0]);
@@ -45,7 +45,7 @@ describe('refund accounting (manager)', () => {
     expect(refundedQty(after, product.id)).toBe(2);
   });
 
-  it('spreads a discount over units so a partial refund cannot return more than was paid', () => {
+  it('spreads a discount over units so a partial refund cannot return more than was paid', async () => {
     const p = pickProduct();
     const qty = 4;
     const discount = p.price * qty * 0.25; // manager limit is respected below
@@ -71,7 +71,7 @@ describe('refund accounting (manager)', () => {
     expect(() => store.refundSale(sale.id, [{ productId: p.id, qty: 1 }], '')).toThrow(/حداکثر/);
   });
 
-  it('reverses earned loyalty points proportionally to the refunded amount', () => {
+  it('reverses earned loyalty points proportionally to the refunded amount', async () => {
     const customer = getDB().customers[0];
     const p = pickProduct();
     const sale = store.checkout({
@@ -95,10 +95,10 @@ describe('refund accounting (manager)', () => {
     expect(after).toBeGreaterThanOrEqual(pointsBeforeRefund - earned);
   });
 
-  it('lowers the expected cash of the open shift by the refunded amount', () => {
+  it('lowers the expected cash of the open shift by the refunded amount', async () => {
     store.logout();
-    store.login('fx-cashier-1');
-    store.changeOwnPassword('fx-cashier-1', 'cash-7711');
+    await store.login('cashier-1', 'fx-cashier-1');
+    await store.changeOwnPassword('fx-cashier-1', 'cash-7711');
     store.openShift(500_000);
     const p = pickProduct();
     const sale = store.checkout({
@@ -114,13 +114,13 @@ describe('refund accounting (manager)', () => {
 
     // the refund is booked by the manager, so it leaves the cashier's drawer
     store.logout();
-    store.login('fx-manager-0');
+    await store.login('manager', 'fx-manager-0');
     store.refundSale(sale.id, [{ productId: p.id, qty: 1 }], '');
     const refund = getDB().sales.find((s) => s.id === sale.id)!.refunds[0];
     expect(store.expectedCash(getDB(), shift)).toBe(500_000 + p.price - refund.amount);
   });
 
-  it('keeps profit consistent: a full refund returns the sale to zero profit, never negative COGS', () => {
+  it('keeps profit consistent: a full refund returns the sale to zero profit, never negative COGS', async () => {
     const { product, sale } = sell(2);
     const profitBefore = saleProfit(sale);
     expect(profitBefore).toBeGreaterThan(0);
@@ -132,24 +132,24 @@ describe('refund accounting (manager)', () => {
 });
 
 describe('cart and payment arithmetic', () => {
-  it('never lets redeemed points be worth more than the post-discount amount', () => {
+  it('never lets redeemed points be worth more than the post-discount amount', async () => {
     const lines = [{ productId: 'a', name: 'a', price: 100_000, cost: 40_000, qty: 1 }];
     const t = computeCart({ lines, discount: 90_000, pointsRedeem: 500, pointValue: 1_000, availablePoints: 500, taxPct: 0, tomanPerPoint: 100_000 });
     expect(t.pointsValue).toBeLessThanOrEqual(t.subtotal - t.discount);
     expect(t.total).toBe(0);
   });
 
-  it('reports the payment balance sign and refuses a short payment at checkout', () => {
+  it('reports the payment balance sign and refuses a short payment at checkout', async () => {
     expect(paymentsBalance(1_000, [{ amount: 1_000 }])).toBe(0);
     expect(paymentsBalance(1_000, [{ amount: 1_200 }])).toBe(200);
     expect(paymentsBalance(1_000, [{ amount: 800 }])).toBe(-200);
     expect(paymentsBalance(1_000, [{ amount: 600.4 }, { amount: 400 }])).toBe(0); // rounded per payment
   });
 
-  it('rejects a fractional or oversized refund quantity', () => {
-    store.login('fx-owner-0');
+  it('rejects a fractional or oversized refund quantity', async () => {
+    await store.login('owner', 'fx-owner-0');
     store.resetToDemo();
-    store.login('fx-manager-0');
+    await store.login('manager', 'fx-manager-0');
     const { product, sale } = sell(2);
     expect(() => store.refundSale(sale.id, [{ productId: product.id, qty: 1.5 }], '')).toThrow(/حداکثر|صحیح|نامعتبر/);
     expect(() => store.refundSale(sale.id, [{ productId: product.id, qty: 3 }], '')).toThrow(/حداکثر/);

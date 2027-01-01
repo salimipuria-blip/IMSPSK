@@ -77,15 +77,19 @@ This is a volunteer-run personal project: no bug bounty, but credit in
   (`LITHOS_OWNER_EMAILS`); unset means everyone gets 403. The Buffer response shape is treated as
   unverified: an unexpected payload is refused (`BUFFER_SHAPE_UNVERIFIED`), never stored as zeros.
 * Passwords in Hermes are stored only as PBKDF2-SHA256 (100 000 iterations, the Workers ceiling)
-  with a timing salt so a missing account costs the same as a wrong password.
+  with a timing salt so a missing account costs the same as a wrong password. In CHAM Store OS
+  (`fjcod`) they are Argon2id; sign-in answers an unknown username with the same message **and**
+  the same Argon2id work as a wrong password (`fjcod/tests/auth-hardening.test.ts` measures both).
 
 ## Known weaknesses (tracked, not fixed yet)
 
-* **CHAM Store OS key stretching.** `fjcod/src/lib/crypto.ts` still hashes with 2 000 iterations of
-  salted SHA-256. Raising the count is not free: sign-in is password-only, so every attempt verifies
-  every account. The planned fix is a username-based sign-in followed by Argon2id/PBKDF2 with the
-  parameters stored in the hash and an upgrade on the first successful login. See
-  `docs/AUDIT_2027-01-01.md` §7.
+* **CHAM Store OS — legacy hashes still readable.** New and changed passwords are Argon2id
+  (`m=64 MiB, t=3, p=1`, parameters carried in the PHC string, measured at 274 ms), and sign-in is
+  username-first, so one attempt costs one key-stretch instead of one per account. The old
+  2 000-iteration SHA-256 path survives **only** to verify hashes that already exist: the first
+  successful sign-in re-hashes that account with Argon2id, so a shop migrates without a reset. What
+  is left is the code path, not the weakness: delete `hashPassword` once no legacy hash remains.
+  See `docs/AUTH_HARDENING_ARGO2ID.md`.
 * **Lithos Buffer query.** The GraphQL query and metric keys are marked `RECONSTRUCTED/UNVERIFIED`
   pending a real Buffer API token; the failure path is tested and fails closed.
 

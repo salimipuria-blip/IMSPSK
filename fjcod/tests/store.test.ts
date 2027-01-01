@@ -6,31 +6,31 @@ import { hashPassword, verifyPassword } from '../src/lib/crypto';
 const { getDB } = store;
 
 describe('store flows (in-memory storage fallback)', () => {
-  it('identifies the user (and position) from the password alone', () => {
-    const res = store.login('fx-deputy-0');
+  it('identifies the user (and position) from the password alone', async () => {
+    const res = await store.login('deputy', 'fx-deputy-0');
     expect(res.ok && res.user.role).toBe('deputy');
     store.logout();
-    const c2 = store.login('fx-cashier-2');
+    const c2 = await store.login('cashier-2', 'fx-cashier-2');
     expect(c2.ok && c2.user.id).toBe('u-cashier-2');
     store.logout();
   });
 
-  it('throttles globally after 5 wrong passwords', () => {
-    for (let i = 0; i < 5; i++) expect(store.login('nope-' + i).ok).toBe(false);
-    const locked = store.login('fx-deputy-0');
+  it('throttles globally after 5 wrong passwords', async () => {
+    for (let i = 0; i < 5; i++) expect((await store.login('deputy', 'nope-' + i)).ok).toBe(false);
+    const locked = await store.login('deputy', 'fx-deputy-0');
     expect(locked.ok).toBe(false);
     if (!locked.ok) expect(locked.error).toMatch(/صبر/);
     getDB().authGuard.lockedUntil = 0; // test-only reset of the throttle
   });
 
-  it('cashier: forced password change, shift, checkout, change returned', () => {
+  it('cashier: forced password change, shift, checkout, change returned', async () => {
     const id = 'u-cashier-1';
-    const res = store.login('fx-cashier-1');
+    const res = await store.login('cashier-1', 'fx-cashier-1');
     expect(res.ok && res.mustChange).toBe(true);
-    expect(() => store.changeOwnPassword('fx-cashier-1', 'fx-cashier-1')).toThrow();
+    await expect(store.changeOwnPassword('fx-cashier-1', 'fx-cashier-1')).rejects.toThrow();
     // a password already used by another account is refused (password = identity)
-    expect(() => store.changeOwnPassword('fx-cashier-1', 'fx-manager-0')).toThrow(/قابل استفاده نیست/);
-    store.changeOwnPassword('fx-cashier-1', 'cash-9988');
+    await expect(store.changeOwnPassword('fx-cashier-1', 'fx-manager-0')).rejects.toThrow(/قابل استفاده نیست/);
+    await store.changeOwnPassword('fx-cashier-1', 'cash-9988');
     expect(store.currentUser()!.mustChangePassword).toBe(false);
 
     const p = getDB().products.find((x) => x.stock > 3)!;
@@ -59,8 +59,8 @@ describe('store flows (in-memory storage fallback)', () => {
     expect(store.currentUser()).toBeNull();
   });
 
-  it('manager: refunds restock and respect remaining quantity', () => {
-    store.login('fx-manager-0');
+  it('manager: refunds restock and respect remaining quantity', async () => {
+    await store.login('manager', 'fx-manager-0');
     const s = getDB().sales.find((x) => x.refunds.length === 0 && x.items[0].qty >= 1)!;
     const pid = s.items[0].productId;
     const stock = getDB().products.find((p) => p.id === pid)!.stock;
@@ -71,15 +71,15 @@ describe('store flows (in-memory storage fallback)', () => {
     expect(() => store.refundSale(s.id, [{ productId: pid, qty: s.items[0].qty }], '')).toThrow();
     // manager cannot touch the license or create an owner
     expect(() => store.renewLicense('yearly')).toThrow();
-    expect(() => store.saveUser({ name: 'x', role: 'owner', active: true, monthlyTarget: 0, commissionPct: 0, password: 'abcdef' })).toThrow();
-    expect(() => store.saveUser({ name: 'تکراری', role: 'cashier', active: true, monthlyTarget: 0, commissionPct: 0, password: 'cash-9988' })).toThrow();
-    store.saveUser({ name: 'صندوقدار ۳', role: 'cashier', active: true, monthlyTarget: 0, commissionPct: 0, password: 'abcdef' });
+    await expect(store.saveUser({ name: 'x', role: 'owner', active: true, monthlyTarget: 0, commissionPct: 0, password: 'abcdef' })).rejects.toThrow();
+    await expect(store.saveUser({ name: 'تکراری', role: 'cashier', active: true, monthlyTarget: 0, commissionPct: 0, password: 'cash-9988' })).rejects.toThrow();
+    await store.saveUser({ name: 'صندوقدار ۳', role: 'cashier', active: true, monthlyTarget: 0, commissionPct: 0, password: 'abcdef' });
     expect(getDB().users.some((u) => u.name === 'صندوقدار ۳' && u.mustChangePassword)).toBe(true);
     store.logout();
   });
 
-  it('consultant: holds a cart for the cashier queue but cannot sell', () => {
-    store.login('fx-cons-2');
+  it('consultant: holds a cart for the cashier queue but cannot sell', async () => {
+    await store.login('cons-2', 'fx-cons-2');
     const p = getDB().products[0];
     expect(() => store.checkout({ lines: [{ productId: p.id, qty: 1 }], discount: 0, pointsRedeem: 0, customerId: null, consultantId: null, payments: [] })).toThrow(/مجوز/);
     store.holdCart({ label: 'پرو ۲', customerId: null, items: [{ productId: p.id, qty: 1 }] });
@@ -87,22 +87,22 @@ describe('store flows (in-memory storage fallback)', () => {
     store.logout();
   });
 
-  it('owner: license renewal, backup round-trip and clean start', () => {
-    store.login('fx-owner-0');
+  it('owner: license renewal, backup round-trip and clean start', async () => {
+    await store.login('owner', 'fx-owner-0');
     const exp = getDB().license.expiresAt;
     store.renewLicense('monthly');
     expect(getDB().license.expiresAt).toBeGreaterThan(exp);
     const json = store.exportBackup();
-    expect(() => store.importBackup('{"bad":1}')).toThrow();
+    expect(() => store.importBackup('{"bad":1}')).toThrow(/معتبر نیست/);
     store.startClean();
     expect(getDB().sales.length).toBe(0);
-    store.importBackup(json);
+    await store.importBackup(json);
     expect(getDB().sales.length).toBeGreaterThan(0);
     expect(store.currentUser()?.role).toBe('owner');
     expect(store.licenseState(getDB()).state).toBe('active');
   });
 
-  it('migrates v1 data: shared default passwords become unique per account', () => {
+  it('migrates v1 data: shared default passwords become unique per account', async () => {
     const v1 = JSON.parse(JSON.stringify(getDB()));
     v1.schema = 1;
     delete v1.authGuard;
@@ -114,7 +114,7 @@ describe('store flows (in-memory storage fallback)', () => {
     const migrated = m.users.find((u) => u.id === 'u-cashier-2')!;
     expect(verifyPassword('333333', migrated.salt, migrated.passwordHash)).toBe(false);
     expect(verifyPassword('fx-cashier-2', migrated.salt, migrated.passwordHash)).toBe(true);
-    expect(m.authGuard).toEqual({ fails: 0, lockedUntil: 0 });
+    expect(m.authGuard).toEqual({ fails: 0, lockedUntil: 0, accounts: {} });
     expect(m.schema).toBe(2);
   });
 });

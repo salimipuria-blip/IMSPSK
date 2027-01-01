@@ -9,7 +9,7 @@ const TEXTS = import.meta.glob(
 ) as Record<string, string>;
 
 describe('first-login passwords', () => {
-  it('random passwords are 8 digits and unique per account', () => {
+  it('random passwords are 8 digits and unique per account', async () => {
     for (let round = 0; round < 50; round++) {
       const map = randomPasswords([...SEED_USER_IDS]);
       const values = Object.values(map);
@@ -19,7 +19,7 @@ describe('first-login passwords', () => {
     }
   });
 
-  it('issued passwords are readable until forgotten, then gone', () => {
+  it('issued passwords are readable until forgotten, then gone', async () => {
     forgetInitialPasswords();
     const map = issueInitialPasswords(['u-owner']);
     expect(peekInitialPasswords()).toMatchObject(map);
@@ -28,7 +28,7 @@ describe('first-login passwords', () => {
   });
 
   // Regression: the old shared seed passwords were committed in source and README (2026-10-18 fix).
-  it('no former seed password is written anywhere in source, scripts or docs', () => {
+  it('no former seed password is written anywhere in source, scripts or docs', async () => {
     const banned = ['fjcod' + '1405', ...[1, 2].map((d) => String(d).repeat(6)), ...[1, 2].map((d) => '33333' + d), ...[1, 2, 3].map((d) => '44444' + d)];
     expect(Object.keys(TEXTS).length).toBeGreaterThan(30);
     expect(Object.keys(TEXTS)).toContain('../README.md');

@@ -4,6 +4,8 @@ export type PaymentMethod = 'cash' | 'card' | 'transfer' | 'credit';
 
 export interface User {
   id: string;
+  /** Sign-in identifier. Unique, stored lowercase; legacy databases are backfilled by migrate(). */
+  username: string;
   name: string;
   role: RoleId;
   passwordHash: string;
@@ -167,5 +169,10 @@ export interface DB {
   audit: AuditEntry[];
   saleCounter: number;
   /** Global sign-in throttle (password-only login has no account to lock) */
-  authGuard: { fails: number; lockedUntil: number };
+  authGuard: {
+    fails: number;
+    lockedUntil: number;
+    /** Per-account failure counters, so a stranger cannot lock the whole shop out with 5 guesses. */
+    accounts?: Record<string, { fails: number; lockedUntil: number }>;
+  };
 }

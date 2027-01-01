@@ -21,6 +21,10 @@ const deadline=()=>AbortSignal.timeout(TIMEOUT_MS);
 async function gql(key,query,variables={}) {
   const r=await fetch('https://api.buffer.com',{method:'POST',signal:deadline(),headers:{'Content-Type':'application/json',Authorization:'Bearer '+key},body:JSON.stringify({query,variables})});
   const p=await r.json().catch(()=>({}));
+  // Distinct codes so the dashboard can tell "we are rate limited" from "Buffer is broken" —
+  // neither is retried here, but an operator needs to know which one to act on.
+  if(r.status===429){const e=new Error('Buffer API 429 (rate limited)');e.code='BUFFER_RATE_LIMITED';throw e}
+  if(r.status>=500){const e=new Error('Buffer API '+r.status+' (upstream error)');e.code='BUFFER_UPSTREAM_ERROR';throw e}
   if(!r.ok||p.errors?.length) throw new Error(p.errors?.[0]?.message||('Buffer API '+r.status));
   return p.data;
 }
@@ -58,9 +62,31 @@ function assertOwner(user){
 // integer column would reject the insert — after the sync had already looked successful.
 const reported=(m,t)=>(m||[]).find(x=>x.type===t);
 const val=(m,t)=>Number(reported(m,t)?.value??0);
+// Why a metric has three states, not two:
+//   absent / explicit null  -> Buffer does not report it; store 0 and let `followers_supported`
+//                              (or its siblings) tell the dashboard not to draw a number.
+//   present but unparseable -> "", "   ", "n/a", Infinity, null-ish -> refuse the whole payload:
+//                              `Number('')` is 0 and `Number('   ')` is 0, which would look like a
+//                              real drop to zero, and `JSON.stringify(NaN)` is null, which the
+//                              integer column rejects after the sync already looked successful.
+//   present and numeric     -> may still be out of range for the columns; see below.
+const INT4_MAX=2147483647;
+// Only a finite number or a non-blank numeric string counts as reported. Everything else is
+// refused — including `true` (Number(true) === 1) and `[]` (Number([]) === 0), which coerce to
+// perfectly good-looking integers.
 const unparseable=(m,t)=>{
   const hit=reported(m,t); if(!hit||hit.value==null) return false;
-  return !Number.isFinite(Number(hit.value));
+  const v=hit.value;
+  if(typeof v==='number') return !Number.isFinite(v);
+  if(typeof v==='string') return v.trim()===''||!Number.isFinite(Number(v));
+  return true;
+};
+// Postgres integer columns hold at most 2147483647 and a negative count is meaningless.
+const outOfRange=(m,t)=>{
+  const hit=reported(m,t); if(!hit||hit.value==null) return false;
+  if(unparseable(m,t)) return false;
+  const n=Math.round(Number(hit.value));
+  return n<0||n>INT4_MAX;
 };
 
 export default async function handler(req,res){
@@ -103,6 +129,12 @@ export default async function handler(req,res){
       await markError(detail);
       return res.status(502).json({error:detail,code:'BUFFER_METRIC_UNPARSEABLE',fields:broken});
     }
+    const ranged=COUNT_METRICS.filter(t=>outOfRange(metrics,t));
+    if(ranged.length){
+      const detail='Buffer reported out-of-range values for: '+ranged.join(', ');
+      await markError(detail);
+      return res.status(502).json({error:detail,code:'BUFFER_METRIC_OUT_OF_RANGE',fields:ranged});
+    }
     const payload={
       captured_at:new Date().toISOString(),
       channel_id:channel.id??null,
@@ -117,12 +149,14 @@ export default async function handler(req,res){
       engagement_rate:val(metrics,'engagement_rate'),
       avg_watch_time_seconds:val(metrics,'avg_watch_time_seconds'),
       // The dashboard hides the follower count when Buffer does not report it.
-      followers_supported:metrics.some(x=>x.type==='followers')
+      // A metric row with a null value means Buffer does not report it: claiming support would
+      // make the dashboard draw a 0 that nobody measured.
+      followers_supported:metrics.some(x=>x.type==='followers'&&x.value!=null)
     };
     const snapshotId=await rpc('lithos_ingest_buffer_snapshot',{p_payload:payload},token);
     return res.status(200).json({ok:true,snapshotId,snapshot:payload});
   }catch(e){
     await markError(e.message||'Buffer sync failed');
-    return res.status(502).json({error:e.message||'Buffer sync failed'});
+    return res.status(502).json({error:e.message||'Buffer sync failed',...(e.code?{code:e.code}:{})});
   }
 }

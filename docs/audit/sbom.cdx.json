@@ -1,7 +1,7 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:9cfc7907-98fb-520b-5bdc-28a554ce47e4",
+  "serialNumber": "urn:uuid:cff3f8f3-197f-01e4-84dd-0da9a88cab08",
   "version": 1,
   "metadata": {
     "timestamp": "1970-01-01T00:00:00.000Z",
@@ -4062,6 +4062,28 @@
         {
           "name": "sbom:integrity",
           "value": "sha512-3hN7NaskYvMDLQY55gnW3NQ+mesEAepTqlg+VEbj7zzqEMBVNhzcGYYeqFo/TlYz6eQiFcp1HcsCZO+nGgS8zg=="
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "fjcod:pkg:npm/hash-wasm@4.12.0",
+      "name": "hash-wasm",
+      "version": "4.12.0",
+      "purl": "pkg:npm/hash-wasm@4.12.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "sbom:app",
+          "value": "fjcod"
+        },
+        {
+          "name": "sbom:dev",
+          "value": "false"
+        },
+        {
+          "name": "sbom:integrity",
+          "value": "sha512-+/2B2rYLb48I/evdOIhP+K/DD2ca2fgBjp6O+GBEnCDk2e4rpeXIK8GvIyRPjTezgmWn9gmKwkQjjx6BtqDHVQ=="
         }
       ]
     },

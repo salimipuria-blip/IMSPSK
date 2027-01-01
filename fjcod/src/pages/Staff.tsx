@@ -4,7 +4,7 @@ import type { RoleId, User } from '../core/types';
 import { MIN_PASSWORD, currentUser, saveUser, useStore } from '../core/store';
 import { ROLES, ROLE_ORDER, canManageRole, type Permission } from '../core/permissions';
 import { fa, jDate, parseNum, toman } from '../lib/format';
-import { Avatar, Field, Modal, run } from '../components/ui';
+import { Avatar, Field, Modal, runAsync } from '../components/ui';
 
 const PERM_LABEL: Partial<Record<Permission, string>> = {
   'dashboard.store': 'داشبورد کل فروشگاه',
@@ -97,7 +97,7 @@ function UserModal({ user, me, onClose }: { user: User | null; me: User; onClose
   const [password, setPassword] = useState('');
   const self = user?.id === me.id;
   const save = () => {
-    if (run(() => saveUser({ id: user?.id, name, role, active, monthlyTarget: parseNum(target) || 0, commissionPct: parseNum(commission) || 0, password: password || undefined }), user ? 'کاربر به‌روزرسانی شد.' : 'کاربر ایجاد شد.')) onClose();
+    void runAsync(() => saveUser({ id: user?.id, name, role, active, monthlyTarget: parseNum(target) || 0, commissionPct: parseNum(commission) || 0, password: password || undefined }), user ? 'کاربر به‌روزرسانی شد.' : 'کاربر ایجاد شد.').then((done) => { if (done) onClose(); });
   };
   return (
     <Modal title={user ? `ویرایش ${user.name}` : 'کاربر جدید'} onClose={onClose} footer={<><button className="btn btn-primary" onClick={save}>ذخیره</button><button className="btn btn-ghost" onClick={onClose}>انصراف</button></>}>

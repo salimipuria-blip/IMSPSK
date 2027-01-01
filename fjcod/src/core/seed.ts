@@ -45,6 +45,7 @@ function makeUser(id: string, name: string, role: RoleId, now: number, passwords
   const salt = randomSalt();
   return {
     id,
+    username: id.replace(/^u-/, ''),
     name,
     role,
     salt,

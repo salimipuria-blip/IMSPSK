@@ -5,7 +5,7 @@ import type { Customer, DB, HeldCart, Payment, Product, RoleId, Sale, Settings, 
 import { can, canManageRole, type Permission } from './permissions';
 import { SCHEMA_VERSION, SEED_USER_IDS, cleanStart, defaultSettings, seedDemo } from './seed';
 import { issueInitialPasswords } from './initial-passwords';
-import { hashPassword, randomSalt, uid, verifyPassword } from '../lib/crypto';
+import { burnVerificationTime, hashPassword, hashPasswordStrong, randomSalt, uid, verifyPasswordAny } from '../lib/crypto';
 import { addDays } from '../lib/format';
 
 const DB_KEY = 'cham.db.v1';
@@ -80,6 +80,23 @@ const LEAKED_DEFAULT_HASHES: Record<string, string> = {
 };
 
 /** Fill any missing fields so older backups keep working after upgrades. */
+/**
+ * Every account needs a sign-in identifier. v2 databases only had names, so existing shops are
+ * backfilled here rather than locked out: `u-cashier-1` -> `cashier-1`, and a collision (two
+ * accounts whose ids slugify the same) gets a numeric suffix instead of silently sharing a login.
+ */
+function withUsernames(users: User[]): User[] {
+  const taken = new Set<string>();
+  return users.map((u) => {
+    let base = (u.username || u.id.replace(/^u-/, '') || 'user').toLowerCase().replace(/[^a-z0-9._-]+/g, '-').replace(/^-+|-+$/g, '') || 'user';
+    let candidate = base;
+    let n = 2;
+    while (taken.has(candidate)) candidate = `${base}-${n++}`;
+    taken.add(candidate);
+    return candidate === u.username ? u : { ...u, username: candidate };
+  });
+}
+
 export function migrate(d: DB): DB {
   const base = defaultSettings();
   // v1 → v2: login became password-only, so shared role passwords had to become unique.
@@ -111,8 +128,12 @@ export function migrate(d: DB): DB {
     stockMoves: d.stockMoves ?? [],
     audit: auditLog,
     saleCounter: d.saleCounter ?? 1000 + d.sales.length,
-    users,
-    authGuard: d.authGuard ?? { fails: 0, lockedUntil: 0 },
+    users: withUsernames(users),
+    authGuard: {
+      fails: d.authGuard?.fails ?? 0,
+      lockedUntil: d.authGuard?.lockedUntil ?? 0,
+      accounts: d.authGuard?.accounts ?? {},
+    },
   };
 }
 
@@ -245,41 +266,104 @@ export function renewLicense(plan: 'monthly' | 'yearly') {
 export const MIN_PASSWORD = 6;
 const MAX_ATTEMPTS = 5;
 const LOCK_MS = 60_000;
+// Per-account budget: 5 failures lock that account for 5 minutes. The global budget is larger on
+// purpose — with a 5-guess global lock a stranger could deny service to the whole shop (the
+// behaviour round three asserted); 20 guesses still throttles a script without that side effect.
+const ACCOUNT_LOCK_MS = 300_000;
+const GLOBAL_MAX_ATTEMPTS = 20;
+/** One message for "no such user", "wrong password" and "locked": nothing to enumerate. */
+const INVALID_CREDENTIALS = 'نام کاربری یا رمز عبور نادرست است.';
 
 /**
  * Password-only sign-in: the password itself identifies the user (and so the
  * position). Passwords are therefore kept unique across all accounts.
  * Brute force is throttled globally because no account is chosen up front.
  */
-export function login(password: string): { ok: true; mustChange: boolean; user: User } | { ok: false; error: string } {
+export type LoginResult = { ok: true; mustChange: boolean; user: User } | { ok: false; error: string };
+
+/**
+ * Username-first sign-in.
+ *
+ * Why the shape changed: the previous password-only login stretched the password once **per active
+ * account** (8 accounts ⇒ ~138 ms measured), so a memory-hard KDF would have cost seconds per
+ * attempt. One KDF per attempt is what makes Argon2id affordable here.
+ *
+ * Security properties, each covered by `tests/auth-hardening.test.ts`:
+ *   * unknown username and wrong password return the same message *and* cost the same work —
+ *     an unknown user pays a full Argon2id verification through `burnVerificationTime()`;
+ *   * failures are counted per account (5 ⇒ 5 min) and globally (20 ⇒ 1 min), so guessing costs
+ *     more but a stranger cannot lock every cashier out with five tries;
+ *   * a legacy SHA-256 hash is upgraded to Argon2id on the spot after a successful sign-in, so
+ *     existing users migrate without a reset and without a flag day.
+ */
+export async function login(username: string, password: string): Promise<LoginResult> {
   const now = Date.now();
   const guard = db.authGuard;
   if (guard.lockedUntil > now) {
     return { ok: false, error: `به‌دلیل تلاش‌های ناموفق، ${Math.ceil((guard.lockedUntil - now) / 1000).toLocaleString('fa-IR')} ثانیه صبر کنید.` };
   }
-  const matches = password ? db.users.filter((u) => u.active && verifyPassword(password, u.salt, u.passwordHash)) : [];
-  if (matches.length !== 1) {
+  const wanted = username.trim().toLowerCase();
+  const user = wanted ? db.users.find((u) => u.active && u.username === wanted) : undefined;
+  const perAccount = user ? guard.accounts?.[user.id] : undefined;
+  if (perAccount && perAccount.lockedUntil > now) {
+    return { ok: false, error: `این حساب موقتاً قفل است؛ ${Math.ceil((perAccount.lockedUntil - now) / 1000).toLocaleString('fa-IR')} ثانیه صبر کنید.` };
+  }
+
+  const fail = (userId: string | null): LoginResult => {
     mutate((d) => {
       d.authGuard.fails += 1;
-      if (d.authGuard.fails >= MAX_ATTEMPTS) {
+      if (d.authGuard.fails >= GLOBAL_MAX_ATTEMPTS) {
         d.authGuard.lockedUntil = now + LOCK_MS;
         d.authGuard.fails = 0;
       }
-      d.audit.push({ id: uid('a-'), at: now, userId: null, action: 'auth.fail', detail: matches.length > 1 ? 'رمز مشترک بین چند کاربر' : 'رمز نادرست' });
+      if (userId) {
+        const accounts = (d.authGuard.accounts ??= {});
+        const entry = (accounts[userId] ??= { fails: 0, lockedUntil: 0 });
+        entry.fails += 1;
+        if (entry.fails >= MAX_ATTEMPTS) {
+          entry.lockedUntil = now + ACCOUNT_LOCK_MS;
+          entry.fails = 0;
+        }
+      }
+      d.audit.push({ id: uid('a-'), at: now, userId, action: 'auth.fail', detail: userId ? 'رمز نادرست' : 'نام کاربری ناشناس' });
     });
-    return {
-      ok: false,
-      error: matches.length > 1 ? 'این رمز برای بیش از یک کاربر ثبت شده است؛ مدیر باید رمز را بازنشانی کند.' : 'رمز عبور نادرست است.',
-    };
+    return { ok: false, error: INVALID_CREDENTIALS };
+  };
+
+  if (!user) {
+    // Same work as a real verification: equal timing is the point, not a nicety.
+    await burnVerificationTime();
+    return fail(null);
   }
-  const user = matches[0];
+
+  let check;
+  try {
+    check = await verifyPasswordAny(password, user.salt, user.passwordHash);
+  } catch {
+    // e.g. a hash whose parameters were edited below the floor: refuse, never downgrade.
+    return fail(user.id);
+  }
+  if (!check.ok) return fail(user.id);
+
+  let identity: Pick<User, 'id' | 'role' | 'salt' | 'passwordHash'> = { id: user.id, role: user.role, salt: user.salt, passwordHash: user.passwordHash };
+  if (check.needsRehash) {
+    const salt = randomSalt();
+    const upgraded = await hashPasswordStrong(password, salt);
+    identity = { ...identity, salt, passwordHash: upgraded };
+    mutate((d) => {
+      const u = d.users.find((x) => x.id === user.id);
+      if (u) { u.salt = salt; u.passwordHash = upgraded; }
+      audit(d, 'auth.rehash', `ارتقای هش رمز به Argon2id: ${user.name}`);
+    });
+  }
+
   session = { userId: user.id };
-  authenticatedIdentity = { id: user.id, role: user.role, salt: user.salt, passwordHash: user.passwordHash };
+  authenticatedIdentity = identity;
   mutate((d) => {
-    d.authGuard = { fails: 0, lockedUntil: 0 };
+    d.authGuard = { fails: 0, lockedUntil: 0, accounts: { ...(d.authGuard.accounts ?? {}), [user.id]: { fails: 0, lockedUntil: 0 } } };
     d.audit.push({ id: uid('a-'), at: now, userId: user.id, action: 'auth.login', detail: 'ورود به سامانه' });
   });
-  return { ok: true, mustChange: user.mustChangePassword && db.settings.forcePasswordChange, user };
+  return { ok: true, mustChange: user.mustChangePassword && db.settings.forcePasswordChange, user: { ...user, salt: identity.salt, passwordHash: identity.passwordHash } };
 }
 
 export function logout() {
@@ -290,26 +374,43 @@ export function logout() {
   emit();
 }
 
-export function changeOwnPassword(current: string, next: string) {
+export async function changeOwnPassword(current: string, next: string) {
   const u = requireUser();
-  if (!verifyPassword(current, u.salt, u.passwordHash)) fail('رمز فعلی نادرست است.');
-  if (verifyPassword(next, u.salt, u.passwordHash)) fail('رمز جدید باید با رمز فعلی متفاوت باشد.');
-  setPassword(u.id, next, false);
+  if (!(await verifyPasswordAny(current, u.salt, u.passwordHash)).ok) fail('رمز فعلی نادرست است.');
+  if ((await verifyPasswordAny(next, u.salt, u.passwordHash)).ok) fail('رمز جدید باید با رمز فعلی متفاوت باشد.');
+  await setPassword(u.id, next, false);
 }
 
 /** Throws unless the password is long enough and not used by any other account. */
-function assertPasswordUsable(next: string, ownerId: string | null) {
+async function assertPasswordUsable(next: string, ownerId: string | null) {
   if (next.length < MIN_PASSWORD) fail(`رمز باید حداقل ${MIN_PASSWORD.toLocaleString('fa-IR')} کاراکتر باشد.`);
   // Deliberately vague: never confirm that another account uses this password.
-  if (db.users.some((u) => u.id !== ownerId && verifyPassword(next, u.salt, u.passwordHash))) fail('این رمز قابل استفاده نیست؛ رمز دیگری انتخاب کنید.');
+  // Must go through verifyPasswordAny: the legacy-only check silently stopped seeing any account
+  // that had already been upgraded to Argon2id, so reuse was allowed after the migration started.
+  for (const u of db.users) {
+    if (u.id === ownerId) continue;
+    if ((await verifyPasswordAny(next, u.salt, u.passwordHash)).ok) fail('این رمز قابل استفاده نیست؛ رمز دیگری انتخاب کنید.');
+  }
 }
 
-function setPassword(userId: string, next: string, forceChange: boolean) {
-  assertPasswordUsable(next, userId);
+/** A stable, unique sign-in name for a new account, derived from the display name. */
+function uniqueUsername(name: string, users: User[]): string {
+  const slug = name.trim().toLowerCase().replace(/[^a-z0-9._-]+/g, '-').replace(/^-+|-+$/g, '');
+  const base = slug || `user-${users.length + 1}`;
+  let candidate = base;
+  let n = 2;
+  while (users.some((u) => u.username === candidate)) candidate = `${base}-${n++}`;
+  return candidate;
+}
+
+async function setPassword(userId: string, next: string, forceChange: boolean) {
+  await assertPasswordUsable(next, userId);
+  const salt = randomSalt();
+  const strong = await hashPasswordStrong(next, salt); // Argon2id: no store path may mint a legacy hash
   mutate((d) => {
     const u = d.users.find((x) => x.id === userId) ?? fail('کاربر یافت نشد.');
-    u.salt = randomSalt();
-    u.passwordHash = hashPassword(next, u.salt);
+    u.salt = salt;
+    u.passwordHash = strong;
     if (u.id === session.userId) authenticatedIdentity = { id: u.id, role: u.role, salt: u.salt, passwordHash: u.passwordHash };
     u.mustChangePassword = forceChange;
     audit(d, 'auth.password', `تغییر رمز: ${u.name}`);
@@ -320,7 +421,7 @@ function setPassword(userId: string, next: string, forceChange: boolean) {
 /* Staff                                                               */
 /* ------------------------------------------------------------------ */
 
-export function saveUser(input: { id?: string; name: string; role: RoleId; active: boolean; monthlyTarget: number; commissionPct: number; password?: string }) {
+export async function saveUser(input: { id?: string; name: string; role: RoleId; active: boolean; monthlyTarget: number; commissionPct: number; password?: string }) {
   const actor = need('staff.manage');
   const name = input.name.trim();
   if (!name) fail('نام کاربر را وارد کنید.');
@@ -331,24 +432,26 @@ export function saveUser(input: { id?: string; name: string; role: RoleId; activ
     if (existing.role === 'owner' && (input.role !== 'owner' || !input.active) && db.users.filter((u) => u.role === 'owner' && u.active).length <= 1)
       fail('سیستم باید حداقل یک مالک فعال داشته باشد.');
     if (existing.id === actor.id && !input.active) fail('نمی‌توانید حساب خودتان را غیرفعال کنید.');
-    if (input.password) assertPasswordUsable(input.password, existing.id);
+    if (input.password) await assertPasswordUsable(input.password, existing.id);
     mutate((d) => {
       const u = d.users.find((x) => x.id === input.id)!;
       Object.assign(u, { name, role: input.role, active: input.active, monthlyTarget: Math.max(0, input.monthlyTarget || 0), commissionPct: Math.max(0, Math.min(100, input.commissionPct || 0)) });
       audit(d, 'staff.update', name);
     });
-    if (input.password) setPassword(input.id, input.password, true);
+    if (input.password) await setPassword(input.id, input.password, true);
   } else {
     const password = input.password || fail('رمز اولیه را وارد کنید.');
-    assertPasswordUsable(password, null);
+    await assertPasswordUsable(password, null);
     const salt = randomSalt();
+    const strong = await hashPasswordStrong(password, salt);
     mutate((d) => {
       d.users.push({
         id: uid('u-'),
+        username: uniqueUsername(name, d.users),
         name,
         role: input.role,
         salt,
-        passwordHash: hashPassword(password, salt),
+        passwordHash: strong,
         active: input.active,
         mustChangePassword: true,
         monthlyTarget: Math.max(0, input.monthlyTarget || 0),

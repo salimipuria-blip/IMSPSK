@@ -28,7 +28,7 @@ describe('local session hardening (not a server authentication substitute)', () 
 
   it('storage edits cannot switch a logged-in cashier into another account', async () => {
     const store = await import('../src/core/store');
-    expect(store.login('fx-cashier-1').ok).toBe(true);
+    expect((await store.login('cashier-1', 'fx-cashier-1')).ok).toBe(true);
     sessionStorage.setItem('cham.session', 'u-owner');
     expect(store.currentUser()?.role).toBe('cashier');
     expect(() => store.exportBackup()).toThrow(/مجوز/);
@@ -36,7 +36,7 @@ describe('local session hardening (not a server authentication substitute)', () 
 
   it('a page reload locks the session without resetting persisted business data', async () => {
     const before = await import('../src/core/store');
-    expect(before.login('fx-owner-0').ok).toBe(true);
+    expect((await before.login('owner', 'fx-owner-0')).ok).toBe(true);
     const sales = before.getDB().sales.length;
     expect(sessionStorage.getItem('cham.session')).toBeNull();
     vi.resetModules();
@@ -47,7 +47,7 @@ describe('local session hardening (not a server authentication substitute)', () 
 
   it('changing the current record role cannot grant permissions to the existing session', async () => {
     const store = await import('../src/core/store');
-    store.login('fx-cashier-1');
+    await store.login('cashier-1', 'fx-cashier-1');
     const cashier = store.getDB().users.find((u) => u.id === 'u-cashier-1')!;
     cashier.role = 'owner';
     expect(store.currentUser()).toBeNull();
@@ -56,21 +56,21 @@ describe('local session hardening (not a server authentication substitute)', () 
 
   it('a legitimate password change keeps the verified local session usable', async () => {
     const store = await import('../src/core/store');
-    store.login('fx-cashier-1');
-    store.changeOwnPassword('fx-cashier-1', 'fixture-new-pass');
+    await store.login('cashier-1', 'fx-cashier-1');
+    await store.changeOwnPassword('fx-cashier-1', 'fixture-new-pass');
     expect(store.currentUser()?.role).toBe('cashier');
     expect(store.currentUser()?.mustChangePassword).toBe(false);
     store.logout();
-    expect(store.login('fixture-new-pass').ok).toBe(true);
+    expect((await store.login('cashier-1', 'fixture-new-pass')).ok).toBe(true);
   });
 
   it('restoring a backup with different owner credentials requires reauthentication', async () => {
     const store = await import('../src/core/store');
-    store.login('fx-owner-0');
+    await store.login('owner', 'fx-owner-0');
     const backup = JSON.parse(store.exportBackup());
     const owner = backup.users.find((u: { role: string }) => u.role === 'owner');
     owner.passwordHash = 'changed-fixture-hash';
-    store.importBackup(JSON.stringify(backup));
+    await store.importBackup(JSON.stringify(backup));
     expect(store.currentUser()).toBeNull();
     expect(store.getDB().sales.length).toBe(backup.sales.length);
     expect(() => store.exportBackup()).toThrow(/نشست/);

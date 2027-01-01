@@ -22,7 +22,7 @@ SPEC = importlib.util.spec_from_file_location(
 GATE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(GATE)
 
-SHA1 = '59e4f2ae85de7e7318a5e6bdcf3a34584c4b7582'
+SHA1 = '59e4f2ae85de7e7318a5e6bdcf3a34584c4b7582'  # pragma: allowlist secret — a git commit id fixture
 SHA256 = 'a' * 64
 has_hook = shutil.which('detect-secrets-hook') is not None
 

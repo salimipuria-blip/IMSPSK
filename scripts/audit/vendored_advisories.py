@@ -60,6 +60,31 @@ def audit(directory, root=ROOT):
     return payload.get("vulnerabilities", {})
 
 
+def patched_version(ranges):
+    """The first version that is outside every vulnerable range, e.g. `>=3.1.3 <3.1.9` -> 3.1.9.
+
+    Used by `tests/test_audit_contract.py` to prove that a first-party lockfile resolving one of
+    these packages picked a *patched* version — the difference between "the vulnerable copy is
+    only in a vendored snapshot" and "the vulnerable copy is on the runtime path".
+    """
+    import re
+
+    def key(version):
+        return tuple(int(part) for part in version.split(".") if part.isdigit())
+
+    bounds = []
+    for expression in ranges:
+        # `<=X.Y.Z` is inclusive: the first safe version is the next patch, not X.Y.Z itself.
+        for match in re.finditer(r"<=\s*(\d+)\.(\d+)\.(\d+)", expression):
+            bounds.append(f"{match.group(1)}.{match.group(2)}.{int(match.group(3)) + 1}")
+        for match in re.finditer(r"(?<!<=\s)<\s*(\d+\.\d+\.\d+)", expression):
+            trimmed = expression[:match.start()]
+            if trimmed.endswith('<='):
+                continue
+            bounds.append(match.group(1))
+    return max(bounds, key=key) if bounds else None
+
+
 def collect(root=ROOT):
     rows = []
     for directory, digest, mirrors in vendored_lockfiles(root):
@@ -73,7 +98,10 @@ def collect(root=ROOT):
             location = packages.get(f"node_modules/{name}", {})
             advisories = [via["url"].rsplit("/", 1)[-1]
                           for via in info.get("via", []) if isinstance(via, dict)]
+            ranges = [via["range"] for via in info.get("via", []) if isinstance(via, dict) and via.get("range")]
             rows.append({
+                "ranges": ranges,
+                "fixed_at": patched_version(ranges),
                 "package": name,
                 "installed": location.get("version"),
                 "severity": info.get("severity"),

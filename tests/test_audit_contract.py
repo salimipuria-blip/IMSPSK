@@ -357,23 +357,35 @@ class RandomnessHygiene(unittest.TestCase):
         self.assertNotIn("Math.random", client)
         self.assertIn("getRandomValues", client)
 
-    def test_the_weak_password_kdf_stays_visible_until_it_is_replaced(self):
-        """Debt that is not visible gets forgotten; debt that is asserted cannot be.
+    def test_password_hashing_is_argon2id_with_a_legacy_verification_path(self):
+        """The migration's invariants, asserted from the source so they cannot quietly regress.
 
-        `hashPassword` is still 2 000 iterations of salted SHA-256 — a salt fix, not a KDF fix.
-        Migrating to Argon2id needs the login to stop verifying every account on every attempt
-        (measured: 8 accounts x 65 ms at the OWASP minimum), so it is a staged change, not a
-        one-line one. Until it lands, SECURITY.md must keep naming the weakness and the constant
-        must stay greppable. When Argon2id ships, this test is the thing that has to be rewritten
-        — which is exactly how the document and the code stay in step.
+        Round three recorded this as debt: 2 000 iterations of salted SHA-256, with the login
+        verifying every account on every attempt. Both halves are now fixed, and the fix has three
+        properties worth locking down:
+
+          * new passwords are Argon2id with parameters carried in a PHC string;
+          * the legacy scheme survives **only** for verification and is upgraded on sign-in, so no
+            existing user is locked out;
+          * `SECURITY.md` describes the current state, and the store never mints a legacy hash from
+            a human-chosen password.
         """
-        source = strip_comments((ROOT / "fjcod/src/lib/crypto.ts").read_text(encoding="utf-8"))
+        crypto = (ROOT / "fjcod/src/lib/crypto.ts").read_text(encoding="utf-8")
+        store = (ROOT / "fjcod/src/core/store.ts").read_text(encoding="utf-8")
         security = (ROOT / "SECURITY.md").read_text(encoding="utf-8")
-        self.assertIn("const ITERATIONS", source, "the iteration count must stay a named constant")
-        if "argon2" not in source.lower():
-            self.assertIn("2 000 iterations", security,
-                          "SECURITY.md must keep listing the SHA-256 key-stretching weakness")
-            self.assertIn("Argon2id", security, "SECURITY.md must name the intended replacement")
+
+        self.assertIn("argon2id", crypto.lower())
+        self.assertIn("ARGON2_PARAMS", crypto)
+        self.assertIn("memorySize: 65536", crypto, "the measured 64 MiB setting must stay explicit")
+        self.assertIn("ARGON2_FLOOR", crypto, "a downgraded hash must be refused, not honoured")
+        # the legacy scheme must be reachable only through the verification dispatcher
+        self.assertIn("verifyPasswordAny", store)
+        self.assertNotIn("hashPassword(next", store, "a human-chosen password must never be minted with SHA-256")
+        self.assertIn("hashPasswordStrong", store)
+        # and the document must describe what the code does
+        self.assertIn("Argon2id", security)
+        self.assertIn("docs/AUTH_HARDENING_ARGO2ID.md", security)
+        self.assertNotIn("still hashes with 2 000 iterations", security)
 
     def test_doctor_installs_jsdom_so_the_dom_suite_cannot_skip_silently(self):
         """29 of the 110 Infinity tests self-skip without jsdom; the doctor must require it."""
@@ -470,6 +482,42 @@ class VendoredSkillSupplyChain(unittest.TestCase):
             if row["severity"] in ("critical", "high"):
                 self.assertIn(row["advisories"][0] if row["advisories"] else row["package"], review,
                               f"{row['package']} is {row['severity']} but its advisory id is not cited")
+
+    def test_first_party_lockfiles_resolve_patched_versions(self):
+        """The runtime-chain check: manifests are not enough, the *resolved* version decides.
+
+        Round three only compared `package.json` dependency names, and that was too weak: two of
+        the nine vulnerable packages do appear in first-party lockfiles as transitive
+        dependencies — `parse5` in `infinity-mega-skill` and `fast-uri` in `viking-team/motion`.
+        Both resolve to the patched release (`8.1.1` and `3.1.9`), which is what makes the
+        "inventory risk, not execution risk" claim true. This test keeps it true: if a first-party
+        lockfile ever resolves one of these packages below its `fixed_at`, it fails.
+        """
+        def version_tuple(text):
+            return tuple(int(part) for part in text.split(".") if part.isdigit())
+
+        rows = json.loads((ROOT / "docs/audit/vendored-advisories.json").read_text(encoding="utf-8"))["findings"]
+        watch = {row["package"]: row["fixed_at"] for row in rows if row.get("fixed_at")}
+        self.assertIn("parse5", watch, "parse5 must stay in the reviewed snapshot")
+        apps = ("fjcod", "bison-brand-book", "hermes", "lithos", "infinity-mega-skill",
+                "viking-team/motion")
+        resolved = []
+        for app in apps:
+            lockfile = ROOT / app / "package-lock.json"
+            if not lockfile.is_file():
+                continue
+            packages = json.loads(lockfile.read_text(encoding="utf-8")).get("packages", {})
+            for name, fixed_at in watch.items():
+                installed = (packages.get(f"node_modules/{name}") or {}).get("version")
+                if installed:
+                    resolved.append((app, name, installed))
+                    self.assertGreaterEqual(
+                        version_tuple(installed), version_tuple(fixed_at),
+                        f"{app} resolves {name} {installed}, below the patched {fixed_at}")
+        self.assertIn(("infinity-mega-skill", "parse5"), [row[:2] for row in resolved],
+                      "infinity-mega-skill is expected to carry parse5; if that changed, revisit this test")
+        self.assertIn(("viking-team/motion", "fast-uri"), [row[:2] for row in resolved],
+                      "viking-team/motion is expected to carry fast-uri; if that changed, revisit this test")
 
     def test_no_first_party_app_depends_on_a_vendored_package(self):
         """Keeps "not reachable" a fact: the advisories must stay outside the shipped apps.

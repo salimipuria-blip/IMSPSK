@@ -6,10 +6,17 @@
 - ۱۳ پروژه/زیرپروژهٔ مدیریت‌شده (به‌علاوهٔ خود مخزن)؛ دفتر هرکدام در جدول `README.md` و دستور توسعهٔ هرکدام در [`docs/directives/`](docs/directives/README.md) است.
 - `node scripts/doctor.mjs <id>` مرجع فرمان‌های دقیق هر پروژه است؛ `--list` فهرست کامل را نشان می‌دهد. اکنون **۴۴ گام در ۱۴ دامنه** (۳۸ تا پیش از ۲۰۲۶-۱۰-۱۴).
 - Router canonical: **۵٬۹۹۱** مهارت = ۳٬۰۰۰ core + ۴۵ پروژه + ۲٬۹۴۶ GitHub؛ **۵٬۹۹۱ routable**، **۰ incomplete** و **۳۰٬۰۷۳ trigger**.
-- تست‌های ریشه: **۲۲۴ تست ریشه** (پایتون) با `python3 -m unittest discover -s tests -p "test_*.py"`. نگهبانِ همین اعداد `tests/test_status_counters.py` است: شمارنده‌های بخش «وضعیت مشترک» را به `triggers.json`، `library/github-skills/INDEX.json`، `scripts/doctor.mjs` و `mobile/skills-index.json` قفل می‌کند، ارجاع‌های `doctor.mjs <id>` و لینک/پوشه‌های `docs/directives/README.md` را resolve می‌کند، و اعداد داخل بخش‌های تاریخ‌دار را به‌عنوان snapshot دست نمی‌زند. قاعدهٔ انسانی‌اش بند ۷ «قواعد مشترک» در [`docs/directives/README.md`](docs/directives/README.md) است.
+- تست‌های ریشه: **۲۲۵ تست ریشه** (پایتون) با `python3 -m unittest discover -s tests -p "test_*.py"`. نگهبانِ همین اعداد `tests/test_status_counters.py` است: شمارنده‌های بخش «وضعیت مشترک» را به `triggers.json`، `library/github-skills/INDEX.json`، `scripts/doctor.mjs` و `mobile/skills-index.json` قفل می‌کند، ارجاع‌های `doctor.mjs <id>` و لینک/پوشه‌های `docs/directives/README.md` را resolve می‌کند، و اعداد داخل بخش‌های تاریخ‌دار را به‌عنوان snapshot دست نمی‌زند. قاعدهٔ انسانی‌اش بند ۷ «قواعد مشترک» در [`docs/directives/README.md`](docs/directives/README.md) است.
 - CI شامل typecheck/build/test، health، skill sync، PWA، دارایی‌های برند و typecheck زیرپروژهٔ Motion است.
 
 ## ۲) اصلاحات بین‌پروژه‌ای
+
+**۲۰۲۷-۰۱-۰۱ (دور چهارم) — Argon2id پیاده‌سازی شد؛ ورودی‌های مرزی و زنجیرهٔ اجرا.** گزارش: [`docs/AUDIT_2027-01-01.md`](docs/AUDIT_2027-01-01.md) بخش ۱۲.
+- **Argon2id واقعی:** `fjcod` حالا با `m=64MiB,t=3,p=1` و رشتهٔ PHC هش می‌کند، ورود **نام‌کاربری‌محور** است (یک KDF برای هر تلاش)، و هشِ قدیمیِ SHA-256 فقط برای *تأیید* می‌ماند و در اولین ورودِ موفق به Argon2id ارتقا می‌یابد — بدونِ قفل شدنِ کاربر. سند: `docs/AUTH_HARDENING_ARGO2ID.md`.
+- **ضدِ enumeration و ضدِ DoS:** پیامِ یکسان برای «کاربرِ ناشناس» و «رمزِ اشتباه» و **کارِ یکسان** (ناشناس هم یک Argon2id کامل می‌سوزاند، با اندازه‌گیریِ زمان در تست)؛ قفلِ per-account (۵ خطا/۵ دقیقه) + بودجهٔ سراسری (۲۰ خطا/۱ دقیقه) که DoSِ قفلِ سراسری را رفع می‌کند.
+- **دو باگِ واقعی دیگر:** `assertPasswordUsable` فقط با تأییدکنندهٔ قدیمی چک می‌کرد (پس از ارتقا، استفادهٔ مجدد از رمز بی‌صدا مجاز می‌شد)؛ و `followers_supported` برای مقدارِ `null` صفرِ اندازه‌گیری‌نشده را «گزارش‌شده» اعلام می‌کرد.
+- **Buffer:** ورودی‌های مرزیِ `''`/`'   '`/`true`/`[]`/`Infinity`/مقدارِ خارج از int4 و همچنین 429/500 و پاسخِ ناقص، همه با کدِ خطای مشخص و بدونِ ذخیرهٔ مقدارِ ساختگی؛ lithos ۱۹ ⇒ ۴۷ مورد.
+- **زنجیرهٔ واقعیِ اجرا:** دو بسته از نُه آسیب‌پذیریِ وارداتی در lockfileهای دسته‌اول resolve می‌شوند — `parse5 8.1.1` و `fast-uri 3.1.9` — که هر دو **نسخهٔ سالم**اند؛ تستِ تازه نسخهٔ resolve‌شده را با «اولین نسخهٔ سالم» مقایسه می‌کند.
 
 **۲۰۲۷-۰۱-۰۱ (دور سوم) — آزمون خصمانه و مرزِ محیط واقعی.** گزارش: [`docs/AUDIT_2027-01-01.md`](docs/AUDIT_2027-01-01.md) بخش ۱۱.
 - **F11 با آزمون رد و بازطراحی شد:** استثنای `--exclude-lines` خودش یک توکنِ هم‌خط را پنهان می‌کرد. `scripts/audit/secret_gate.py` جای آن آمد که فقط وقتی یافته‌ای را کنار می‌گذارد که *تمامِ* خط یک فیلدِ تولیدشدهٔ هگز باشد؛ با تزریقِ واقعیِ توکن در همان خط اثبات شد که حالا گرفته می‌شود، و `tests/test_secret_gate.py` هر دو جهت را با دتکتورِ واقعی قفل می‌کند.
@@ -26,7 +33,7 @@
 - **F12 (رفع شد):** `infinity-mega-skill` با وجودِ lockfileِ تعهدشده در هیچ مصفوفهٔ `npm audit` نبود (نه CI، نه `run_scans.sh`). به هر دو اضافه شد (`npm audit` روی آن: ۰ آسیب‌پذیری) و تستِ `test_every_lockfile_is_actually_audited_by_ci` دو فهرست را با lockfileهای روی دیسک قفل می‌کند.
 - **F10 اندازه‌گیری شد:** `scripts/audit/vendored_manifest_inventory.py` (۹۴ manifestِ وارداتی در ۷۸ پوشه، ۶ lockfile، **۰ مسیرِ نصب**) + ۲ تست نگهبان؛ `run_scans.sh` حالا این گیت را هم اجرا می‌کند.
 - **ارزیابیِ Argon2id (اندازه‌گیری‌شده، `hash-wasm`):** OWASP حداقل `m=19MiB,t=2` ⇒ ۶۵ ms/هش ⇒ **۵۲۱ ms** برای یک ورودِ ۸-حسابی؛ OWASP پیشنهادی `m=64MiB,t=3` ⇒ ۲۷۴ ms ⇒ **۲.۲ ثانیه**. یعنی گلوگاه طراحیِ ورود است نه KDF؛ مسیرِ سه‌مرحله‌ای در بخش ۹-۴ گزارش ثبت شد و ضعف تا آن روز با یک تستِ تازه در `SECURITY.md` قفل شده است.
-- **جمع:** `bash scripts/audit/run_scans.sh --strict` ⇒ **۸/۸ سبز، ۰ fail، ۰ ابزارِ نصب‌نشده**؛ ریشهٔ پایتون ۲۰۷ ⇒ **۲۲۴**.
+- **جمع:** `bash scripts/audit/run_scans.sh --strict` ⇒ **۸/۸ سبز، ۰ fail، ۰ ابزارِ نصب‌نشده**؛ ریشهٔ پایتون ۲۰۷ ⇒ **۲۲۵**.
 
 **۲۰۲۷-۰۱-۰۱ — ممیزی کامل: سه سقوطِ خاموش به `Math.random()` و یک سبزِ کاذب در خودِ doctor.** گزارش کامل: [`docs/AUDIT_2027-01-01.md`](docs/AUDIT_2027-01-01.md).
 - **نمکِ رمز (`fjcod/src/lib/crypto.ts`):** fallbackِ `Math.random()` حذف شد؛ نبودِ CSPRNG حالا `throw` است. سه تست: پر شدن با `getRandomValues` (و صفر فراخوانیِ `Math.random`)، خطا در نبودِ CSPRNG، یکتاییِ ۲۰۰ نمک/شناسه. `fjcod` ⇒ **۴۸/۴۸**.

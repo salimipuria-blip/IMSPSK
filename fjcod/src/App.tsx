@@ -6,7 +6,7 @@ import { can, changeOwnPassword, currentUser, licenseState, logout, useStore, MI
 import { ROLES } from './core/permissions';
 import { Login } from './pages/Login';
 import { LocalOnlyNotice } from './components/LocalOnlyNotice';
-import { Avatar, Emblem, Field, Modal, Toasts, run, toast } from './components/ui';
+import { Avatar, Emblem, Field, Modal, Toasts, runAsync, toast } from './components/ui';
 import { Dashboard } from './pages/Dashboard';
 import { POS } from './pages/POS';
 import { Sales } from './pages/Sales';
@@ -229,7 +229,7 @@ function PasswordModal({ forced, current: initial, onClose }: { forced: boolean;
   const [err, setErr] = useState('');
   const submit = () => {
     if (next !== repeat) return setErr('تکرار رمز با رمز جدید یکسان نیست.');
-    if (run(() => changeOwnPassword(current, next), 'رمز عبور با موفقیت تغییر کرد.')) onClose();
+    void runAsync(() => changeOwnPassword(current, next), 'رمز عبور با موفقیت تغییر کرد.').then((done) => { if (done) onClose(); });
   };
   return (
     <Modal
