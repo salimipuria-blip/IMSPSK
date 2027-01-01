@@ -1,15 +1,25 @@
 # MegaSkillClaude Monorepo — دفتر جریان مشترک
 
-> این دفتر فقط تغییرات cross-project (CI، doctor، نقشهٔ پروژه‌ها و قراردادهای مشترک) را نگه می‌دارد. هر محصول دفتر جداگانهٔ خودش را دارد. آخرین به‌روزرسانی: **۲۰۲۶-۱۲-۲۹**.
+> این دفتر فقط تغییرات cross-project (CI، doctor، نقشهٔ پروژه‌ها و قراردادهای مشترک) را نگه می‌دارد. هر محصول دفتر جداگانهٔ خودش را دارد. آخرین به‌روزرسانی: **۲۰۲۷-۰۱-۰۱**.
 
 ## ۱) وضعیت مشترک
 - ۱۳ پروژه/زیرپروژهٔ مدیریت‌شده (به‌علاوهٔ خود مخزن)؛ دفتر هرکدام در جدول `README.md` و دستور توسعهٔ هرکدام در [`docs/directives/`](docs/directives/README.md) است.
 - `node scripts/doctor.mjs <id>` مرجع فرمان‌های دقیق هر پروژه است؛ `--list` فهرست کامل را نشان می‌دهد. اکنون **۴۴ گام در ۱۴ دامنه** (۳۸ تا پیش از ۲۰۲۶-۱۰-۱۴).
 - Router canonical: **۵٬۹۹۱** مهارت = ۳٬۰۰۰ core + ۴۵ پروژه + ۲٬۹۴۶ GitHub؛ **۵٬۹۹۱ routable**، **۰ incomplete** و **۳۰٬۰۷۳ trigger**.
-- تست‌های ریشه: **۲۰۷ تست ریشه** (پایتون) با `python3 -m unittest discover -s tests -p "test_*.py"`. نگهبانِ همین اعداد `tests/test_status_counters.py` است: شمارنده‌های بخش «وضعیت مشترک» را به `triggers.json`، `library/github-skills/INDEX.json`، `scripts/doctor.mjs` و `mobile/skills-index.json` قفل می‌کند، ارجاع‌های `doctor.mjs <id>` و لینک/پوشه‌های `docs/directives/README.md` را resolve می‌کند، و اعداد داخل بخش‌های تاریخ‌دار را به‌عنوان snapshot دست نمی‌زند. قاعدهٔ انسانی‌اش بند ۷ «قواعد مشترک» در [`docs/directives/README.md`](docs/directives/README.md) است.
+- تست‌های ریشه: **۲۱۲ تست ریشه** (پایتون) با `python3 -m unittest discover -s tests -p "test_*.py"`. نگهبانِ همین اعداد `tests/test_status_counters.py` است: شمارنده‌های بخش «وضعیت مشترک» را به `triggers.json`، `library/github-skills/INDEX.json`، `scripts/doctor.mjs` و `mobile/skills-index.json` قفل می‌کند، ارجاع‌های `doctor.mjs <id>` و لینک/پوشه‌های `docs/directives/README.md` را resolve می‌کند، و اعداد داخل بخش‌های تاریخ‌دار را به‌عنوان snapshot دست نمی‌زند. قاعدهٔ انسانی‌اش بند ۷ «قواعد مشترک» در [`docs/directives/README.md`](docs/directives/README.md) است.
 - CI شامل typecheck/build/test، health، skill sync، PWA، دارایی‌های برند و typecheck زیرپروژهٔ Motion است.
 
 ## ۲) اصلاحات بین‌پروژه‌ای
+
+**۲۰۲۷-۰۱-۰۱ — ممیزی کامل: سه سقوطِ خاموش به `Math.random()` و یک سبزِ کاذب در خودِ doctor.** گزارش کامل: [`docs/AUDIT_2027-01-01.md`](docs/AUDIT_2027-01-01.md).
+- **نمکِ رمز (`fjcod/src/lib/crypto.ts`):** fallbackِ `Math.random()` حذف شد؛ نبودِ CSPRNG حالا `throw` است. سه تست: پر شدن با `getRandomValues` (و صفر فراخوانیِ `Math.random`)، خطا در نبودِ CSPRNG، یکتاییِ ۲۰۰ نمک/شناسه. `fjcod` ⇒ **۴۸/۴۸**.
+- **یادآور (`hermes/reminders.mjs`):** شناسه از `crypto.getRandomValues` (۸ کاراکتر، ۳۱ نماد) و `deleteReminder(env, id, chatId)` مقید به چت با بازگشتِ `false` وقتی چیزی حذف نشد؛ هر دو فراخوانِ `worker.mjs` هم‌گام شدند. دو تستِ تازه ⇒ `hermes` **۲۷۷/۲۷۷**.
+- **کلاینتِ وایکینگ (`viking-team/index.html`):** fallbackِ شناسهٔ رکورد به `getRandomValues` تغییر کرد (فایلِ `/` سایت است، پس کدِ تولیدی حساب می‌شود).
+- **`doctor` ۲۹ تست را پنهان می‌کرد:** دامنهٔ `infinity` نیازِ `node_modules` اعلام نکرده بود، پس روی چک‌اوتِ تازه ۸۱ تست سبز و ۲۹ تستِ DOM/کیبورد/باندلِ خصمانه **بی‌صدا** skip می‌شد. `needs` + راهنمای نصب اضافه شد؛ اکنون **۱۱۰/۱۱۰، ۰ skip** (گام ۳۷.۶ ثانیه).
+- **Lithos:** جفتِ `url`/`key` سوپابیس که در `api/buffer-sync.js` و `index.html` تکرار شده بود یک `LITHOS_SUPABASE` قابلِ بازنویسی از محیط شد (کلید publishable است، نه راز؛ یافته **رانش** بود نه افشا) و دو تست دارد: بازنویسیِ محیط به هدرِ `apikey` می‌رسد، و جفتِ داشبورد باید عیناً با سرور یکی باشد ⇒ **۱۹/۱۹**.
+- **گاردهای تازه در `tests/test_audit_contract.py`:** کلاسِ `RandomnessHygiene` (۵ تست) شاملِ اسکنِ `Math.random` در همهٔ فایل‌های اجرایی و اسنادِ الزامِ `jsdom` در doctor ⇒ ریشه **۲۰۷ ⇒ ۲۱۲**.
+- **رانشِ شمارنده‌ها:** متنِ `why` در `doctor` و اسنادِ `docs/directives/` با اعدادِ اندازه‌گیری‌شده هم‌گام شدند (psk ۶۶، hermes ۲۷۷، infinity ۱۱۰ و ۴ پروکسی، lithos ۱۹، fjcod ۴۸)؛ `SECURITY.md` سه کامپوننتِ جاافتاده و دو ضعفِ شناخته‌شده گرفت؛ ریشهٔ `.env.example` سه متغیرِ Lithos.
+- **وضعیتِ گیت:** `doctor` ⇒ ۱۴/۱۴ دامنه، ۰ شکست (۱ skipِ مستند: deno نصب نیست)، جمعِ ردیف‌های تست ۸۴۲ ⇒ **۸۵۴**؛ `npm audit` روی شش lockfile ⇒ ۰ آسیب‌پذیری؛ `detect-secrets` پاک (دو مثبتِ کاذبِ تازه با قراردادِ خودِ مخزن برچسب خورد).
 
 **۲۰۲۶-۱۰-۳۱ — سبزکردن CI روی `main` پس از squash-merge، و پاک‌سازی باقی‌ماندهٔ apex.**
 - **علت قرمزی `main`:** کامیت squashِ PR #143 (`f35c4a74`) تریلرِ `Co-authored-by: Claude <noreply@anthropic.com>` را از UIِ squashِ گیت‌هاب گرفته بود. سه job (`repo-health`، `router`، `commit-identity`) آن را رد می‌کردند، چون همگی `check_commit_identity.py` را روی `origin/main...HEAD` اجرا می‌کنند و روی خودِ main این بازه خالی است.

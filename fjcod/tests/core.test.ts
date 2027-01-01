@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { hashPassword, sha256Hex, verifyPassword } from '../src/lib/crypto';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { hashPassword, randomSalt, sha256Hex, uid, verifyPassword } from '../src/lib/crypto';
 import { computeCart, saleNet, unitPaid } from '../src/core/sales';
 import { can, canManageRole, ROLES } from '../src/core/permissions';
 import { aggregate, comparePeriod, growthPct, growthStreak, repeatRate, targetProgress, tierOf, winBackList } from '../src/core/growth';
@@ -23,6 +23,45 @@ describe('crypto', () => {
     expect(verifyPassword('secret1', 'salt', h)).toBe(true);
     expect(verifyPassword('secret2', 'salt', h)).toBe(false);
     expect(hashPassword('secret1', 'other')).not.toBe(h);
+  });
+});
+
+describe('password salts (CSPRNG only)', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('fills a 128-bit salt from crypto.getRandomValues, never from Math.random', () => {
+    const fill = vi.fn((bytes: Uint8Array) => {
+      for (let i = 0; i < bytes.length; i++) bytes[i] = i * 7;
+      return bytes;
+    });
+    vi.stubGlobal('crypto', { getRandomValues: fill });
+    const random = vi.spyOn(Math, 'random');
+
+    const salt = randomSalt();
+
+    expect(fill).toHaveBeenCalledOnce();
+    expect(fill.mock.calls[0][0].length).toBe(16);
+    const expected = Array.from({ length: 16 }, (_, i) => (i * 7).toString(16).padStart(2, '0')).join('');
+    expect(salt).toBe(expected);
+    expect(salt).toMatch(/^[0-9a-f]{32}$/);
+    // The whole point: a salt must not be reachable through the predictable PRNG.
+    expect(random).not.toHaveBeenCalled();
+    random.mockRestore();
+  });
+
+  it('refuses to invent a salt when no CSPRNG exists', () => {
+    vi.stubGlobal('crypto', {});
+    expect(() => randomSalt()).toThrow(/CSPRNG/);
+    vi.stubGlobal('crypto', undefined);
+    expect(() => randomSalt()).toThrow(/CSPRNG/);
+  });
+
+  it('produces distinct salts and uids across repeated calls', () => {
+    const salts = new Set(Array.from({ length: 200 }, () => randomSalt()));
+    expect(salts.size).toBe(200);
+    const ids = new Set(Array.from({ length: 200 }, () => uid('u-')));
+    expect(ids.size).toBe(200);
+    for (const id of ids) expect(id).toMatch(/^u-[0-9a-f]{12}$/);
   });
 });
 

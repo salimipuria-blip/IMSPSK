@@ -117,7 +117,16 @@ export function parseReminder(input, now = new Date(), tz = DEFAULT_TZ) {
   return { due: due.toISOString(), text: body.slice(0, 500) };
 }
 
-export function newId() { return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`; }
+// Reminder ids are shown to nobody and are never secrets, but they are the only handle a caller
+// can delete by, so they must not be guessable: `Math.random()` is a predictable PRNG, and a
+// guessed id used to be enough to delete someone else's reminder. 8 CSPRNG bytes (base32ish,
+// lowercase) + the creation time keep ids unique and unguessable.
+const ID_ALPHABET = 'abcdefghjkmnpqrstuvwxyz23456789'; // pragma: allowlist secret // gitleaks:allow — an alphabet, not a key
+export function newId() {
+  const bytes = crypto.getRandomValues(new Uint8Array(8));
+  const random = Array.from(bytes, (b) => ID_ALPHABET[b % ID_ALPHABET.length]).join('');
+  return `${Date.now().toString(36)}-${random}`;
+}
 
 export async function addReminder(env, chatId, parsed) {
   if (!env.MEMORY) throw new Error('MEMORY binding required');
@@ -156,10 +165,16 @@ export async function markSent(env, id) {
   await env.MEMORY.put(INDEX_KEY, JSON.stringify(next));
 }
 
-export async function deleteReminder(env, id) {
-  if (!env.MEMORY) return;
+// Deleting scopes to the caller's own chatId. Both current callers already check that the id is in
+// the caller's list, but the check belonged in the storage layer: an id alone must never be able to
+// remove another chat's reminder, whatever a future caller forgets to verify.
+export async function deleteReminder(env, id, chatId) {
+  if (!env.MEMORY) return false;
   const idx = (await env.MEMORY.get(INDEX_KEY, 'json')) || [];
-  await env.MEMORY.put(INDEX_KEY, JSON.stringify(idx.filter((r) => r.id !== id)));
+  const keep = idx.filter((r) => !(r.id === id && String(r.chatId) === String(chatId)));
+  if (keep.length === idx.length) return false;
+  await env.MEMORY.put(INDEX_KEY, JSON.stringify(keep));
+  return true;
 }
 
 export function formatReminder(r) {

@@ -1,5 +1,17 @@
-const U='https://aupkeramhsufnmhkbihl.supabase.co';
-const K='sb_publishable_iGffpPBxQqUNzNn-dVANOQ_NxXJebC-';
+// The Lithos Supabase project. Neither value is a secret: the dashboard ships the same pair in
+// index.html (RLS, not key secrecy, protects the data), which is why they may sit in the bundle.
+// They are still a *pair* that must never drift, so they are declared once here, exported for the
+// drift test, and overridable from the environment for a staging project or a rotation.
+export const LITHOS_SUPABASE = {
+  url: 'https://aupkeramhsufnmhkbihl.supabase.co',
+  key: 'sb_publishable_iGffpPBxQqUNzNn-dVANOQ_NxXJebC-',
+};
+// Read per call rather than at import: the function is imported once by the platform and by tests
+// that swap the environment between cases. Trailing slashes are stripped so joins stay single.
+const supabase = () => ({
+  url: String(process.env.SUPABASE_URL || LITHOS_SUPABASE.url).replace(/\/+$/, ''),
+  key: String(process.env.SUPABASE_PUBLISHABLE_KEY || LITHOS_SUPABASE.key),
+});
 
 // Every outbound call has a deadline below the function's maxDuration (30s, vercel.json), so a hung
 // Buffer/Supabase request ends in a recorded error instead of a silent platform kill.
@@ -13,7 +25,8 @@ async function gql(key,query,variables={}) {
   return p.data;
 }
 async function rpc(name,args,token){
-  const r=await fetch(U+'/rest/v1/rpc/'+name,{method:'POST',signal:deadline(),headers:{apikey:K,Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(args||{})});
+  const {url,key}=supabase();
+  const r=await fetch(url+'/rest/v1/rpc/'+name,{method:'POST',signal:deadline(),headers:{apikey:key,Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(args||{})});
   const t=await r.text();
   if(!r.ok){let m=t;try{m=JSON.parse(t)?.message||t}catch{}throw new Error(m||('Supabase RPC '+r.status))}
   if(!t)return null;try{return JSON.parse(t)}catch{return t}
@@ -22,8 +35,9 @@ class HttpError extends Error{constructor(status,message){super(message);this.st
 // Returns the Supabase user for this session. A network failure is a 503 (Supabase unreachable),
 // not a 401 - telling the owner to sign in again would hide the real outage.
 async function validate(token){
+  const {url,key}=supabase();
   let r;
-  try{r=await fetch(U+'/auth/v1/user',{signal:deadline(),headers:{apikey:K,Authorization:'Bearer '+token}})}
+  try{r=await fetch(url+'/auth/v1/user',{signal:deadline(),headers:{apikey:key,Authorization:'Bearer '+token}})}
   catch(e){throw new HttpError(503,'Supabase auth unreachable: '+(e.message||e))}
   if(!r.ok) throw new HttpError(401,'Lithos session expired. Sign in again.');
   return r.json().catch(()=>({}));

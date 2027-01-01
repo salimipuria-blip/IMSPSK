@@ -50,7 +50,7 @@ const PROJECTS = [
     id: 'psk', folder: 'psk', label: 'MEGA SKILLS 3000 (موتور مهارت‌ها)',
     steps: [
       {name: 'check', cmd: 'npm --ignore-scripts run check', cwd: 'psk', why: 'سینتکس همهٔ فایل‌های اجرایی'},
-      {name: 'tests', cmd: 'npm --ignore-scripts test', cwd: 'psk', why: '۵۷ تست شامل قرارداد مسیریابی و سیگنال‌های نیت'},
+      {name: 'tests', cmd: 'npm --ignore-scripts test', cwd: 'psk', why: '۶۶ تست شامل قرارداد مسیریابی و سیگنال‌های نیت'},
       {name: 'golden', cmd: 'node scripts/routing-golden.mjs --check', cwd: 'psk', why: 'خروجی مسیریاب عیناً تغییر نکرده'},
       {name: 'accuracy', cmd: 'node scripts/routing-accuracy.mjs', cwd: 'psk', why: 'دقت مسیریاب روی مجموعهٔ طلایی'},
       {name: 'bench', cmd: 'node scripts/bench-routing.mjs', cwd: 'psk', optional: true, why: 'کارایی مسیریابی (اختیاری)'},
@@ -61,7 +61,7 @@ const PROJECTS = [
     needs: ['lithos/node_modules'],
     steps: [
       {name: 'check', cmd: 'node --check api/buffer-sync.js', cwd: 'lithos', why: 'سینتکس تابع سرورلس'},
-      {name: 'tests', cmd: 'node --test tests/*.test.mjs', cwd: 'lithos', why: '۱۶ تست: سنک Buffer (مالک‌فقط، timeout، ۵۰۳) + قرارداد داشبورد'},
+      {name: 'tests', cmd: 'node --test tests/*.test.mjs', cwd: 'lithos', why: '۱۹ تست: سنک Buffer (مالک‌فقط، timeout، ۵۰۳، هم‌خوانی پروژه با داشبورد) + قرارداد داشبورد'},
       {name: 'build', cmd: 'npm run build', cwd: 'lithos', why: 'بیلد Vite'},
     ],
   },
@@ -69,7 +69,7 @@ const PROJECTS = [
     id: 'fjcod', folder: 'fjcod', label: 'CHAM Store OS (فروشگاه چام)',
     needs: ['fjcod/node_modules'],
     steps: [
-      {name: 'check', cmd: 'npm run check', cwd: 'fjcod', why: 'typecheck + ۴۵ تست vitest (شامل حساب مرجوعی) + بیلد'},
+      {name: 'check', cmd: 'npm run check', cwd: 'fjcod', why: 'typecheck + ۴۸ تست vitest (شامل حساب مرجوعی و CSPRNG نمک) + بیلد'},
       {name: 'e2e', cmd: 'npm run e2e', cwd: 'fjcod', optional: true, why: 'اسموک مرورگر (اگر Chromium باشد)'},
     ],
   },
@@ -85,9 +85,9 @@ const PROJECTS = [
   {
     id: 'viking-team', folder: 'viking-team', label: 'Viking Experience Command',
     steps: [
-      {name: 'node-tests', cmd: 'node --test tests/*.test.mjs', cwd: 'viking-team', why: 'رگرسیون رفتار رسانه'},
+      {name: 'node-tests', cmd: 'node --test tests/*.test.mjs', cwd: 'viking-team', why: '۱۱ تست رگرسیون رفتار رسانه و قرارداد SQL در بستر مرورگر'},
       {name: 'app-syntax', cmd: 'node --check --input-type=module < team/app.js', cwd: 'viking-team', shell: true, why: 'سینتکس کلاینت'},
-      {name: 'python-tests', cmd: 'python3 -m unittest discover -s tests', cwd: 'viking-team', why: '۱۵ تست: یکپارچگی HTML/CSS/JS، قرارداد SQL/RLS و نبود کلید سرویس'},
+      {name: 'python-tests', cmd: 'python3 -m unittest discover -s tests', cwd: 'viking-team', why: '۱۵ تست + ۸ اسکیپ مستند (pgserver نصب نیست): یکپارچگی HTML/CSS/JS، قرارداد SQL/RLS و نبود کلید سرویس'},
       {name: 'no-secret-keys', cmd: "! grep -R -E 'service_role|sb_secret_' team", cwd: 'viking-team', shell: true, why: 'هیچ کلید مدیریتی در کلاینت نیست'},
     ],
   },
@@ -97,7 +97,7 @@ const PROJECTS = [
     steps: [
       {name: 'shell-syntax', cmd: 'bash -n hermes/setup.sh hermes/config.sh hermes/logger.sh', why: 'سینتکس نصب‌کننده'},
       {name: 'check', cmd: 'npm run check --prefix hermes', why: 'سینتکس همهٔ ماژول‌ها'},
-      {name: 'tests', cmd: 'npm test --prefix hermes', why: '۲۷۱ تست واحد (استودیو، لایهٔ متن، fetch با timeout، یادآورها، کدنویسی و دانش پروژه‌ها)'},
+      {name: 'tests', cmd: 'npm test --prefix hermes', why: '۲۷۷ تست واحد (استودیو، لایهٔ متن، fetch با timeout، یادآورها، کدنویسی و دانش پروژه‌ها)'},
       {name: 'integration', cmd: 'npm run test:integration --prefix hermes', why: '۱۰ رگرسیون روی workerd محلی'},
       {name: 'skills-build', cmd: 'node hermes/build-skills.mjs', optional: true, why: 'ساخت دارایی‌های مهارت'},
     ],
@@ -106,9 +106,13 @@ const PROJECTS = [
     id: 'infinity',
     folder: 'infinity-mega-skill',
     label: 'مِتاکد / Infinity Mega Skill (ایجنت کدنویسِ خودتکامل)',
+    // jsdom is a devDependency. Without it 29 of the 110 tests self-skip — the DOM, keyboard and
+    // hostile-bundle cases, i.e. the ones that prove the app boots. Requiring the install here makes
+    // a missing jsdom an explicit skip with the exact command instead of a green run over 81 tests.
+    needs: ['infinity-mega-skill/node_modules'],
     steps: [
       {name: 'contract', cmd: 'node tools/check.mjs', cwd: 'infinity-mega-skill', why: '۹ قرارداد ایستا: سلکتورها، آیکون‌ها، ایمپورت‌ها، CSP، بودجهٔ حجم'},
-      {name: 'tests', cmd: 'node --test src/tests/core.test.mjs src/tests/model.test.mjs src/tests/dom.test.mjs src/tests/ui.test.mjs src/tests/security.test.mjs src/tests/providers.test.mjs src/tests/invariants.test.mjs src/tests/lifecycle.test.mjs src/tests/engine.test.mjs src/tests/ux.test.mjs src/tests/proxy.test.mjs src/tests/deploy.test.mjs src/tests/hardening.test.mjs src/tests/supervisor.test.mjs', cwd: 'infinity-mega-skill', why: '۱۰۹ تست: ۳۰ هسته + ۵ مسیرِ مدل + ۶ سرتاسری + ۵ رابط + ۴ امنیت + ۸ ارائه‌دهنده + ۷ ناوردا + ۵ چرخهٔ عمر + ۸ موتور + ۴ تجربهٔ کاربری + ۳ پروکسی + ۳ استقرار + ۱۱ سخت‌سازی + ۱۰ ناظر'},
+      {name: 'tests', cmd: 'node --test src/tests/core.test.mjs src/tests/model.test.mjs src/tests/dom.test.mjs src/tests/ui.test.mjs src/tests/security.test.mjs src/tests/providers.test.mjs src/tests/invariants.test.mjs src/tests/lifecycle.test.mjs src/tests/engine.test.mjs src/tests/ux.test.mjs src/tests/proxy.test.mjs src/tests/deploy.test.mjs src/tests/hardening.test.mjs src/tests/supervisor.test.mjs', cwd: 'infinity-mega-skill', why: '۱۱۰ تست: ۳۰ هسته + ۵ مسیرِ مدل + ۶ سرتاسری + ۵ رابط + ۴ امنیت + ۸ ارائه‌دهنده + ۷ ناوردا + ۵ چرخهٔ عمر + ۸ موتور + ۴ تجربهٔ کاربری + ۴ پروکسی + ۳ استقرار + ۱۱ سخت‌سازی + ۱۰ ناظر'},
     ],
   },
   {
@@ -167,6 +171,7 @@ const NPM_INSTALL_HINT = {
   'bison-brand-book': 'npm ci --prefix bison-brand-book',
   hermes: 'npm ci --prefix hermes --ignore-scripts',
   'viking-motion': 'npm ci --prefix viking-team/motion --ignore-scripts --no-audit --no-fund',
+  infinity: 'npm ci --prefix infinity-mega-skill --ignore-scripts',
 };
 
 /** Split a command without invoking a shell; support quoted args and escapes. */

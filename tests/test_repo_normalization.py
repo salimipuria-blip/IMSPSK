@@ -441,8 +441,12 @@ class NormalizationConfigTests(unittest.TestCase):
     def test_example_contains_only_empty_values(self):
         values = dict(line.split('=', 1) for line in (ROOT / '.env.example').read_text().splitlines()
                       if line and not line.startswith('#'))
+        # 2027-01-01 audit: the Lithos serverless endpoint deploys from this repo, so its three
+        # variables belong in the index instead of living only in lithos/.env.example.
         self.assertEqual(set(values), {'ENGINE_TOKEN', 'SUPABASE_URL', 'SUPABASE_KEY',
-                                      'GITHUB_ADMIN_USER_IDS', 'TELEGRAM_BOT_TOKEN', 'VERCEL_TOKEN'})
+                                      'GITHUB_ADMIN_USER_IDS', 'TELEGRAM_BOT_TOKEN', 'VERCEL_TOKEN',
+                                      'BUFFER_API_KEY', 'LITHOS_OWNER_EMAILS',
+                                      'SUPABASE_PUBLISHABLE_KEY'})
         self.assertTrue(all(value == '' for value in values.values()))
 
     def test_gitignore_covers_nested_secrets_but_allows_examples(self):

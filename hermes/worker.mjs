@@ -12,7 +12,7 @@ import { listAccounts, createAccount, setDisabled, resetPassword, accountCommand
 import { projectKnowledge, portfolioText } from './knowledge.mjs';
 import { githubCommand, langOf } from './github.mjs';
 import { codeFiles } from './coding.mjs';
-import { STYLE, SYSTEM, askGemini } from './brain.mjs';
+import { STYLE, SYSTEM, ask, askGemini } from './brain.mjs';
 import { appKey, webhookSecret, setupKey } from './security.mjs';
 export { appKey, webhookSecret, setupKey } from './security.mjs';
 import { converse, picture } from './conversation.mjs';
@@ -25,7 +25,6 @@ import { handlePhotoEdit, editRequest, continueEdit, recallEdit, rememberEdit, f
 import { textRequest, designSpec, textLayout, renderTextLayer, layerCaption,
   layerTuneRequest, applyTune, tuneCaption, rememberTextLayer, recallTextLayer, forgetTextLayer } from './textlayer.mjs';
 import { imageInfo, base64Bytes } from './image-bytes.mjs';
-import { ask } from './brain.mjs';
 import { transcribe, telegramFile, parseDataUrl } from './media.mjs';
 import { tripPage, createBooking, onContact } from './booking.mjs';
 import { configuredProviders } from './providers.mjs';
@@ -354,7 +353,7 @@ async function api(request, url, env) {
     const body = await request.json().catch(() => ({}));
     const mine = await listReminders(env, chatIdOf(env, who));
     if (!mine.some((r) => r.id === body.id)) return json({ error: 'یادآور پیدا نشد' }, 404);
-    await deleteReminder(env, body.id);
+    await deleteReminder(env, body.id, chatIdOf(env, who));
     return json({ ok: true });
   }
   if (request.method === 'GET' && url.pathname === '/api/notes') return json({ notes: await loadNotes(env, historyKey(env, who)) });
@@ -731,7 +730,7 @@ async function handle(msg, env, origin) {
       const n = Number(del[1]);
       const target = list[n - 1];
       if (!target) return send(env, chatId, `شمارهٔ ${n} در لیست نیست. لیست: /reminders`);
-      await deleteReminder(env, target.id);
+      await deleteReminder(env, target.id, chatId);
       return send(env, chatId, `حذف شد: ${formatReminder(target)}`);
     }
   }

@@ -188,3 +188,41 @@ test('a reminder Telegram refuses is counted as failed, not delivered, and not r
   assert.deepEqual([res.delivered, res.failed], [0, 1]);
   assert.equal((await runReminders(env, now)).failed, 0);
 });
+
+test('reminder ids come from a CSPRNG, so a guessed id cannot be forged', async () => {
+  const { newId } = await import('./reminders.mjs');
+  const ids = new Set(Array.from({ length: 500 }, () => newId()));
+  assert.equal(ids.size, 500, 'ids must not repeat');
+  // 8 characters of a 31-symbol alphabet (~39 bits) from crypto.getRandomValues. The old shape —
+  // six base36 characters out of Math.random() — no longer matches, so a revert turns this red.
+  for (const id of ids) {
+    assert.match(id, /^[0-9a-z]+-[abcdefghjkmnpqrstuvwxyz23456789]{8}$/);
+    assert.doesNotMatch(id, /^[0-9a-z]+-[0-9a-z]{6}$/);
+  }
+  const random = Math.random;
+  Math.random = () => { throw new Error('Math.random must not be used for ids'); };
+  try {
+    assert.match(newId(), /-[abcdefghjkmnpqrstuvwxyz23456789]{8}$/);
+  } finally {
+    Math.random = random;
+  }
+});
+
+test('deleting a reminder is scoped to the caller, even with a valid id', async () => {
+  const { deleteReminder, listReminders } = await import('./reminders.mjs');
+  const { env, restore } = fakeEnv([
+    { id: 'a', chatId: '42', due: '2026-10-15T06:30:00.000Z', text: 'mine', sent: false },
+    { id: 'b', chatId: 'app:sara', due: '2026-10-15T06:30:00.000Z', text: 'hers', sent: false },
+  ]);
+  try {
+    assert.equal(await deleteReminder(env, 'a', 'app:sara'), false, 'another chat\u2019s id must not delete');
+    assert.equal((await listReminders(env, '42')).length, 1);
+    assert.equal((await listReminders(env, 'app:sara')).length, 1);
+    assert.equal(await deleteReminder(env, 'a', '42'), true);
+    assert.equal((await listReminders(env, '42')).length, 0);
+    assert.equal((await listReminders(env, 'app:sara')).length, 1);
+    assert.equal(await deleteReminder(env, 'a', '42'), false, 'a second delete reports nothing removed');
+  } finally {
+    restore();
+  }
+});

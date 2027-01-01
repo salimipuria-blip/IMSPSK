@@ -298,6 +298,71 @@ class SecretHygiene(unittest.TestCase):
         self.assertEqual(offenders, [])
 
 
+def strip_comments(text: str) -> str:
+    """Drop // and /* */ comments so a comment may describe the pattern it forbids."""
+    without_block = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
+    return "\n".join(line.split("//", 1)[0] for line in without_block.splitlines())
+
+
+class RandomnessHygiene(unittest.TestCase):
+    """Salts and ids that a caller could guess must come from a CSPRNG.
+
+    The 2027-01-01 audit found three `Math.random()` fallbacks that all "worked": the fjcod
+    password salt (48 bits of predictability on any browser without WebCrypto), the Hermes
+    reminder id (the only handle a reminder can be deleted by), and the Viking client's record
+    id. Silent degradation is what let them survive review, so each fix is pinned here and a
+    regression turns this red instead of quietly weakening the data.
+    """
+
+    SECURITY_VALUE = re.compile(
+        r"salt|token|secret|nonce|password|session|otp|csrf|uuid|\bkey\b|\bid\b", re.I)
+    CODE_SUFFIXES = {".js", ".mjs", ".cjs", ".ts", ".tsx", ".html"}
+    GENERATED = {"node_modules", ".git", ".venv", "__pycache__", "dist", "build", "coverage"}
+
+    def test_no_math_random_for_salts_ids_or_tokens(self):
+        hits: list[str] = []
+        for path in first_party_text_files():
+            if path.suffix.lower() not in self.CODE_SUFFIXES:
+                continue
+            rel = path.relative_to(ROOT)
+            if any(part in self.GENERATED for part in rel.parts):
+                continue
+            # A test may quote the pattern to prove it is gone; it is not a runtime path.
+            if rel_parts_test(path) or "tests" in rel.parts or ".test." in path.name or ".spec." in path.name:
+                continue
+            text = strip_comments(path.read_text(encoding="utf-8", errors="ignore"))
+            for number, line in enumerate(text.splitlines(), 1):
+                if "Math.random" in line and self.SECURITY_VALUE.search(line):
+                    hits.append(f"{rel}:{number}")
+        self.assertEqual(hits, [], "Math.random() used for a security-relevant value")
+
+    def test_the_salt_helper_refuses_to_invent_entropy(self):
+        """No CSPRNG must be a hard failure, not a predictable fallback."""
+        source = strip_comments((ROOT / "fjcod/src/lib/crypto.ts").read_text(encoding="utf-8"))
+        self.assertNotIn("Math.random", source)
+        self.assertIn("getRandomValues", source)
+        self.assertIn("CSPRNG", source, "randomSalt must name the requirement it is enforcing")
+
+    def test_hermes_reminder_ids_are_unpredictable_and_delete_is_scoped(self):
+        source = strip_comments((ROOT / "hermes/reminders.mjs").read_text(encoding="utf-8"))
+        self.assertNotIn("Math.random", source)
+        self.assertIn("getRandomValues", source)
+        # An id alone must never be enough to delete another chat's reminder.
+        self.assertIn("deleteReminder(env, id, chatId)", source)
+        self.assertIn('String(r.chatId) === String(chatId)', source)
+
+    def test_viking_client_ids_do_not_fall_back_to_math_random(self):
+        client = strip_comments((ROOT / "viking-team/index.html").read_text(encoding="utf-8"))
+        self.assertNotIn("Math.random", client)
+        self.assertIn("getRandomValues", client)
+
+    def test_doctor_installs_jsdom_so_the_dom_suite_cannot_skip_silently(self):
+        """29 of the 110 Infinity tests self-skip without jsdom; the doctor must require it."""
+        doctor = (ROOT / "scripts/doctor.mjs").read_text(encoding="utf-8")
+        self.assertIn("needs: ['infinity-mega-skill/node_modules']", doctor)
+        self.assertIn("infinity: 'npm ci --prefix infinity-mega-skill", doctor)
+
+
 class SupplyChain(unittest.TestCase):
     def setUp(self):
         self.prov = json.loads(

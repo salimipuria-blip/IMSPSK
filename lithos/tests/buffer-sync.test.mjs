@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import handler from '../api/buffer-sync.js';
+import {readFile} from 'node:fs/promises';
+import handler,{LITHOS_SUPABASE} from '../api/buffer-sync.js';
 
 // Stand-ins for Supabase auth, the Buffer GraphQL API and Supabase RPC.
 function mockFetch(calls){
@@ -98,4 +99,36 @@ test('every outbound call carries an abort deadline',async t=>{
   assert.equal(r.statusCode,200);
   assert.equal(calls.length,3);
   for(const c of calls)assert.ok(c.signal instanceof AbortSignal,'no deadline on '+c.url);
+});
+
+test('a staging project can be pointed at from the environment, with no double slash',async t=>{
+  const calls=[];
+  t.mock.method(globalThis,'fetch',async(url,o={})=>{
+    calls.push({url,key:o.headers?.apikey});
+    if(url.endsWith('/auth/v1/user'))return new Response(JSON.stringify({id:'u1',email:'owner@lithos.test'}),{status:200});
+    if(url==='https://api.buffer.com')return new Response(JSON.stringify({data:{account:{channels:[{id:'c1',name:'ig',metrics:[{type:'reach',value:1}]}]}}}),{status:200});
+    if(url.includes('/rest/v1/rpc/'))return new Response('42',{status:200});
+    throw new Error('unexpected fetch '+url);
+  });
+  process.env.SUPABASE_URL='https://staging-project.supabase.co/';
+  process.env.SUPABASE_PUBLISHABLE_KEY='sb_publishable_staging_only';
+  process.env.BUFFER_API_KEY='buffer-test';
+  t.after(()=>{for(const k of ['SUPABASE_URL','SUPABASE_PUBLISHABLE_KEY','BUFFER_API_KEY'])delete process.env[k]});
+  const r=res();await handler(post(),r);
+  assert.equal(r.statusCode,200);
+  const supa=calls.filter(c=>c.url.startsWith('https://staging-project.supabase.co/'));
+  assert.deepEqual(supa.map(c=>c.url.split('.co')[1]),['/auth/v1/user','/rest/v1/rpc/lithos_ingest_buffer_snapshot']);
+  for(const c of supa)assert.equal(c.key,'sb_publishable_staging_only','the override reaches the apikey header');
+  assert.ok(!calls.some(c=>c.url.includes(LITHOS_SUPABASE.url)),'the built-in project must not be called');
+});
+
+test('the serverless function and the dashboard ship the same Supabase project',async()=>{
+  // Both files carry the URL/publishable pair on purpose (it is public), so the failure mode is not
+  // exposure: it is a project rotation applied to one file and not the other. This pins the pair.
+  const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
+  const found=html.match(/const U='([^']+)',K='([^']+)'/);
+  assert.ok(found,'index.html must declare the Supabase URL and publishable key');
+  assert.equal(found[1],LITHOS_SUPABASE.url);
+  assert.equal(found[2],LITHOS_SUPABASE.key);
+  assert.match(LITHOS_SUPABASE.key,/^sb_publishable_/,'the dashboard key must stay publishable, never service_role');
 });

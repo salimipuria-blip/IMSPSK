@@ -76,10 +76,23 @@ export function hashPassword(password: string, salt: string): string {
   return toHex(digest);
 }
 
+/**
+ * A salt has to be unpredictable, so it comes from a CSPRNG only.
+ *
+ * `crypto.getRandomValues` exists in every browser — plain-HTTP LAN pages included,
+ * because only `crypto.subtle` needs a secure context — and in Node 19+. There is
+ * therefore no environment worth a `Math.random()` fallback: that fallback would
+ * hand out a 48-bit predictable salt while looking like it worked. Failing loudly is
+ * the safe behaviour here; the caller can then refuse the operation instead of
+ * silently storing weak credentials.
+ */
 export function randomSalt(): string {
+  const webCrypto = globalThis.crypto;
+  if (!webCrypto || typeof webCrypto.getRandomValues !== 'function') {
+    throw new Error('No CSPRNG available: crypto.getRandomValues is required to generate a password salt.');
+  }
   const bytes = new Uint8Array(16);
-  if (typeof crypto !== 'undefined' && crypto.getRandomValues) crypto.getRandomValues(bytes);
-  else for (let i = 0; i < 16; i++) bytes[i] = Math.floor(Math.random() * 256);
+  webCrypto.getRandomValues(bytes);
   return toHex(bytes);
 }
 

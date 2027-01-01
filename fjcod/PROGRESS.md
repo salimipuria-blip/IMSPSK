@@ -1,15 +1,23 @@
 # CHAM Store OS (FJCOD) — دفتر جریان پروژه
 
-> توضیح زندهٔ پروژه؛ هر دور کاری همین‌جا اضافه می‌شود. آخرین به‌روزرسانی: **۲۰۲۶-۱۰-۱۴**.
+> توضیح زندهٔ پروژه؛ هر دور کاری همین‌جا اضافه می‌شود. آخرین به‌روزرسانی: **۲۰۲۷-۰۱-۰۱**.
+
+## ۲۰۲۷-۰۱-۰۱ — نمکِ رمز از CSPRNG، بدونِ fallback
+
+- **یافته:** `randomSalt()` اگر `crypto.getRandomValues` نبود، نمک را از `Math.random()` می‌ساخت — ۴۸ بیتِ قابل‌پیش‌بینی، بدونِ خطا. توضیحِ «برای LAN روی HTTP» دلیلِ معتبری نبود: تنها `crypto.subtle` به secure context نیاز دارد، نه `getRandomValues`.
+- **رفع:** نبودِ CSPRNG حالا `throw` است؛ `uid()` هم از همان مسیر می‌آید.
+- **تست:** ۳ تستِ تازه در `tests/core.test.ts` — پرشدن از `getRandomValues` با صفر فراخوانیِ `Math.random` (spy)، خطا در نبودِ CSPRNG، و یکتاییِ ۲۰۰ نمک/شناسه. `npm run check` ⇒ tsc پاک + **۴۸/۴۸** + بیلد.
+- **باز (بخش ۷ ممیزی):** `hashPassword` همچنان ۲۰۰۰ دور SHA-256 است؛ بالا بردنش بدونِ تغییرِ طراحیِ ورود (بررسیِ همهٔ کاربران در هر تلاش) گران است.
+
 
 ## ۱) پروژه در یک نگاه
 - **پوشه:** `fjcod/` · **انتشار:** Vercel `cham-store-os` (هنوز از مخزن قدیمی `FJCod` — بند P0 نقشهٔ راه)
 - **فناوری:** React 19 + TypeScript + Vite 7 · داده فعلاً فقط در مرورگر (بدون بک‌اند)
-- **تست:** Vitest (۳۳ تست) + `scripts/e2e-smoke.mjs` (Playwright-Core)
+- **تست:** Vitest (۴۸ تست) + `scripts/e2e-smoke.mjs` (Playwright-Core)
 
 ## ۲) دستور دقیق این پروژه
 ```bash
-node scripts/doctor.mjs fjcod        # typecheck + ۳۳ تست + بیلد (+ e2e اگر مرورگر باشد)
+node scripts/doctor.mjs fjcod        # typecheck + ۴۸ تست + بیلد (+ e2e اگر مرورگر باشد)
 ```
 معادل دستی:
 ```bash

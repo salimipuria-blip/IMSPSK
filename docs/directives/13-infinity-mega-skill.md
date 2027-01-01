@@ -37,7 +37,7 @@
 ```bash
 cd infinity-mega-skill
 node tools/check.mjs                 # قرارداد ایستا
-node --test src/tests/*.test.mjs     # ۹۷ تست (۳۱ تستِ jsdom در نبودِ آن skip می‌شوند)
+node --test src/tests/*.test.mjs     # ۱۱۰ تست (۲۹ تستِ jsdom بدونِ `npm ci` skip می‌شوند؛ doctor حالا نصب را الزام می‌کند)
 node tools/make_zip.mjs              # release/infinity-mega-skill-netlify.zip
 python3 -m http.server 8080          # پیش‌نمایش محلی
 npm run render                       # ۳۲ سنجه در کرومیومِ واقعی (نیاز به puppeteer-core)
@@ -59,7 +59,7 @@ node ../scripts/doctor.mjs infinity      # همان گیت‌ها از ریشه�
 
 ## Definition of Done
 
-1. `check` و ۳۵ تست سبز، بدون skip در مسیر DOM.
+1. `check` و ۱۱۰ تست سبز، بدون skip در مسیر DOM.
 2. پیش‌نمایش در مرورگر واقعی تأیید شده (سه تب + موبایل).
 3. یک اجرای زندهٔ مدل و یک انتشار Netlify با URL ثبت‌شده.
 4. `PROGRESS.md` با تاریخ، دستور و خروجی واقعی به‌روز شده و موارد اجرانشده صریحاً «اجرا نشده» مانده‌اند.

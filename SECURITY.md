@@ -6,6 +6,9 @@
 | --- | --- | --- |
 | MEGA SKILLS 3000 engine (Vercel) | `psk/` | current `main` only |
 | Hermes agent runtime | `hermes/` | current `main` only |
+| Lithos dashboard + `api/buffer-sync` (Vercel) | `lithos/` | current `main` only |
+| CHAM Store OS (local-first POS) | `fjcod/` | current `main` only |
+| Viking Experience Command (static + Supabase RLS) | `viking-team/` | current `main` only |
 | Orchestrator / Supabase functions | `orchestrator/` | current `main` only |
 | Skill library content | `library/` | current `main` only |
 
@@ -67,6 +70,24 @@ This is a volunteer-run personal project: no bug bounty, but credit in
 * No secrets are committed; `.env*` is blocked by pre-commit, CI and
   `.gitignore`, and every push/PR is scanned by the secret scanner job.
 * All GitHub Actions are pinned to full commit SHAs with a version comment.
+* Passwords salts and generated ids come from a CSPRNG only (`crypto.getRandomValues`). There is
+  no `Math.random()` fallback anywhere in first-party code, and
+  `tests/test_audit_contract.py::RandomnessHygiene` fails if one comes back.
+* Lithos `POST /api/buffer-sync` needs a valid Supabase session **and** an allowlisted owner email
+  (`LITHOS_OWNER_EMAILS`); unset means everyone gets 403. The Buffer response shape is treated as
+  unverified: an unexpected payload is refused (`BUFFER_SHAPE_UNVERIFIED`), never stored as zeros.
+* Passwords in Hermes are stored only as PBKDF2-SHA256 (100 000 iterations, the Workers ceiling)
+  with a timing salt so a missing account costs the same as a wrong password.
+
+## Known weaknesses (tracked, not fixed yet)
+
+* **CHAM Store OS key stretching.** `fjcod/src/lib/crypto.ts` still hashes with 2 000 iterations of
+  salted SHA-256. Raising the count is not free: sign-in is password-only, so every attempt verifies
+  every account. The planned fix is a username-based sign-in followed by Argon2id/PBKDF2 with the
+  parameters stored in the hash and an upgrade on the first successful login. See
+  `docs/AUDIT_2027-01-01.md` §7.
+* **Lithos Buffer query.** The GraphQL query and metric keys are marked `RECONSTRUCTED/UNVERIFIED`
+  pending a real Buffer API token; the failure path is tested and fails closed.
 
 ## Rotating a leaked secret
 
