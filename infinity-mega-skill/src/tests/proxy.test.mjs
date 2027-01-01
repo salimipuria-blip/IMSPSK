@@ -109,6 +109,28 @@ test('a valid request is forwarded with the server key and without leaking it', 
   }
 });
 
+test('an upstream redirect is refused instead of followed to another host', async () => {
+  const realFetch = globalThis.fetch;
+  const seen = [];
+  globalThis.fetch = async (url, init) => {
+    seen.push({ url: String(url), init });
+    // Node/undici with redirect:'error' rejects a 3xx instead of following it.
+    if (init?.redirect === 'error') throw new TypeError('unexpected redirect');
+    return new Response(null, { status: 302, headers: { location: 'http://169.254.169.254/latest/meta-data/' } });
+  };
+  try {
+    const res = await call({
+      headers: { 'x-infinity-token': SECRET, 'x-infinity-upstream': 'https://api.openai.com/v1/chat/completions' },
+    });
+    assert.equal(seen.length, 1);
+    assert.equal(seen[0].init.redirect, 'error', 'the outbound call must not follow redirects');
+    assert.equal(res.status, 502);
+    assert.ok(!res.text.includes('169.254.169.254'), 'the redirect target must never be reported');
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
+
 test('an upstream failure is explained, and a key is never echoed back', async () => {
   const realFetch = globalThis.fetch;
   globalThis.fetch = async () => {

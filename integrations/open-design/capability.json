@@ -1,0 +1,44 @@
+{
+  "id": "runtime.open-design",
+  "name": "Open Design",
+  "kind": "runtime",
+  "scope": "global",
+  "owner": "imspsk-global",
+  "consumers": [
+    "*"
+  ],
+  "imspsk_target": "integrations/open-design",
+  "status": "connected",
+  "version": "0.27.2+59e4f2ae85de",
+  "license": "Apache-2.0",
+  "connection": {
+    "adapter_path": "integrations/open-design",
+    "adapter_present": true,
+    "registry_registered": true,
+    "branch": "feat/global-capability-registry-production",
+    "pull_request": "https://github.com/salimipuria-blip/IMSPSK/pull/199"
+  },
+  "production": {
+    "ready": false,
+    "gate": "PARTIAL",
+    "blockers_fa": [
+      "لینک Pinggy موقت است و دسترسی پایدار بدون تونل اثبات نشده است.",
+      "۷ ایجنت حساب‌دار، ۱۷۵ کانکتور و ۲۵ پرووایدر رسانه حساب/کلید/ورود کاربر می‌خواهند.",
+      "ارتقای ۶۳ وابستگی آسیب‌پذیر روی نصب زنده شاخه و اجازه جدا می‌خواهد؛ در کپی ایزوله lockfile به‌روز شد ولی کاهش آسیب‌پذیری UNKNOWN ماند.",
+      "مدل رایگان بالادستی ممکن است پرامپت را لاگ کند و برای داده حساس مناسب نیست."
+    ],
+    "security_controls": [
+      "فقط loopback یا پشت احراز",
+      "بدون عمومی‌کردن بدون احراز",
+      "بدون راز در IMSPSK عمومی",
+      "توقف امن و پشتیبان پیش از ارتقا"
+    ]
+  },
+  "evidence": {
+    "checked_at": "2026-12-29T03:45:00+03:30",
+    "result": "PARTIAL",
+    "summary_fa": "احراز loopback اثبات شد (۴۰۱/۴۰۱/۲۰۰ نسخه 0.27.2)؛ ارتقای وابستگی فقط در کپی ایزوله و اسکن کاهش آسیب‌پذیری UNKNOWN",
+    "artifact": "integrations/global-registry/evidence/2026-12-29.json"
+  },
+  "notes_fa": "یکپارچه‌سازی پین‌شده در IMSPSK هست؛ اصلاح‌های ران‌تایم محلی هنوز به IMSPSK برگردانده نشده‌اند."
+}

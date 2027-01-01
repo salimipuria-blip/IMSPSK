@@ -1,6 +1,6 @@
 # image-ai
 
-Skills: 117
+Skills: 118
 
 - `academy-watermark-planner` → `references/skills/academy-watermark-planner/INSTRUCTIONS.md`
 - `ai-image-generation-studio` → `references/skills/ai-image-generation-studio/INSTRUCTIONS.md`
@@ -80,6 +80,7 @@ Skills: 117
 - `nuts-palette-generator` → `references/skills/nuts-palette-generator/INSTRUCTIONS.md`
 - `people-photo-consent-fa` → `references/skills/people-photo-consent-fa/INSTRUCTIONS.md`
 - `persian-calligraphy-art` → `references/skills/persian-calligraphy-art/INSTRUCTIONS.md`
+- `photo-grounded-image-editing` → `references/skills/photo-grounded-image-editing/INSTRUCTIONS.md`
 - `photo-package-addon` → `references/skills/photo-package-addon/INSTRUCTIONS.md`
 - `photo-print-sizing-guide` → `references/skills/photo-print-sizing-guide/INSTRUCTIONS.md`
 - `photo-restoration-workflow` → `references/skills/photo-restoration-workflow/INSTRUCTIONS.md`

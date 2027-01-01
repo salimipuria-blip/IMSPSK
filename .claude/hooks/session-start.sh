@@ -9,5 +9,7 @@ fi
 
 cd "${CLAUDE_PROJECT_DIR:-$(dirname "$0")/../..}/lithos"
 
-# No lockfile is tracked; --no-package-lock keeps the working tree clean.
-npm install --no-package-lock --ignore-scripts --no-audit --no-fund --loglevel=error
+# lithos/package-lock.json is tracked (and carries the pinned vite version the security audit
+# checks), so install exactly that: `npm install` would re-resolve ranges and could pull a
+# different vite than the audited one.
+npm ci --ignore-scripts --no-audit --no-fund --loglevel=error

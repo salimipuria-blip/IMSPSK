@@ -1,0 +1,41 @@
+{
+  "id": "project.agent-reach",
+  "name": "Agent-Reach",
+  "kind": "project",
+  "scope": "global",
+  "owner": "imspsk-global",
+  "consumers": [
+    "*"
+  ],
+  "imspsk_target": "integrations/agent-reach",
+  "status": "connected",
+  "version": "1.6.3+aa2aaa64a202",
+  "license": "MIT",
+  "connection": {
+    "adapter_path": "integrations/agent-reach",
+    "adapter_present": true,
+    "registry_registered": true,
+    "branch": "feat/global-capability-registry-production",
+    "pull_request": "https://github.com/salimipuria-blip/IMSPSK/pull/199"
+  },
+  "production": {
+    "ready": false,
+    "gate": "PARTIAL",
+    "blockers_fa": [
+      "کانال‌های نیازمند لاگین عمداً خاموش‌اند و لاگین/شرایط استفاده هر کانال کار اپراتور است.",
+      "سقف نرخ واقعی بالادستی (429) دیده شد و دسترس‌پذیری از ایران UNKNOWN است."
+    ],
+    "security_controls": [
+      "فقط loopback یا پشت احراز",
+      "داده حساس به provider رایگان ارسال نشود",
+      "بدون هزینه/حذف/مرج/دیپلوی بدون تأیید جدا"
+    ]
+  },
+  "evidence": {
+    "checked_at": "2026-12-29T03:45:00+03:30",
+    "result": "PARTIAL",
+    "summary_fa": "زیرمحدوده کانال عمومی آماده است: تست‌ها 744/744، doctor ok، اسکن OSV صفر آسیب‌پذیری",
+    "artifact": "integrations/global-registry/evidence/2026-12-29.json"
+  },
+  "notes_fa": "نصب/اجرای ایزوله محلی؛ هنوز به رجیستری سراسری IMSPSK وصل نشده و مصرف‌کننده خاصی مالکش نیست."
+}

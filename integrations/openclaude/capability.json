@@ -1,0 +1,40 @@
+{
+  "id": "project.openclaude",
+  "name": "openclaude",
+  "kind": "project",
+  "scope": "global",
+  "owner": "imspsk-global",
+  "consumers": [
+    "*"
+  ],
+  "imspsk_target": "integrations/openclaude",
+  "status": "connected",
+  "version": "@twigpine/openclaude@0.40.0 (source SHA b785c09e3e5d1623eaba7fa2bd70e4423e0b5892)",
+  "license": "SEE LICENSE FILE: کد مشتق از Claude Code اختصاصی Anthropic است؛ فقط تغییرات مشارکت‌کنندگان OpenClaude تا حد مجاز قانونی MIT است",
+  "connection": {
+    "adapter_path": "integrations/openclaude",
+    "adapter_present": true,
+    "registry_registered": true,
+    "branch": "feat/global-capability-registry-production",
+    "pull_request": "https://github.com/salimipuria-blip/IMSPSK/pull/199"
+  },
+  "production": {
+    "ready": false,
+    "gate": "PARTIAL",
+    "blockers_fa": [
+      "کد مشتق اختصاصی Anthropic است؛ بازنشر، استفاده تجاری و اتکای پروداکشنی تا بررسی حقوقی جدا NO-GO."
+    ],
+    "security_controls": [
+      "فقط loopback یا پشت احراز",
+      "داده حساس به provider رایگان ارسال نشود",
+      "بدون هزینه/حذف/مرج/دیپلوی بدون تأیید جدا"
+    ]
+  },
+  "evidence": {
+    "checked_at": "2026-12-29T03:45:00+03:30",
+    "result": "PARTIAL",
+    "summary_fa": "نگهبان اجرایی تازه: production/commercial خروج ۳ و NO-GO، فقط local-private-sandbox خروج ۰",
+    "artifact": "integrations/global-registry/evidence/2026-12-29.json"
+  },
+  "notes_fa": "نصب/اجرای ایزوله محلی؛ هنوز به رجیستری سراسری IMSPSK وصل نشده و مصرف‌کننده خاصی مالکش نیست."
+}
