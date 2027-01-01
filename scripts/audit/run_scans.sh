@@ -32,13 +32,12 @@ if python3 -m unittest tests.test_audit_contract 2>&1 | tail -3; then ok "audit 
 
 note "2/8 Secret scan: reviewed findings vs .secrets.baseline"
 if need detect-secrets; then
-  # `integrations/global-registry/{registry.json,evidence/*}` are machine-generated and every
-  # entry carries a `pinned_commit` (40-hex SHA-1 of the upstream repo) and a `doc_sha256`.
-  # Verified 2027-01-01: all 45 hits in that tree are those two structured fields plus three
-  # code-side pins that now carry an inline pragma — no credential shapes at all. The exclusion is
-  # a regex on the *line*, not on the file, so a real secret next to a pin is still reported.
-  SHA_FIELDS='"(?:pinned_commit|doc_sha256)":\s*"[0-9a-f]{40,64}"'
-  if detect-secrets-hook --baseline .secrets.baseline --exclude-lines "$SHA_FIELDS" $(git ls-files '*.js' '*.mjs' '*.ts' '*.py' '*.sh' '*.json' '*.yml' '*.yaml' | head -4000) 2>&1 | tail -5; then
+  # The generated `pinned_commit`/`doc_sha256` fields in integrations/global-registry are the
+  # only thing excluded, and only when the *entire* line is one of them with a pure-hex value —
+  # a per-line `--exclude-lines` regex would hide a token sharing that line, a baseline entry
+  # would hide anything later added to those files. tests/test_secret_gate.py proves the narrow
+  # behaviour with the real detector, including a ghp_ token appended to a pin line.
+  if python3 scripts/audit/secret_gate.py; then
     ok "no new secrets against the baseline"
   else
     bad "new secret-shaped string found"
@@ -107,6 +106,15 @@ if python3 scripts/audit/skill_provenance.py --check >/dev/null 2>&1; then
   ok "skill provenance: 0 drift"
 else
   bad "skill provenance drifted; run python3 scripts/audit/skill_provenance.py"
+fi
+
+note "8/8 Vendored advisory snapshot (the 478 Dependabot alerts, reviewed)"
+# docs/SECURITY_VENDORED_ADVISORIES.md reviews all 9 rows; this freezes the finding set so a
+# re-vendored skill carrying a new high/critical advisory cannot land quietly.
+if python3 scripts/audit/vendored_advisories.py --check >/dev/null 2>&1; then
+  ok "vendored advisories: unchanged since review"
+else
+  bad "vendored advisory set changed; review docs/SECURITY_VENDORED_ADVISORIES.md"
 fi
 
 printf '\n---------------------------------------------\n'

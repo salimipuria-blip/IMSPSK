@@ -52,7 +52,16 @@ function assertOwner(user){
   const email=String(user?.email||'').toLowerCase();
   if(!email||!allow.includes(email)) throw new HttpError(403,'Not a Lithos owner');
 }
-const val=(m,t)=>Number((m||[]).find(x=>x.type===t)?.value??0);
+// A metric Buffer reports must be a finite number. Absent stays 0 (the dashboard has the
+// `followers_supported` flag for that), but a *reported* value like "n/a" must not be coerced:
+// `Number('n/a')` is NaN, `Math.round(NaN)` is NaN and `JSON.stringify(NaN)` is null, so the
+// integer column would reject the insert — after the sync had already looked successful.
+const reported=(m,t)=>(m||[]).find(x=>x.type===t);
+const val=(m,t)=>Number(reported(m,t)?.value??0);
+const unparseable=(m,t)=>{
+  const hit=reported(m,t); if(!hit||hit.value==null) return false;
+  return !Number.isFinite(Number(hit.value));
+};
 
 export default async function handler(req,res){
   if(req.method!=='POST') return res.status(405).json({error:'POST only'});
@@ -86,6 +95,13 @@ export default async function handler(req,res){
       const detail='Buffer returned no channel metrics; the GraphQL query or token scope is unverified';
       await markError(detail);
       return res.status(502).json({error:detail,code:'BUFFER_SHAPE_UNVERIFIED',received:{channels:Array.isArray(data?.account?.channels)?data.account.channels.length:0}});
+    }
+    const COUNT_METRICS=['followers','reach','impressions','saves','shares','comments'];
+    const broken=COUNT_METRICS.filter(t=>unparseable(metrics,t));
+    if(broken.length){
+      const detail='Buffer reported non-numeric values for: '+broken.join(', ');
+      await markError(detail);
+      return res.status(502).json({error:detail,code:'BUFFER_METRIC_UNPARSEABLE',fields:broken});
     }
     const payload={
       captured_at:new Date().toISOString(),

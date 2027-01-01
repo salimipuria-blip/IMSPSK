@@ -1,0 +1,176 @@
+{
+  "summary": {
+    "lockfiles": 3,
+    "advisory_rows": 9,
+    "unique_advisories": 15,
+    "by_severity": {
+      "critical": 1,
+      "high": 4,
+      "moderate": 4
+    }
+  },
+  "findings": [
+    {
+      "package": "proxy-addr",
+      "installed": "2.0.7",
+      "severity": "critical",
+      "dev_only": false,
+      "direct": false,
+      "advisories": [
+        "GHSA-jqcg-44mw-7w3h"
+      ],
+      "via": [],
+      "lockfile": "library/github-skills/whatsapp-cloud-api/assets/boilerplate/nodejs",
+      "mirrors": [
+        "library/github-skills/whatsapp-cloud-api/assets/boilerplate/nodejs",
+        "plugins/mega-skills-router/skills/mega-skills-router/references/skills/whatsapp-cloud-api/assets/boilerplate/nodejs"
+      ],
+      "lockfile_sha256": "c7fd70d033a326f5392d99342d985c0e9013d2fdccfd9f556fbf2f50b11ba00c"
+    },
+    {
+      "package": "axios",
+      "installed": "1.20.0",
+      "severity": "high",
+      "dev_only": false,
+      "direct": true,
+      "advisories": [
+        "GHSA-26pv-57r2-4g6r",
+        "GHSA-6746-99mh-37fc"
+      ],
+      "via": [],
+      "lockfile": "library/github-skills/whatsapp-cloud-api/assets/boilerplate/nodejs",
+      "mirrors": [
+        "library/github-skills/whatsapp-cloud-api/assets/boilerplate/nodejs",
+        "plugins/mega-skills-router/skills/mega-skills-router/references/skills/whatsapp-cloud-api/assets/boilerplate/nodejs"
+      ],
+      "lockfile_sha256": "c7fd70d033a326f5392d99342d985c0e9013d2fdccfd9f556fbf2f50b11ba00c"
+    },
+    {
+      "package": "body-parser",
+      "installed": "1.20.6",
+      "severity": "high",
+      "dev_only": false,
+      "direct": false,
+      "advisories": [
+        "GHSA-27r3-jxmh-p828"
+      ],
+      "via": [
+        "qs"
+      ],
+      "lockfile": "library/github-skills/whatsapp-cloud-api/assets/boilerplate/nodejs",
+      "mirrors": [
+        "library/github-skills/whatsapp-cloud-api/assets/boilerplate/nodejs",
+        "plugins/mega-skills-router/skills/mega-skills-router/references/skills/whatsapp-cloud-api/assets/boilerplate/nodejs"
+      ],
+      "lockfile_sha256": "c7fd70d033a326f5392d99342d985c0e9013d2fdccfd9f556fbf2f50b11ba00c"
+    },
+    {
+      "package": "follow-redirects",
+      "installed": "1.16.0",
+      "severity": "high",
+      "dev_only": false,
+      "direct": false,
+      "advisories": [
+        "GHSA-8r9p-f939-6h3c",
+        "GHSA-mrwp-f3q8-3g9p",
+        "GHSA-q3jh-wrc6-jgq8"
+      ],
+      "via": [],
+      "lockfile": "library/github-skills/whatsapp-cloud-api/assets/boilerplate/nodejs",
+      "mirrors": [
+        "library/github-skills/whatsapp-cloud-api/assets/boilerplate/nodejs",
+        "plugins/mega-skills-router/skills/mega-skills-router/references/skills/whatsapp-cloud-api/assets/boilerplate/nodejs"
+      ],
+      "lockfile_sha256": "c7fd70d033a326f5392d99342d985c0e9013d2fdccfd9f556fbf2f50b11ba00c"
+    },
+    {
+      "package": "parse5",
+      "installed": "7.3.0",
+      "severity": "high",
+      "dev_only": true,
+      "direct": true,
+      "advisories": [
+        "GHSA-wp8c-jm64-5g84"
+      ],
+      "via": [],
+      "lockfile": "library/github-skills/archify",
+      "mirrors": [
+        "library/github-skills/archify",
+        "plugins/mega-skills-router/skills/mega-skills-router/references/skills/archify"
+      ],
+      "lockfile_sha256": "92a7889f34ae342586aa11e9241f33d4622cfee786d7637cf13c709b55a754ce"
+    },
+    {
+      "package": "express",
+      "installed": "4.22.2",
+      "severity": "moderate",
+      "dev_only": false,
+      "direct": true,
+      "advisories": [],
+      "via": [
+        "qs"
+      ],
+      "lockfile": "library/github-skills/whatsapp-cloud-api/assets/boilerplate/nodejs",
+      "mirrors": [
+        "library/github-skills/whatsapp-cloud-api/assets/boilerplate/nodejs",
+        "plugins/mega-skills-router/skills/mega-skills-router/references/skills/whatsapp-cloud-api/assets/boilerplate/nodejs"
+      ],
+      "lockfile_sha256": "c7fd70d033a326f5392d99342d985c0e9013d2fdccfd9f556fbf2f50b11ba00c"
+    },
+    {
+      "package": "fast-uri",
+      "installed": "3.1.7",
+      "severity": "moderate",
+      "dev_only": true,
+      "direct": false,
+      "advisories": [
+        "GHSA-333x-w4r6-6crp",
+        "GHSA-hrr3-gc8f-f4qj",
+        "GHSA-w74x-v6f9-j3xg",
+        "GHSA-wjr9-j795-jxcr",
+        "GHSA-xhq7-xmqj-769h"
+      ],
+      "via": [],
+      "lockfile": "library/github-skills/archify",
+      "mirrors": [
+        "library/github-skills/archify",
+        "plugins/mega-skills-router/skills/mega-skills-router/references/skills/archify"
+      ],
+      "lockfile_sha256": "92a7889f34ae342586aa11e9241f33d4622cfee786d7637cf13c709b55a754ce"
+    },
+    {
+      "package": "qs",
+      "installed": "6.16.0",
+      "severity": "moderate",
+      "dev_only": false,
+      "direct": false,
+      "advisories": [
+        "GHSA-6pq8-jhm2-2vcw"
+      ],
+      "via": [],
+      "lockfile": "library/github-skills/whatsapp-cloud-api/assets/boilerplate/nodejs",
+      "mirrors": [
+        "library/github-skills/whatsapp-cloud-api/assets/boilerplate/nodejs",
+        "plugins/mega-skills-router/skills/mega-skills-router/references/skills/whatsapp-cloud-api/assets/boilerplate/nodejs"
+      ],
+      "lockfile_sha256": "c7fd70d033a326f5392d99342d985c0e9013d2fdccfd9f556fbf2f50b11ba00c"
+    },
+    {
+      "package": "yaml",
+      "installed": "2.8.2",
+      "severity": "moderate",
+      "dev_only": false,
+      "direct": true,
+      "advisories": [
+        "GHSA-48c2-rrv3-qjmp"
+      ],
+      "via": [],
+      "lockfile": "library/github-skills/baoyu-format-markdown/scripts",
+      "mirrors": [
+        "library/github-skills/baoyu-format-markdown/scripts",
+        "plugins/mega-skills-router/skills/mega-skills-router/references/skills/baoyu-format-markdown/scripts"
+      ],
+      "lockfile_sha256": "82f86c6467ef2fa733e44656f815db0507ed61838ee83eadf2f9df735a7dca6d"
+    }
+  ]
+}

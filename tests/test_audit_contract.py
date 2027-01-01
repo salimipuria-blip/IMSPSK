@@ -453,6 +453,46 @@ class VendoredSkillSupplyChain(unittest.TestCase):
                    if not (ROOT / name / "package-lock.json").is_file()]
         self.assertEqual(missing, [], f"first-party projects without a committed lockfile: {missing}")
 
+    def test_vendored_advisories_are_reviewed_not_ignored(self):
+        """A frozen finding set is only honest while the review document covers all of it.
+
+        `docs/audit/vendored-advisories.json` freezes the 9 rows so a re-vendored skill cannot
+        smuggle in a new advisory; this test ties that snapshot to the written analysis, so a
+        row cannot be frozen without a reachability verdict next to it.
+        """
+        snapshot = json.loads((ROOT / "docs/audit/vendored-advisories.json").read_text(encoding="utf-8"))
+        rows = snapshot["findings"]
+        self.assertGreaterEqual(len(rows), 9, "the reviewed snapshot must keep the known rows")
+        review = (ROOT / "docs/SECURITY_VENDORED_ADVISORIES.md").read_text(encoding="utf-8")
+        missing = sorted({row["package"] for row in rows if f"`{row['package']}`" not in review})
+        self.assertEqual(missing, [], f"advisories frozen without a written review: {missing}")
+        for row in rows:
+            if row["severity"] in ("critical", "high"):
+                self.assertIn(row["advisories"][0] if row["advisories"] else row["package"], review,
+                              f"{row['package']} is {row['severity']} but its advisory id is not cited")
+
+    def test_no_first_party_app_depends_on_a_vendored_package(self):
+        """Keeps "not reachable" a fact: the advisories must stay outside the shipped apps.
+
+        `docs/SECURITY_VENDORED_ADVISORIES.md` argues the nine rows are inventory risk, not
+        execution risk. That argument only holds while no first-party manifest depends on the
+        same package names; if one ever does, this fails and the reachability verdicts have to
+        be re-done rather than quietly inherited.
+        """
+        rows = json.loads((ROOT / "docs/audit/vendored-advisories.json").read_text(encoding="utf-8"))
+        vulnerable = {row["package"] for row in rows["findings"]}
+        apps = ("fjcod", "bison-brand-book", "hermes", "lithos", "infinity-mega-skill",
+                "viking-team/motion", "psk")
+        offenders = []
+        for app in apps:
+            manifest = ROOT / app / "package.json"
+            if not manifest.is_file():
+                continue
+            declared = json.loads(manifest.read_text(encoding="utf-8"))
+            for section in ("dependencies", "devDependencies", "optionalDependencies"):
+                offenders += [f"{app}: {name}" for name in declared.get(section, {}) if name in vulnerable]
+        self.assertEqual(offenders, [], f"first-party code now depends on a vulnerable vendored package: {offenders}")
+
     def test_every_lockfile_is_actually_audited_by_ci(self):
         """A committed lockfile that no job audits is worse than no lockfile: it looks covered.
 

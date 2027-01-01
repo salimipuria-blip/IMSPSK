@@ -159,6 +159,27 @@ class VikingSqlStagingTests(unittest.TestCase):
         self.assertEqual(self.value("select count(*) from public.viking_team_members where active"), "5")
 
     # ---------------------------------------------------------------- RLS
+    def _as_anon(self, statement: str) -> str:
+        return self.value(f"""
+            set role anon;
+            {statement}
+        """)
+
+    def outcome_anon(self, statement: str) -> str:
+        return self.outcome(statement, as_email=None).replace("|ok", "|ok") if False else self.value(f"""
+            set role anon;
+            create temp table outcome(ok boolean, sqlstate text, detail text);
+            do $$ begin
+              begin
+                {statement}
+                insert into outcome values (true, '00000', 'ok');
+              exception when others then
+                insert into outcome values (false, sqlstate, sqlerrm);
+              end;
+            end $$;
+            select ok::text || '|' || sqlstate || '|' || coalesce(detail, '') from outcome;
+        """)
+
     def _as(self, email: str, statement: str) -> str:
         claims = '{"email":"%s"}' % email
         return self.value(f"""
@@ -193,6 +214,103 @@ class VikingSqlStagingTests(unittest.TestCase):
             "true|00000|ok",
         )
         self.assertEqual(self.value("select count(*) from public.viking_team_members where email = 'g@x.com'"), "1")
+
+    # ------------------------------------------------- adversarial identities
+    def test_anon_cannot_read_or_write_any_protected_table(self):
+        """The grant-only path: an unauthenticated role must not get past RLS by default.
+
+        `anon` is granted `select` on every public table in this harness, deliberately: if RLS were
+        off, or a policy were `to public`, these counts would be non-zero instead of failing. That
+        is the failure mode this test exists for.
+        """
+        self.sql("""
+            insert into public.viking_workspace_records(id, kind, title)
+              values ('00000000-0000-0000-0000-000000000001', 'trip', 'کوه دماوند');
+            insert into public.viking_trip_media(id, trip_id, storage_path, display_name, mime_type, size_bytes)
+              values ('00000000-0000-0000-0000-000000000002',
+                      '00000000-0000-0000-0000-000000000001',
+                      'trips/2026/m.jpg', 'm.jpg', 'image/jpeg', 1024);
+        """)
+        for table in ("viking_team_members", "viking_workspace_records", "viking_trip_media"):
+            with self.subTest(table=table):
+                self.assertEqual(self._as_anon(f"select count(*) from public.{table}"), "0")
+        self.assertTrue(self.outcome_anon(
+            "insert into public.viking_workspace_records(kind, title) values ('trip', 'x');"
+        ).startswith("false|42501|"))
+
+    def test_a_member_cannot_edit_or_delete_the_team_list(self):
+        """Write authority is admin-only.
+
+        Important subtlety, measured here rather than assumed: for UPDATE and DELETE, RLS filters
+        the target rows, so an unauthorised write is a **silent zero-row no-op with SQLSTATE
+        00000**, not an error. Only INSERT raises 42501 (the WITH CHECK violation). A test that
+        only looked for an exception would therefore pass while the member's update went through,
+        so this asserts the resulting state as well.
+        """
+        self.assertEqual(
+            self.outcome("update public.viking_team_members set role = 'admin' where email = 'b@x.com';",
+                         as_email="b@x.com"),
+            "true|00000|ok",  # statement succeeds …
+        )
+        self.assertEqual(self.value("select role from public.viking_team_members where email = 'b@x.com'"),
+                         "member")  # … and nothing changed
+        self.assertEqual(
+            self.outcome("delete from public.viking_team_members where email = 'c@x.com';", as_email="b@x.com"),
+            "true|00000|ok")
+        self.assertEqual(self.value("select count(*) from public.viking_team_members where email = 'c@x.com'"), "1")
+
+    def test_a_stranger_holding_a_valid_session_still_reads_and_writes_nothing(self):
+        """A signed-in identity that is not an active member is the interesting attacker."""
+        self.sql("insert into public.viking_workspace_records(kind, title) values ('report', 'x');")
+        self.assertEqual(self._as("stranger@x.com", "select count(*) from public.viking_workspace_records"), "0")
+        self.assertEqual(self._as("stranger@x.com", "select count(*) from public.viking_trip_media"), "0")
+        self.assertTrue(self.outcome(
+            "insert into public.viking_workspace_records(kind, title) values ('report', 'y');",
+            as_email="stranger@x.com").startswith("false|42501|"))
+        self.assertTrue(self.outcome(
+            "insert into public.viking_team_members(email) values ('stranger2@x.com');",
+            as_email="stranger@x.com").startswith("false|42501|"))
+
+    def test_an_admin_cannot_be_deleted_out_of_the_policy(self):
+        """`admins delete team` excludes admins; the last admin must survive even an admin."""
+        self.outcome("delete from public.viking_team_members where email = 'a@x.com';", as_email="a@x.com")
+        self.assertEqual(self.value("select count(*) from public.viking_team_members where email = 'a@x.com'"), "1",
+                         "the admin row must survive its own delete")
+        # …while a member is still removable by the admin, proving the policy is not blanket-deny
+        self.assertEqual(
+            self.outcome("delete from public.viking_team_members where email = 'e@x.com';", as_email="a@x.com"),
+            "true|00000|ok")
+        self.assertEqual(self.value("select count(*) from public.viking_team_members where email = 'e@x.com'"), "0")
+
+    def test_every_public_table_has_rls_and_at_least_one_policy(self):
+        """Structural catch-all: a table added later without RLS fails here, not in production."""
+        unprotected = self.value("""
+            select coalesce(string_agg(c.relname, ',' order by c.relname), 'NONE') from pg_class c
+            join pg_namespace n on n.oid = c.relnamespace
+            where n.nspname = 'public' and c.relkind = 'r' and not c.relrowsecurity
+        """)
+        self.assertEqual(unprotected, "NONE", f"public tables without row level security: {unprotected}")
+        without_policy = self.value("""
+            select coalesce(string_agg(c.relname, ',' order by c.relname), 'NONE') from pg_class c
+            join pg_namespace n on n.oid = c.relnamespace
+            where n.nspname = 'public' and c.relkind = 'r' and not exists (
+              select 1 from pg_policies p where p.schemaname = 'public' and p.tablename = c.relname
+            )
+        """)
+        self.assertEqual(without_policy, "NONE", f"tables with RLS but no policy (default deny, probably a bug): {without_policy}")
+
+    def test_security_definer_functions_pin_search_path(self):
+        """A SECURITY DEFINER function without a fixed search_path is a privilege-escalation hole."""
+        unpinned = self.value("""
+            select coalesce(string_agg(p.proname, ',' order by p.proname), 'NONE') from pg_proc p
+            join pg_namespace n on n.oid = p.pronamespace
+            where n.nspname = 'public' and p.prosecdef and (
+              p.proconfig is null or not exists (
+                select 1 from unnest(p.proconfig) cfg where cfg like 'search_path=%'
+              )
+            )
+        """)
+        self.assertEqual(unpinned, "NONE", f"SECURITY DEFINER functions without a pinned search_path: {unpinned}")
 
     def test_storage_uploads_are_confined_to_the_trips_folder(self):
         allowed = self.outcome(

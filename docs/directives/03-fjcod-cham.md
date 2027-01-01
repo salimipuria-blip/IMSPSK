@@ -70,5 +70,5 @@ CHROMIUM_PATH=/path/to/chromium E2E_STRICT=1 npm run e2e    # ۱۹/۱۹
 
 اندازه‌گیریِ واقعی در **۲۰۲۶-۱۰-۲۰** — این بخش با نگهبانِ `tests/test_status_counters.py` قفل است: هر عدد از منبعِ canonicalِ خودش در ریپو بازخوانی می‌شود، پس عددِ کهنه یا جابه‌جاییِ واژه قرمز می‌شود. بخش‌های تاریخ‌دارِ پایین/بالای همین سند snapshotِ همان دورند و دست نمی‌خورند (بندِ ۷ «قواعد مشترک»).
 
-- `npm run check` در `fjcod/` (`tsc -b` + `vitest run` + `vite build`) ⇒ **۴۸ تست**.
+- `npm run check` در `fjcod/` (`tsc -b` + `vitest run` + `vite build`) ⇒ **۵۴ تست**.
 - **NOT RUN:** E2E مرورگری (`npm run e2e`) در این checkout بدون Chromium اجرا نشد؛ منبعِ واقعیِ انتشارِ CHAM (`POINT/fjcod` → `cham-store-os.vercel.app`) و Supabase RLS/RPC زنده بیرونِ دسترسی‌اند.

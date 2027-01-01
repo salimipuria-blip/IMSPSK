@@ -53,5 +53,5 @@ node --check /tmp/lithos.mjs
 
 اندازه‌گیریِ واقعی در **۲۰۲۶-۱۰-۲۰** — این بخش با نگهبانِ `tests/test_status_counters.py` قفل است: هر عدد از منبعِ canonicalِ خودش در ریپو بازخوانی می‌شود، پس عددِ کهنه یا جابه‌جاییِ واژه قرمز می‌شود. بخش‌های تاریخ‌دارِ پایین/بالای همین سند snapshotِ همان دورند و دست نمی‌خورند (بندِ ۷ «قواعد مشترک»).
 
-- `npm test` در `lithos/` ⇒ **۱۹ تست** با handlerِ mock‌شده (Buffer/Supabase)، شاملِ هم‌خوانیِ پروژهٔ Supabase بین `api/buffer-sync.js` و `index.html` و بازنویسیِ آن از محیط.
+- `npm test` در `lithos/` ⇒ **۲۶ تست** با handlerِ mock‌شده (Buffer/Supabase)، شاملِ هم‌خوانیِ پروژهٔ Supabase بین `api/buffer-sync.js` و `index.html` و بازنویسیِ آن از محیط.
 - **NOT RUN:** Buffer API زنده، RPCهای واقعیِ Supabase و `LITHOS_OWNER_EMAILS` — نیازمندِ دسترسیِ زنده و تأییدِ مالک.
