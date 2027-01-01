@@ -1,6 +1,6 @@
 # knowledge-research
 
-Skills: 329
+Skills: 330
 
 - `academy-audio-auditor` → `psk/data/skills/academy-audio-auditor/SKILL.md`
 - `academy-audio-library` → `psk/data/skills/academy-audio-library/SKILL.md`
@@ -168,6 +168,7 @@ Skills: 329
 - `joplin-notebook-importer` → `psk/data/skills/joplin-notebook-importer/SKILL.md`
 - `json-schema-catalog-contract` → `psk/data/skills/json-schema-catalog-contract/SKILL.md`
 - `kill-argument` → `library/github-skills/kill-argument/SKILL.md`
+- `large-item-by-item-audit` → `library/skills/large-item-by-item-audit/SKILL.md`
 - `latex-paper-conversion` → `library/github-skills/latex-paper-conversion/SKILL.md`
 - `latex-posters` → `library/github-skills/latex-posters/SKILL.md`
 - `linktree-link-hub` → `library/github-skills/linktree-link-hub/SKILL.md`

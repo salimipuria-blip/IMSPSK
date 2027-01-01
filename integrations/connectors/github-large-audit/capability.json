@@ -1,0 +1,39 @@
+{
+  "id": "connector.github-large-audit",
+  "name": "custom.github_large_audit",
+  "kind": "connector",
+  "scope": "global",
+  "owner": "imspsk-global",
+  "consumers": [
+    "*"
+  ],
+  "imspsk_target": "integrations/connectors/github-large-audit",
+  "status": "connected",
+  "version": "1.0.0",
+  "license": "Owner-controlled (IMSPSK global capability; no third-party redistribution grant)",
+  "connection": {
+    "adapter_path": "integrations/connectors/github-large-audit",
+    "adapter_present": true,
+    "registry_registered": true,
+    "branch": "feat/global-capability-registry-production",
+    "pull_request": "https://github.com/salimipuria-blip/IMSPSK/pull/199"
+  },
+  "production": {
+    "ready": true,
+    "gate": "PASS",
+    "blockers_fa": [],
+    "security_controls": [
+      "اعتبارنامه فقط در خزانه امن",
+      "بدون راز در IMSPSK عمومی",
+      "هزینه و تغییر حساب نیازمند تأیید صریح جدا"
+    ]
+  },
+  "evidence": {
+    "checked_at": "2026-12-29T01:50:00+03:30",
+    "result": "PASS",
+    "summary_fa": "GitHub connected و جست‌وجوی فقط‌خواندنی IMSPSK یک نتیجه عمومی داد",
+    "artifact": "integrations/global-registry/evidence/2026-12-29.json"
+  },
+  "notes_fa": "کانکتور سراسری است؛ اعتبارنامه فقط در خزانه امن می‌ماند و هرگز وارد IMSPSK عمومی نمی‌شود.",
+  "doc_sha256": "f49912b51b3fdecc68b9e2c7ddd455706338de5f6a7fa004c486752c0a36b02f"
+}

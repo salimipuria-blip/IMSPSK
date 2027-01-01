@@ -1,0 +1,39 @@
+{
+  "id": "skill.arex-6-1",
+  "name": "infinity_mega_skill_arex",
+  "kind": "skill",
+  "scope": "global",
+  "owner": "imspsk-global",
+  "consumers": [
+    "*"
+  ],
+  "imspsk_target": "library/skills/arex-6-1",
+  "status": "connected",
+  "version": "6.1",
+  "license": "Owner-controlled (IMSPSK global capability; no third-party redistribution grant)",
+  "connection": {
+    "adapter_path": "library/skills/arex-6-1",
+    "adapter_present": true,
+    "registry_registered": true,
+    "branch": "feat/global-capability-registry-production",
+    "pull_request": "https://github.com/salimipuria-blip/IMSPSK/pull/199"
+  },
+  "production": {
+    "ready": true,
+    "gate": "PASS",
+    "blockers_fa": [],
+    "security_controls": [
+      "allowlist پین‌شده",
+      "بدون راز در رجیستری عمومی",
+      "مصرف‌کننده فقط با شناسه و نسخه ارجاع می‌دهد"
+    ]
+  },
+  "evidence": {
+    "checked_at": "2026-12-28T23:30:00+03:30",
+    "result": "PASS",
+    "summary_fa": "directory exists: managed-runtime parsed keys: ['category', 'description', 'include_in_prompt', 'name', 'title']؛ declared='infinity_mega_skill_arex' registry='infinity_mega_skill_arex'؛ 8191 chars, 89 lines; 0 local links checked, broken=[]",
+    "artifact": "integrations/global-registry/evidence/2026-12-29.json"
+  },
+  "notes_fa": "روش AREX قابل استفاده سراسری است؛ مأموریت فعلی IMS یک مصرف‌کننده است.",
+  "doc_sha256": "ac045af758be2faa55460cbe778571a95e39c6f846d942ed14769deb9ed47412"
+}

@@ -1,6 +1,6 @@
 # video-ai
 
-Skills: 123
+Skills: 124
 
 - `4k-compression-settings` → `psk/data/skills/4k-compression-settings/SKILL.md`
 - `academy-recap-optimizer` → `psk/data/skills/academy-recap-optimizer/SKILL.md`
@@ -67,6 +67,7 @@ Skills: 123
 - `logo-stinger-maker` → `psk/data/skills/logo-stinger-maker/SKILL.md`
 - `longform-youtube-structure` → `psk/data/skills/longform-youtube-structure/SKILL.md`
 - `lower-thirds-fa-kit` → `psk/data/skills/lower-thirds-fa-kit/SKILL.md`
+- `motion-design` → `library/skills/motion-design/SKILL.md`
 - `motion-graphics-presets` → `psk/data/skills/motion-graphics-presets/SKILL.md`
 - `music-generation-studio` → `library/github-skills/music-generation-studio/SKILL.md`
 - `music-sfx-picker` → `psk/data/skills/music-sfx-picker/SKILL.md`

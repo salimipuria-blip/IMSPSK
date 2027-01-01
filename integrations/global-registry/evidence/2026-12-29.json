@@ -1,0 +1,354 @@
+{
+  "checked_at": "2026-12-29T03:45:00+03:30",
+  "summary": {
+    "total": 40,
+    "production_ready": 18,
+    "gates": {
+      "BLOCKED": 4,
+      "PARTIAL": 18,
+      "PASS": 18
+    }
+  },
+  "capabilities": [
+    {
+      "id": "skill.custom-connector-website-signin",
+      "gate": "PASS",
+      "ready": true,
+      "summary_fa": "آداپتور سراسری اسکیل پایه با بازبینی پین‌شده ثبت و اصلاحیه راستی‌آزمایی شد",
+      "blockers_fa": []
+    },
+    {
+      "id": "skill.garbled-voice-message-recovery",
+      "gate": "PASS",
+      "ready": true,
+      "summary_fa": "directory exists: managed-runtime parsed keys: ['category', 'description', 'include_in_prompt', 'name', 'skill_improvement', 'title']؛ declared='garbled_voice_message_recovery' registry='garbled_voice_message_recovery'؛ 2326 chars, 36 lines; 1 local links checked, broken=[]",
+      "blockers_fa": []
+    },
+    {
+      "id": "skill.arex-6-1",
+      "gate": "PASS",
+      "ready": true,
+      "summary_fa": "directory exists: managed-runtime parsed keys: ['category', 'description', 'include_in_prompt', 'name', 'title']؛ declared='infinity_mega_skill_arex' registry='infinity_mega_skill_arex'؛ 8191 chars, 89 lines; 0 local links checked, broken=[]",
+      "blockers_fa": []
+    },
+    {
+      "id": "skill.arex-3-2",
+      "gate": "PARTIAL",
+      "ready": false,
+      "summary_fa": "هارنس بنچمارک سخت‌سازی شد: نقض بحرانی گیت را می‌بندد، ۲۷ بررسی تست پاس، CLI روی فیکسچر مصنوعی PARTIAL؛ بنچمارک واقعی هنوز نیست",
+      "blockers_fa": [
+        "اجرای واقعی هم‌شرایط دست‌کم ۲۰ وظیفه واقعی در دو بازوی AREX 3.2 و 6.2 با مدل/ابزار/بودجه یکسان و ثبت هزینه/زمان واقعی، تمرین بازگشت روی وظیفه واقعی و تصمیم صریح مالک پس از جدول کامل هنوز انجام نشده؛ مدل محلی ۱٫۵B نماینده پروداکشن نیست و خودارزیابی راستی‌آزمایی مستقل نیست."
+      ]
+    },
+    {
+      "id": "skill.arex-6-2",
+      "gate": "PASS",
+      "ready": true,
+      "summary_fa": "directory exists: managed-runtime parsed keys: ['category', 'description', 'include_in_prompt', 'name', 'title']؛ declared='infinity_mega_skill_arex_6_2' registry='infinity_mega_skill_arex_6_2'؛ 11386 chars, 112 lines; 0 local links checked, broken=[]",
+      "blockers_fa": []
+    },
+    {
+      "id": "skill.large-item-by-item-audit",
+      "gate": "PASS",
+      "ready": true,
+      "summary_fa": "directory exists: managed-runtime parsed keys: ['category', 'description', 'include_in_prompt', 'name', 'skill_improvement', 'title']؛ declared='large_item_by_item_audit' registry='large_item_by_item_audit'؛ 4587 chars, 54 lines; 2 local links checked, broken=[]",
+      "blockers_fa": []
+    },
+    {
+      "id": "skill.motion-design",
+      "gate": "PASS",
+      "ready": true,
+      "summary_fa": "directory exists: managed-runtime parsed keys: ['category', 'description', 'include_in_prompt', 'name', 'skill_improvement', 'title']؛ declared='motion_design_farmod' registry='motion_design_farmod'؛ 7609 chars, 61 lines; 0 local links checked, broken=[]",
+      "blockers_fa": []
+    },
+    {
+      "id": "skill.opencode-codespaces-direct-access",
+      "gate": "PARTIAL",
+      "ready": false,
+      "summary_fa": "اسکریپت بازیابی سخت‌سازی شد: ۲۵ بررسی پاس، ۱۶ گارد خروج ۲، دو بیداری هم‌زمان دقیقاً یک started؛ چرخه واقعی Codespace اثبات نشده",
+      "blockers_fa": [
+        "چرخه واقعی خواب/بیداری Codespace، اعمال postStartCommand در ریپو و ورود مستقیم کاربر با پاسخ مدل در رابط خودش هنوز اثبات نشده و اجازه جدا می‌خواهد؛ شبیه‌سازی محلی جای آن را نمی‌گیرد."
+      ]
+    },
+    {
+      "id": "skill.photo-grounded-image-editing",
+      "gate": "PASS",
+      "ready": true,
+      "summary_fa": "directory exists: managed-runtime parsed keys: ['category', 'description', 'include_in_prompt', 'name', 'skill_improvement', 'title']؛ declared='photo_grounded_image_editing' registry='photo_grounded_image_editing'؛ 3511 chars, 44 lines; 1 local links checked, broken=[]",
+      "blockers_fa": []
+    },
+    {
+      "id": "skill.publish-space-public-link",
+      "gate": "PASS",
+      "ready": true,
+      "summary_fa": "directory exists: managed-runtime parsed keys: ['category', 'description', 'include_in_prompt', 'name', 'skill_improvement', 'title']؛ declared='publish_space_public_link' registry='publish_space_public_link'؛ 6652 chars, 80 lines; 3 local links checked, broken=[]",
+      "blockers_fa": []
+    },
+    {
+      "id": "connector.anymodel",
+      "gate": "PARTIAL",
+      "ready": false,
+      "summary_fa": "چک زنده فقط‌خواندنی پاس: مدل‌ها HTTP 200 با ۱۲۴ مدل و cc/claude-opus-5-6 حاضر، موجودی مثبت، حساب active؛ گارد چت بدون تأیید خروج ۴ و صفر درخواست",
+      "blockers_fa": [
+        "هر درخواست چت واقعی از موجودی خرج می‌کند و تأیید صریح جدا می‌خواهد؛ با سقف هزینه صفر پیش‌فرض اجرا نمی‌شود."
+      ]
+    },
+    {
+      "id": "connector.apmix",
+      "gate": "BLOCKED",
+      "ready": false,
+      "summary_fa": "چک زنده فقط‌خواندنی HTTP 401 و key_rejected=true خروج ۲؛ هیچ چتی ارسال نشد",
+      "blockers_fa": [
+        "کلید ثبت‌شده فعلی قطعی نامعتبر است (401)؛ کلید تازه فقط از مسیر امن با اقدام مالک حساب و تأیید صریح جدا ثبت می‌شود، بعد همین چک فقط‌خواندنی دوباره اجرا می‌شود."
+      ]
+    },
+    {
+      "id": "connector.cloudflare-public-link",
+      "gate": "PASS",
+      "ready": true,
+      "summary_fa": "Cloudflare connected و whoami فقط‌خواندنی موفق؛ اسکوپ نوشتن ادعا نمی‌شود",
+      "blockers_fa": []
+    },
+    {
+      "id": "connector.github-large-audit",
+      "gate": "PASS",
+      "ready": true,
+      "summary_fa": "GitHub connected و جست‌وجوی فقط‌خواندنی IMSPSK یک نتیجه عمومی داد",
+      "blockers_fa": []
+    },
+    {
+      "id": "connector.vercel-public-link",
+      "gate": "BLOCKED",
+      "ready": false,
+      "summary_fa": "فقط‌خواندنی: status=connected، team_count=0، حکم BLOCKED_ZERO_TEAMS خروج ۲؛ هیچ تغییر/دیپلویی انجام نشد",
+      "blockers_fa": [
+        "دیده‌شدن تیم در اتصال اقدام مالک حساب می‌خواهد و قطع‌ووصل دوباره راه‌حل نیست؛ بعد از آن همین گیت فقط‌خواندنی دوباره اجرا می‌شود."
+      ]
+    },
+    {
+      "id": "runtime.open-design",
+      "gate": "PARTIAL",
+      "ready": false,
+      "summary_fa": "احراز loopback اثبات شد (۴۰۱/۴۰۱/۲۰۰ نسخه 0.27.2)؛ ارتقای وابستگی فقط در کپی ایزوله و اسکن کاهش آسیب‌پذیری UNKNOWN",
+      "blockers_fa": [
+        "لینک Pinggy موقت است و دسترسی پایدار بدون تونل اثبات نشده است.",
+        "۷ ایجنت حساب‌دار، ۱۷۵ کانکتور و ۲۵ پرووایدر رسانه حساب/کلید/ورود کاربر می‌خواهند.",
+        "ارتقای ۶۳ وابستگی آسیب‌پذیر روی نصب زنده شاخه و اجازه جدا می‌خواهد؛ در کپی ایزوله lockfile به‌روز شد ولی کاهش آسیب‌پذیری UNKNOWN ماند.",
+        "مدل رایگان بالادستی ممکن است پرامپت را لاگ کند و برای داده حساس مناسب نیست."
+      ]
+    },
+    {
+      "id": "runtime.openmausbot",
+      "gate": "PARTIAL",
+      "ready": false,
+      "summary_fa": "قفل ask و 0600 و ۶۰ تست approval پاس؛ خزانه رمزنگاری‌شده آماده و تست‌شده ولی یکپارچه‌سازی بالادستی نشده",
+      "blockers_fa": [
+        "بیلد یکپارچه رسمی پاس نشده: تایپ‌چک چهار بخش جدا خروج ۰ ولی tsc سرور کامل OOM خروج ۱۳۷ در سلول ۶ گیگابایتی؛ ماشین/CI پرحافظه‌تر لازم است.",
+        "نسخه محلی از سر شاخه اصلی عقب است و متن ساده تنظیمات بالادستی یکپارچه‌سازی خزانه رمزنگاری‌شده را ندارد.",
+        "مدل/حساب معتبر بدون هزینه و میزبان همیشه‌روشن اثبات نشده است؛ Full Access نباید فعال شود."
+      ]
+    },
+    {
+      "id": "runtime.qwen-ollama",
+      "gate": "PARTIAL",
+      "ready": false,
+      "summary_fa": "تست سرتاسری loopback و هارنس ساخت‌یافته JSON با راستی‌آزمایی قطعی پاس؛ گارد bind غیر-loopback بدون توکن رد می‌کند",
+      "blockers_fa": [
+        "مدل 1.5B برای کار ایجنتی آزاد قابل اتکا نیست و مدل 3B/7B با RAM این ماشین و کار موازی جا نمی‌شود.",
+        "سرور همیشه‌روشن رایگان و بدون کارت اثبات نشده است."
+      ]
+    },
+    {
+      "id": "tool.skillspector",
+      "gate": "PASS",
+      "ready": true,
+      "summary_fa": "نمونه سالم ریسک 0/100 و SAFE؛ نمونه بد مصنوعی ریسک 82/100 و DO_NOT_INSTALL با 4 یافته HIGH",
+      "blockers_fa": []
+    },
+    {
+      "id": "tool.context-mode",
+      "gate": "PASS",
+      "ready": true,
+      "summary_fa": "آداپتور allowlist فقط ۵ ابزار مجاز را عبور می‌دهد و ctx_execute/ctx_purge/ابزار ناشناخته/URL/سیم‌لینک فراری رد شدند؛ سندباکس bwrap و سیاست نگهداری TTL تست پاس؛ PASS فقط در اسکوپ داخلی با کنترل‌های اجباری",
+      "blockers_fa": []
+    },
+    {
+      "id": "tool.security-audit-skill",
+      "gate": "PARTIAL",
+      "ready": false,
+      "summary_fa": "بخش قطعی رایگان پاس: advise/scan-deps در bwrap بدون شبکه و صفر فراخوان مدل، ۵۰۱/۵۰۱ تست قطعی و گارد پیش‌بررسی ۹ تست پاس",
+      "blockers_fa": [
+        "ممیزی کامل مدل‌محور هزینه‌دار است و با سقف هزینه صفر اجرا نمی‌شود.",
+        "۷ تست safe-git بالادستی VM یک‌بارمصرف بدون پوشش git سیستم می‌خواهد؛ گارد پیش‌بررسی تازه refusal را در همین محیط برقرار می‌کند ولی جای تست بالادستی را نمی‌گیرد."
+      ]
+    },
+    {
+      "id": "tool.claude-mem",
+      "gate": "PASS",
+      "ready": true,
+      "summary_fa": "نسخه پین‌شده 17.18.1 در HOME ایزوله؛ قالب خاموشی telemetry/auto-update/observer/media/cloud-sync idempotent و ممیزی کانفیگ واقعی پاس؛ TokenLedger سقف صفر مصرف observer را پیش از فراخوان رد می‌کند؛ PASS فقط در اسکوپ محلی خاموش",
+      "blockers_fa": []
+    },
+    {
+      "id": "tool.vscode",
+      "gate": "PASS",
+      "ready": true,
+      "summary_fa": "VS Code 1.151.1 headless و GUI زیر Xvfb تست شد؛ قالب telemetry/update خاموش الزامی است",
+      "blockers_fa": []
+    },
+    {
+      "id": "project.agent-reach",
+      "gate": "PARTIAL",
+      "ready": false,
+      "summary_fa": "زیرمحدوده کانال عمومی آماده است: تست‌ها 744/744، doctor ok، اسکن OSV صفر آسیب‌پذیری",
+      "blockers_fa": [
+        "کانال‌های نیازمند لاگین عمداً خاموش‌اند و لاگین/شرایط استفاده هر کانال کار اپراتور است.",
+        "سقف نرخ واقعی بالادستی (429) دیده شد و دسترس‌پذیری از ایران UNKNOWN است."
+      ]
+    },
+    {
+      "id": "project.nextchat",
+      "gate": "PARTIAL",
+      "ready": false,
+      "summary_fa": "overrideهای پین‌شده رکوردهای OSV را از ۲۲۳ به ۲۶ رساند و build standalone کپی ایزوله خروج ۰ گرفت؛ چت رایگان و احراز محلی اثبات شد",
+      "blockers_fa": [
+        "۲۶ رکورد OSV خود next 14.2.35 باقی است؛ اصلاح در Next 15.5.28/16.4.1 و مهاجرت major جدا می‌خواهد؛ تا آن زمان فقط loopback یا پشت احراز.",
+        "سهمیه مدل رایگان Kilo و حریم پرامپت نزد provider؛ داده حساس ارسال نشود."
+      ]
+    },
+    {
+      "id": "project.octop",
+      "gate": "PARTIAL",
+      "ready": false,
+      "summary_fa": "setup کامل آزمایشی PASS و هر ۳ تست redaction خطای 422 دوباره پاس؛ pip ارتقا یافت",
+      "blockers_fa": [
+        "setup واقعی با رمز اپراتور، سخت‌سازی چندکاربره و پشتیبان‌گیری دیتابیس کار اپراتور است (در خانه آزمایشی کامل اثبات شد).",
+        "Pillow 13.0.0 نسخه اصلاح‌شده ندارد؛ ImageMath استفاده نمی‌شود و نگهبان تست دارد.",
+        "سهمیه مدل رایگان و حریم پرامپت نزد provider."
+      ]
+    },
+    {
+      "id": "project.openbot",
+      "gate": "BLOCKED",
+      "ready": false,
+      "summary_fa": "فقط آماده‌سازی امن؛ پین و تمیزی درخت و نبود کانتینر فقط‌خواندنی تأیید شد و هیچ کدی اجرا نشد",
+      "blockers_fa": [
+        "حساب و لایسنس CopilotKit Intelligence و Docker/Kubernetes لازم است؛ با سقف هزینه صفر NO-GO."
+      ]
+    },
+    {
+      "id": "project.deer-flow",
+      "gate": "PARTIAL",
+      "ready": false,
+      "summary_fa": "تست گیت env باش میزبان دوباره 3 passed خروج ۰؛ سندباکس bwrap اثبات شد",
+      "blockers_fa": [
+        "اجرای کامل ایجنت/فرانت‌اند و provider ایزوله Aio/Docker در خود محصول اثبات نشده است؛ bwrap اثبات شد ولی یکپارچه نیست و سندباکس پیش‌فرض مرز امنیتی نیست.",
+        "orjson و pillow بدون نسخه اصلاح‌شده؛ allow_host_bash باید false بماند."
+      ]
+    },
+    {
+      "id": "project.freellmapi",
+      "gate": "BLOCKED",
+      "ready": false,
+      "summary_fa": "فقط آماده‌سازی امن؛ پین و bind loopback فقط‌خواندنی تأیید شد و هیچ کدی اجرا نشد",
+      "blockers_fa": [
+        "تأیید صریح مالک برای اجرای کامیت دقیق d9c985f073c3e71e714790113cadf7a3f830ab4f پیش از هر اجرا لازم است؛ شرایط/لاگ providerها و دسترسی از ایران UNKNOWN است."
+      ]
+    },
+    {
+      "id": "project.freellmpool",
+      "gate": "PARTIAL",
+      "ready": false,
+      "summary_fa": "پروکسی احرازدار و چت واقعی پاسخ دقیق OK داد؛ علت شکست IPv6 در NO_PROXY اصلاح شد",
+      "blockers_fa": [
+        "سهمیه و سقف نرخ رایگان، نبود SLA و لاگ احتمالی پرامپت نزد provider؛ داده حساس ارسال نشود.",
+        "ارتقا به 0.14.5 در نصب اصلی اجازه جدا می‌خواهد."
+      ]
+    },
+    {
+      "id": "project.n8n",
+      "gate": "PARTIAL",
+      "ready": false,
+      "summary_fa": "wrapper ایزوله با override هر ۲۵ بسته آسیب‌پذیر: OSV از ۱۴۹ رکورد به صفر (۱۷۰۱ بسته)، نصب کامل خروج ۰ و تست سخت‌سازی/پشتیبان/بازیابی خروج ۰",
+      "blockers_fa": [
+        "میزبان همیشه‌روشن رایگان بدون کارت برای ایران اثبات نشده است.",
+        "مجوز Sustainable Use برای عرضه hosted/تجاری و قابلیت‌های .ee. بازبینی حقوقی/مجوز Enterprise می‌خواهد.",
+        "overrideهای گسترده جهش نسخه اصلی با legacy-peer-deps هستند و سازگاری بلندمدت همه نودها اثبات نشده است."
+      ]
+    },
+    {
+      "id": "project.openclaude",
+      "gate": "PARTIAL",
+      "ready": false,
+      "summary_fa": "نگهبان اجرایی تازه: production/commercial خروج ۳ و NO-GO، فقط local-private-sandbox خروج ۰",
+      "blockers_fa": [
+        "کد مشتق اختصاصی Anthropic است؛ بازنشر، استفاده تجاری و اتکای پروداکشنی تا بررسی حقوقی جدا NO-GO."
+      ]
+    },
+    {
+      "id": "project.openkilo",
+      "gate": "PASS",
+      "ready": true,
+      "summary_fa": "tsc خروج ۰؛ تست مصنوعی fallback و سقف نرخ و نگهبان راز و قطع‌کن مدار و کش کهنه پاس؛ چت زنده ۴۸۲ مدل و ۱۹ رایگان با پاسخ OK و هزینه صفر؛ PASS فقط در اسکوپ هزینه صفر، بهترین‌کوشش و داده غیرحساس",
+      "blockers_fa": []
+    },
+    {
+      "id": "project.openshell",
+      "gate": "PARTIAL",
+      "ready": false,
+      "summary_fa": "doctor خروج ۱ و نبود کانتینر تأیید شد؛ سندباکس جایگزین bwrap هر ۱۱ assert پاس",
+      "blockers_fa": [
+        "Docker/Podman در این VM نیست؛ سندباکس/گیت‌وی/مدل خود openshell اثبات نشده و bwrap معادل کامل آن نیست."
+      ]
+    },
+    {
+      "id": "project.t3code",
+      "gate": "PARTIAL",
+      "ready": false,
+      "summary_fa": "t3 واقعی پشت پروکسی احراز loopback: بدون/با توکن اشتباه ۴۰۱، درست ۲۰۰، سقف نرخ ۲۷×۲۰۰ و ۸×۴۲۹",
+      "blockers_fa": [
+        "لاگین ایجنت ارائه‌دهنده تست نشده و حساب مالک می‌خواهد؛ دسترسی غیرمحلی فقط پس از احراز و جفت‌سازی."
+      ]
+    },
+    {
+      "id": "skillpack.cloudflare-security-audit-skill",
+      "gate": "PARTIAL",
+      "ready": false,
+      "summary_fa": "بخش قطعی رایگان پاس: advise/scan-deps در bwrap بدون شبکه و صفر فراخوان مدل، ۵۰۱/۵۰۱ تست قطعی و گارد پیش‌بررسی ۹ تست پاس",
+      "blockers_fa": [
+        "ممیزی کامل مدل‌محور هزینه‌دار است و با سقف هزینه صفر اجرا نمی‌شود.",
+        "۷ تست safe-git بالادستی VM یک‌بارمصرف بدون پوشش git سیستم می‌خواهد؛ گارد پیش‌بررسی تازه refusal را در همین محیط برقرار می‌کند ولی جای تست بالادستی را نمی‌گیرد."
+      ]
+    },
+    {
+      "id": "skillpack.jgravelle-jcodemunch-mcp",
+      "gate": "PARTIAL",
+      "ready": false,
+      "summary_fa": "wrapper امن استفاده تجاری را پیش از spawn خروج ۳ رد کرد؛ MCP واقعی ایندکس و جست‌وجوی Python/TypeScript پاس و منفی‌ها رد شدند",
+      "blockers_fa": [
+        "استفاده تجاری/درآمدزا، از جمله برای فروشگاه فرمُد یا IMS تجاری، بدون مجوز پولی Dual-Use NO-GO است."
+      ]
+    },
+    {
+      "id": "skillpack.mksglu-context-mode",
+      "gate": "PASS",
+      "ready": true,
+      "summary_fa": "پروکسی allowlist فقط ۵ ابزار امن، منفی‌های ctx_execute/upgrade/purge/URL/فرار سیم‌لینکی رد، ایندکس و جست‌وجو پاس، گیت مجوز داخلی ok و hosted NO-GO، سندباکس bwrap و نگهداری TTL پاس؛ PASS فقط در اسکوپ داخلی با کنترل‌های اجباری",
+      "blockers_fa": []
+    },
+    {
+      "id": "skillpack.nvidia-skillspector",
+      "gate": "PASS",
+      "ready": true,
+      "summary_fa": "venv ایزوله با وابستگی پین‌شده؛ --version خروجی SkillSpector v2.14.0 با exit 0. اسکیل سالم نمونه ریسک ۰/۱۰۰ و SAFE با ۰ یافته و exit 0؛ اسکیل بد مصنوعی ریسک ۸۲/۱۰۰ و CRITICAL و DO_NOT_INSTALL با ۴ یافته HIGH و exit 1. بدون کلید و بدون کوئری زنده OSV.",
+      "blockers_fa": []
+    },
+    {
+      "id": "skillpack.rebelytics-one-skill-to-rule-them-all",
+      "gate": "PASS",
+      "ready": true,
+      "summary_fa": "کپی ۲۶ فایل در HOME ایزوله و diff با سورس یکسان؛ خودآزمایی اعتبارسنج ۴۵۴ از ۴۵۴ پاس با exit 0؛ اعتبارسنجی بسته OK با exit 0؛ ثبت مشاهده واقعی در فضای ایزوله با exit 0. hook پلاگین نصب نشد و دستور اجرای همگانی داخل متن اسکیل اجرا نشد.",
+      "blockers_fa": []
+    }
+  ]
+}

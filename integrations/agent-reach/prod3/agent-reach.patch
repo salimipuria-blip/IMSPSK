@@ -1,0 +1,34 @@
+diff --git a/agent_reach/runtime/manage.py b~
+index e783f40..b67060c 100644
+--- a/agent_reach/runtime/manage.py
++++ b~
+@@ -943,7 +943,12 @@ def update(check_only: bool = False) -> dict:
+     if check_only:
+         return info
+     method = install_method()
+-    if method == "other":
++    if method == "other" and info["update_available"]:
++        # Only migrate a pip/pipx-style install to uv when there is an actual
++        # newer release to install. With no new release, fall through to the
++        # local sync below so added channels' tools still upgrade in place
++        # instead of reinstalling the same version (and failing when the
++        # freshly installed copy cannot be executed).
+         return _move_to_uv(info)
+     if info["update_available"] and method != "editable":
+         cmd = upgrade_command(info["latest"])
+diff --git a/tests/test_manage.py b~
+index 63e69dd..73f4fe4 100644
+--- a/tests/test_manage.py
++++ b~
+@@ -425,6 +425,11 @@ def test_old_shared_venv_only_loses_agent_reach(monkeypatch, tmp_path):
+ 
+ 
+ def test_update_without_new_release_still_upgrades_tools(env, monkeypatch):
++    # Regression: a non-uv ("other") install with no newer release must sync
++    # tools locally, not reinstall/migrate the same version via uv.
++    monkeypatch.setattr(manage, "install_method", lambda: "other")
++    monkeypatch.setattr(manage, "_move_to_uv",
++                        lambda info: pytest.fail("must not migrate when no update is available"))
+     monkeypatch.setattr(manage, "update_check", lambda: {"current": "2.0.0", "latest": "2.0.0",
+                                                          "update_available": False})
+     manage.add("bili")

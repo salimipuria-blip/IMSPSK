@@ -1,0 +1,14 @@
+{
+  "CLAUDE_MEM_TELEMETRY": "false",
+  "CLAUDE_MEM_TELEMETRY_ERRORS": "false",
+  "CLAUDE_MEM_AUTO_UPDATE": "false",
+  "CLAUDE_MEM_ANNOUNCEMENTS": "false",
+  "CLAUDE_MEM_OBSERVER_ENABLED": "false",
+  "CLAUDE_MEM_CONVERSATION_OBSERVER_ENABLED": "false",
+  "CLAUDE_MEM_MEDIA_CAPTURE_ENABLED": "false",
+  "CLAUDE_MEM_MEDIA_INFERENCE_ENABLED": "false",
+  "CLAUDE_MEM_REVIEW_STACK_IMAGE_PREVIEWS": "false",
+  "CLAUDE_MEM_CAPTURE_ADVISOR_CALLS": "false",
+  "CLAUDE_MEM_CLOUD_SYNC_KEEP_PULLING": "false",
+  "_note_fa": "پیش‌فرض‌های نسخه 17.18.1: observer و media-capture روشن‌اند؛ این قالب هر دو و telemetry/auto-update/announcements را خاموش می‌کند. فعال‌سازی observer فقط با سقف هزینه صفر، سقف توکن و ledger و تأیید جدا. HOME ایزوله per-project؛ هیچ توکن cloud-sync در قالب نیست."
+}
