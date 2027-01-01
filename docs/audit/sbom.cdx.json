@@ -1,7 +1,7 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:9cfc7907-98fb-520b-5bdc-28a554ce47e4",
+  "serialNumber": "urn:uuid:90b07d11-1ba2-19d8-8efc-b063b87203a8",
   "version": 1,
   "metadata": {
     "timestamp": "1970-01-01T00:00:00.000Z",
@@ -4771,11 +4771,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "hermes:pkg:npm/%40cloudflare%2Fkv-asset-handler@0.5.0",
+      "bom-ref": "hermes:pkg:npm/%40cloudflare%2Fkv-asset-handler@0.5.1",
       "group": "@cloudflare",
       "name": "kv-asset-handler",
-      "version": "0.5.0",
-      "purl": "pkg:npm/%40cloudflare%2Fkv-asset-handler@0.5.0",
+      "version": "0.5.1",
+      "purl": "pkg:npm/%40cloudflare%2Fkv-asset-handler@0.5.1",
       "scope": "optional",
       "properties": [
         {
@@ -4788,7 +4788,7 @@
         },
         {
           "name": "sbom:integrity",
-          "value": "sha512-jxQYkj8dSIzc0cD6cMMNdOc1UVjqSqu8BZdor5s8cGjW2I8BjODt/kWPVdY+u9zj3ms75Q5qaZgnxUad83+eAg=="
+          "value": "sha512-48OysfSW3MkQY1XjkhkpPkgrEkOvgfoyHzA2eyX5wpzFpijC02uWigv3hkNdJdT3C7ybW/U17yYHXeR68pLeww=="
         }
       ]
     },
@@ -4927,6 +4927,52 @@
         {
           "name": "sbom:integrity",
           "value": "sha512-nWP0URNqOBN9fa/gZ7eh/w051DwjOXN8j4lDZDYVXyQPsux6sV3DfyYZT+CjR/rt9nKBSmJT9QE9/bWT18+84w=="
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "hermes:pkg:npm/%40cloudflare%2Fworkers-types@5.20261217.1",
+      "group": "@cloudflare",
+      "name": "workers-types",
+      "version": "5.20261217.1",
+      "purl": "pkg:npm/%40cloudflare%2Fworkers-types@5.20261217.1",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "sbom:app",
+          "value": "hermes"
+        },
+        {
+          "name": "sbom:dev",
+          "value": "true"
+        },
+        {
+          "name": "sbom:integrity",
+          "value": "sha512-0Mav2trcrOoKasQhMZ23WjvmwMMRGfM2obbKsn24dWEq6i/75pZHy/4qNLkqrPQZjNG1N02o3zZokwbw74Zdqg=="
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "hermes:pkg:npm/%40cloudflare%2Fworkers-utils@0.67.1",
+      "group": "@cloudflare",
+      "name": "workers-utils",
+      "version": "0.67.1",
+      "purl": "pkg:npm/%40cloudflare%2Fworkers-utils@0.67.1",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "sbom:app",
+          "value": "hermes"
+        },
+        {
+          "name": "sbom:dev",
+          "value": "true"
+        },
+        {
+          "name": "sbom:integrity",
+          "value": "sha512-VOobtXfJ3bn1+SxNNywwKzP/I0hxteHygZI8hPjoxqXSBgsIARDrhCuLE3pkhiMCjSep/I9BBhaKjHKqW85otA=="
         }
       ]
     },
@@ -6381,10 +6427,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "hermes:pkg:npm/blake3-wasm@2.1.5",
-      "name": "blake3-wasm",
-      "version": "2.1.5",
-      "purl": "pkg:npm/blake3-wasm@2.1.5",
+      "bom-ref": "hermes:pkg:npm/%40types%2Fnode@26.6.12",
+      "group": "@types",
+      "name": "node",
+      "version": "26.6.12",
+      "purl": "pkg:npm/%40types%2Fnode@26.6.12",
       "scope": "optional",
       "properties": [
         {
@@ -6397,7 +6444,98 @@
         },
         {
           "name": "sbom:integrity",
-          "value": "sha512-F1+K8EbfOZE49dtoPtmxUQrpXaBIl3ICvasLh+nJta0xkz+9kF/7uet9fLnwKqhDrmj6g+6K3Tw9yQPUg2ka5g=="
+          "value": "sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg=="
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "hermes:pkg:npm/%40types%2Fws@8.5.10",
+      "group": "@types",
+      "name": "ws",
+      "version": "8.5.10",
+      "purl": "pkg:npm/%40types%2Fws@8.5.10",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "sbom:app",
+          "value": "hermes"
+        },
+        {
+          "name": "sbom:dev",
+          "value": "true"
+        },
+        {
+          "name": "sbom:integrity",
+          "value": "sha512-vmQSUcfalpIq0R9q7uTo2lXs6eGIpt9wtnLdMv9LVpIjCA/+ufZRozlVoVelIYixx1ugCBKDhn89vnsEGOCx9A=="
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "hermes:pkg:npm/%40types%2Fyargs-parser@21.0.3",
+      "group": "@types",
+      "name": "yargs-parser",
+      "version": "21.0.3",
+      "purl": "pkg:npm/%40types%2Fyargs-parser@21.0.3",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "sbom:app",
+          "value": "hermes"
+        },
+        {
+          "name": "sbom:dev",
+          "value": "true"
+        },
+        {
+          "name": "sbom:integrity",
+          "value": "sha512-I4q9QU9MQv4oEOz4tAHJtNz1cwuLxn2F3xcc2iV5WdqLPpUnj30aUuxt1mAxYTG+oe8CZMV/+6rU4S4gRDzqtQ=="
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "hermes:pkg:npm/%40types%2Fyargs@17.0.24",
+      "group": "@types",
+      "name": "yargs",
+      "version": "17.0.24",
+      "purl": "pkg:npm/%40types%2Fyargs@17.0.24",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "sbom:app",
+          "value": "hermes"
+        },
+        {
+          "name": "sbom:dev",
+          "value": "true"
+        },
+        {
+          "name": "sbom:integrity",
+          "value": "sha512-6i0aC7jV6QzQB8ne1joVZ0eSFIstHsCrobmOtghM11yGlH0j43FKL2UhWdELkyps0zuf7qVTUVCCR+tgSlyLLw=="
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "hermes:pkg:npm/chalk@5.3.0",
+      "name": "chalk",
+      "version": "5.3.0",
+      "purl": "pkg:npm/chalk@5.3.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "sbom:app",
+          "value": "hermes"
+        },
+        {
+          "name": "sbom:dev",
+          "value": "true"
+        },
+        {
+          "name": "sbom:integrity",
+          "value": "sha512-dLitG79d+GV1Nb/VYcCDFivJeK1hiukt9QjRNVOsUtTy1rR1YJsmpGGTZ3qJos+uw7WmWF4wUwBd9jxjocFC2w=="
         }
       ]
     },
@@ -6442,6 +6580,50 @@
         {
           "name": "sbom:integrity",
           "value": "sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ=="
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "hermes:pkg:npm/devtools-protocol@0.0.1182435",
+      "name": "devtools-protocol",
+      "version": "0.0.1182435",
+      "purl": "pkg:npm/devtools-protocol@0.0.1182435",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "sbom:app",
+          "value": "hermes"
+        },
+        {
+          "name": "sbom:dev",
+          "value": "true"
+        },
+        {
+          "name": "sbom:integrity",
+          "value": "sha512-EmlkWb62wSbQNE1gRZZsi4KZYRaF5Skpp183LhRU7+sadKR06O1dHCjZmFSEG6Kv7P6S/UYLxcY3NlYwqKM99w=="
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "hermes:pkg:npm/dotenv@16.3.1",
+      "name": "dotenv",
+      "version": "16.3.1",
+      "purl": "pkg:npm/dotenv@16.3.1",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "sbom:app",
+          "value": "hermes"
+        },
+        {
+          "name": "sbom:dev",
+          "value": "true"
+        },
+        {
+          "name": "sbom:integrity",
+          "value": "sha512-IPzF4w4/Rd94bA9imS68tZBaYyBWSCE47V1RGuMrB94iyTOIEwRmVL2x/4An+6mETpLrKJ5hQkB8W4kFAadeIQ=="
         }
       ]
     },
@@ -6689,6 +6871,28 @@
     },
     {
       "type": "library",
+      "bom-ref": "hermes:pkg:npm/undici-types@8.9.0",
+      "name": "undici-types",
+      "version": "8.9.0",
+      "purl": "pkg:npm/undici-types@8.9.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "sbom:app",
+          "value": "hermes"
+        },
+        {
+          "name": "sbom:dev",
+          "value": "true"
+        },
+        {
+          "name": "sbom:integrity",
+          "value": "sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg=="
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "hermes:pkg:npm/undici@7.30.1",
       "name": "undici",
       "version": "7.30.1",
@@ -6755,10 +6959,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "hermes:pkg:npm/wrangler@4.151.2",
+      "bom-ref": "hermes:pkg:npm/wrangler@4.177.0",
       "name": "wrangler",
-      "version": "4.151.2",
-      "purl": "pkg:npm/wrangler@4.151.2",
+      "version": "4.177.0",
+      "purl": "pkg:npm/wrangler@4.177.0",
       "scope": "optional",
       "properties": [
         {
@@ -6771,16 +6975,16 @@
         },
         {
           "name": "sbom:integrity",
-          "value": "sha512-yIT5Q08eVP2ZSE4XHGZ81Y+Y1b25uzp7LANwV2siaEt/O7TpeiFiEih/xHwARHGQo8sufs2ZaILGxCccHgjQPg=="
+          "value": "sha512-VsIQ3DouDuQjOP2QoZJXFp4oSKqC0qT35qURLRTXcxlWQFx15ct70J+KyUCDxh1+oP8HeyKteG1qTH6o1fCpGA=="
         }
       ]
     },
     {
       "type": "library",
-      "bom-ref": "hermes:pkg:npm/wrangler%2Fnode_modules/%40cloudflare/workerd-darwin-64@1.20261019.1",
+      "bom-ref": "hermes:pkg:npm/wrangler%2Fnode_modules/%40cloudflare/workerd-darwin-64@1.20261217.1",
       "name": "wrangler/node_modules/@cloudflare/workerd-darwin-64",
-      "version": "1.20261019.1",
-      "purl": "pkg:npm/wrangler%2Fnode_modules/%40cloudflare/workerd-darwin-64@1.20261019.1",
+      "version": "1.20261217.1",
+      "purl": "pkg:npm/wrangler%2Fnode_modules/%40cloudflare/workerd-darwin-64@1.20261217.1",
       "scope": "optional",
       "properties": [
         {
@@ -6793,16 +6997,16 @@
         },
         {
           "name": "sbom:integrity",
-          "value": "sha512-5ZILbAta/fBQvhmAYeCE7dKMMYIr7N9wJEX50fEGLKSIwGtvT0HzSfHNIK/O7cBQ4gHQ2WfIiPClvwcye6E0fA=="
+          "value": "sha512-k1IwYOb1yEq/a8fxjs/Gm/VZj+4Qu15JPRN+XOcBOIgWCXQOaIcBdKtp6NMg2juIRKes0cgTwOd/MDVh+ArVhA=="
         }
       ]
     },
     {
       "type": "library",
-      "bom-ref": "hermes:pkg:npm/wrangler%2Fnode_modules/%40cloudflare/workerd-darwin-arm64@1.20261019.1",
+      "bom-ref": "hermes:pkg:npm/wrangler%2Fnode_modules/%40cloudflare/workerd-darwin-arm64@1.20261217.1",
       "name": "wrangler/node_modules/@cloudflare/workerd-darwin-arm64",
-      "version": "1.20261019.1",
-      "purl": "pkg:npm/wrangler%2Fnode_modules/%40cloudflare/workerd-darwin-arm64@1.20261019.1",
+      "version": "1.20261217.1",
+      "purl": "pkg:npm/wrangler%2Fnode_modules/%40cloudflare/workerd-darwin-arm64@1.20261217.1",
       "scope": "optional",
       "properties": [
         {
@@ -6815,16 +7019,16 @@
         },
         {
           "name": "sbom:integrity",
-          "value": "sha512-cww2Ab6lVMxpTiEEjKmPI58p5EMo0vYTZSH+3WkqXJdQgc3ES66GuL247+U2B2YWajhhu2tqj7jySrXneU749g=="
+          "value": "sha512-J1i6nu3XecojgFjm1/CPP7/FapGyEjBd5gnexK2S0XepQdrUZ634WtoVhdYFGlIpM5BnbXtxuuu+5hI9TQNeiA=="
         }
       ]
     },
     {
       "type": "library",
-      "bom-ref": "hermes:pkg:npm/wrangler%2Fnode_modules/%40cloudflare/workerd-linux-64@1.20261019.1",
+      "bom-ref": "hermes:pkg:npm/wrangler%2Fnode_modules/%40cloudflare/workerd-linux-64@1.20261217.1",
       "name": "wrangler/node_modules/@cloudflare/workerd-linux-64",
-      "version": "1.20261019.1",
-      "purl": "pkg:npm/wrangler%2Fnode_modules/%40cloudflare/workerd-linux-64@1.20261019.1",
+      "version": "1.20261217.1",
+      "purl": "pkg:npm/wrangler%2Fnode_modules/%40cloudflare/workerd-linux-64@1.20261217.1",
       "scope": "optional",
       "properties": [
         {
@@ -6837,16 +7041,16 @@
         },
         {
           "name": "sbom:integrity",
-          "value": "sha512-4++VRi9vkQROYqrpZYOixIJuVDmujkwrT4kszsxNFlvcmsX6Mr2GumvxIN3gIixS3vJUh3Umdtkthqj5X0S3Xw=="
+          "value": "sha512-6ireDdUoF4mykvpddXSOxGRAnsYAAtEHTNhKgM5fJOinZalq27RsMBib6pkKtEIhhsrECpRr3kO/T/fe/hOEWA=="
         }
       ]
     },
     {
       "type": "library",
-      "bom-ref": "hermes:pkg:npm/wrangler%2Fnode_modules/%40cloudflare/workerd-linux-arm64@1.20261019.1",
+      "bom-ref": "hermes:pkg:npm/wrangler%2Fnode_modules/%40cloudflare/workerd-linux-arm64@1.20261217.1",
       "name": "wrangler/node_modules/@cloudflare/workerd-linux-arm64",
-      "version": "1.20261019.1",
-      "purl": "pkg:npm/wrangler%2Fnode_modules/%40cloudflare/workerd-linux-arm64@1.20261019.1",
+      "version": "1.20261217.1",
+      "purl": "pkg:npm/wrangler%2Fnode_modules/%40cloudflare/workerd-linux-arm64@1.20261217.1",
       "scope": "optional",
       "properties": [
         {
@@ -6859,16 +7063,16 @@
         },
         {
           "name": "sbom:integrity",
-          "value": "sha512-75PVtJOwfjScQ53sbLtQXI7D8yP1c21t+WEUPaYbqkzaz4ZqfR5wAd+zuWs8G5Q7kOj2SQIvEfY5Sn8Y+UVrnA=="
+          "value": "sha512-TmJ1AnmaTfeU+I1dMbUMuKN6fzD+y2eAcDDqVC4jntuuEwuNjMjqDIJDsqEuJ/HgbgKqvNO8/e9mWR/+RmkSMQ=="
         }
       ]
     },
     {
       "type": "library",
-      "bom-ref": "hermes:pkg:npm/wrangler%2Fnode_modules/%40cloudflare/workerd-windows-64@1.20261019.1",
+      "bom-ref": "hermes:pkg:npm/wrangler%2Fnode_modules/%40cloudflare/workerd-windows-64@1.20261217.1",
       "name": "wrangler/node_modules/@cloudflare/workerd-windows-64",
-      "version": "1.20261019.1",
-      "purl": "pkg:npm/wrangler%2Fnode_modules/%40cloudflare/workerd-windows-64@1.20261019.1",
+      "version": "1.20261217.1",
+      "purl": "pkg:npm/wrangler%2Fnode_modules/%40cloudflare/workerd-windows-64@1.20261217.1",
       "scope": "optional",
       "properties": [
         {
@@ -6881,16 +7085,16 @@
         },
         {
           "name": "sbom:integrity",
-          "value": "sha512-z49fvKTETMCnG6wnMcQwxx9CpryFceiKz04FRjq26EkhCyzRNJ6c3UXhyZz3r5f1CXnnBZc5DcU8ZouPkUJCqw=="
+          "value": "sha512-743Lrj03iVREPzW/pR6Ogj5DFvs3CjM+SQtz/IiU6J3u9CyW00W5WfChXUB+0dFnybK+cT+T3c9L2s/rISUh6w=="
         }
       ]
     },
     {
       "type": "library",
-      "bom-ref": "hermes:pkg:npm/wrangler%2Fnode_modules/miniflare@5.20261019.0-beta",
+      "bom-ref": "hermes:pkg:npm/wrangler%2Fnode_modules/miniflare@5.20261217.1",
       "name": "wrangler/node_modules/miniflare",
-      "version": "5.20261019.0-beta",
-      "purl": "pkg:npm/wrangler%2Fnode_modules/miniflare@5.20261019.0-beta",
+      "version": "5.20261217.1",
+      "purl": "pkg:npm/wrangler%2Fnode_modules/miniflare@5.20261217.1",
       "scope": "optional",
       "properties": [
         {
@@ -6903,16 +7107,16 @@
         },
         {
           "name": "sbom:integrity",
-          "value": "sha512-NmE6Yz7MSdjrfr3lMaMAVO55rIm3+6YXllOkJOMy6pPQITDuDeo0PYRedp7pju2olNWmrAlf1i1LIWYfGQvvuw=="
+          "value": "sha512-xNIKST4w1j9IE/NVn+WCTErvaoPL7MhU+SWT/yEg04roRe7DhbwrS7dktBoX7RAMH5Sl4kdO/uX1edZnnQNAQQ=="
         }
       ]
     },
     {
       "type": "library",
-      "bom-ref": "hermes:pkg:npm/wrangler%2Fnode_modules/workerd@1.20261019.1",
+      "bom-ref": "hermes:pkg:npm/wrangler%2Fnode_modules/workerd@1.20261217.1",
       "name": "wrangler/node_modules/workerd",
-      "version": "1.20261019.1",
-      "purl": "pkg:npm/wrangler%2Fnode_modules/workerd@1.20261019.1",
+      "version": "1.20261217.1",
+      "purl": "pkg:npm/wrangler%2Fnode_modules/workerd@1.20261217.1",
       "scope": "optional",
       "properties": [
         {
@@ -6925,7 +7129,7 @@
         },
         {
           "name": "sbom:integrity",
-          "value": "sha512-UUYRUq/7DmeCl11YriNbcVbjUZVLtt8uuCXFu+nz77hGFf8d4DEVXoCYtnA+MlBatE4+wxoj47DVqzK3xGBAiw=="
+          "value": "sha512-J39scuU5NNaULJ3AeKl3zziWCGkP/hnKg3z5qUtukfPp/3rZoQpOyrDkc9y7FAEOPKvkP5t5A2bWP7WimtyNhg=="
         }
       ]
     },
@@ -6992,6 +7196,28 @@
         {
           "name": "sbom:integrity",
           "value": "sha512-rLfVLB4FgQneDr0dv1oddCVZmKjcJ6yX6mS4pU82Mq/Dt9a3cLZQ62pDBL4AUO+uVrCvtWz3ZFUL2HFAFJ/BXQ=="
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "hermes:pkg:npm/zod@4.6.6",
+      "name": "zod",
+      "version": "4.6.6",
+      "purl": "pkg:npm/zod@4.6.6",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "sbom:app",
+          "value": "hermes"
+        },
+        {
+          "name": "sbom:dev",
+          "value": "true"
+        },
+        {
+          "name": "sbom:integrity",
+          "value": "sha512-4UmzQUF5fxvfcYHlbjBmejU+w+hbDnWFx4aS8kBx7nPBHcO2SqPbpAG8snbdg+Xse4pRefR98hgjFgIMCI/UhA=="
         }
       ]
     },
